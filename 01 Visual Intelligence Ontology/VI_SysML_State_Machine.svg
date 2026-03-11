@@ -1,0 +1,212 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" font-family="Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%"><feDropShadow dx="1" dy="1" stdDeviation="2" flood-opacity="0.1"/></filter>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0F1B2D"/></marker>
+    <marker id="arrR" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#EF4444"/></marker>
+    <marker id="arrG" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#10B981"/></marker>
+  </defs>
+  <rect width="1200" height="750" fill="#FAFBFC" rx="8"/>
+  <text x="600" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F1B2D">VI Reference Architecture — State Machine Diagram (SysML v2)</text>
+  <text x="600" y="44" text-anchor="middle" font-size="11" fill="#64748B">stm VISystemLifecycle — Operational lifecycle + Model lifecycle</text>
+
+  <!-- ═══ SYSTEM LIFECYCLE (top) ═══ -->
+  <rect x="20" y="58" width="730" height="26" rx="4" fill="#0F1B2D"/>
+  <text x="385" y="76" text-anchor="middle" font-size="10" fill="white" font-weight="bold">System Lifecycle State Machine</text>
+
+  <!-- Initial -->
+  <circle cx="50" cy="130" r="10" fill="#0F1B2D"/>
+
+  <!-- Initialising -->
+  <rect x="85" y="108" width="130" height="48" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="150" y="126" text-anchor="middle" font-size="9" fill="#0F1B2D" font-weight="bold">Initialising</text>
+  <line x1="85" y1="132" x2="215" y2="132" stroke="#E2E8F0" stroke-width="0.5"/>
+  <text x="95" y="145" font-size="7" fill="#64748B">entry / loadConfig</text>
+  <text x="95" y="153" font-size="7" fill="#64748B">entry / initDrivers</text>
+  <line x1="60" y1="130" x2="85" y2="130" stroke="#0F1B2D" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Calibrating -->
+  <rect x="250" y="108" width="130" height="48" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="315" y="126" text-anchor="middle" font-size="9" fill="#F59E0B" font-weight="bold">Calibrating</text>
+  <line x1="250" y1="132" x2="380" y2="132" stroke="#FDE68A" stroke-width="0.5"/>
+  <text x="260" y="145" font-size="7" fill="#64748B">entry / runCalibration</text>
+  <text x="260" y="153" font-size="7" fill="#64748B">do / verifyCalibration</text>
+  <line x1="215" y1="130" x2="250" y2="130" stroke="#0F1B2D" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="233" y="122" font-size="6" fill="#64748B">hwReady</text>
+
+  <!-- Ready -->
+  <rect x="420" y="108" width="120" height="48" rx="8" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="480" y="126" text-anchor="middle" font-size="9" fill="#10B981" font-weight="bold">Ready</text>
+  <line x1="420" y1="132" x2="540" y2="132" stroke="#BBE8D5" stroke-width="0.5"/>
+  <text x="430" y="145" font-size="7" fill="#64748B">entry / loadModels</text>
+  <text x="430" y="153" font-size="7" fill="#64748B">entry / armTrigger</text>
+  <line x1="380" y1="130" x2="420" y2="130" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrG)"/>
+  <text x="400" y="122" font-size="6" fill="#10B981">calPassed</text>
+
+  <!-- Running (composite) -->
+  <rect x="85" y="195" width="455" height="120" rx="10" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="2" filter="url(#shadow)"/>
+  <text x="312" y="215" text-anchor="middle" font-size="10" fill="#0EA5E9" font-weight="bold">Running</text>
+
+  <!-- Sub-states of Running -->
+  <rect x="105" y="230" width="95" height="32" rx="6" fill="white" stroke="#0EA5E9" stroke-width="1"/>
+  <text x="153" y="250" text-anchor="middle" font-size="8" fill="#0EA5E9">Acquiring</text>
+
+  <rect x="230" y="230" width="95" height="32" rx="6" fill="white" stroke="#0EA5E9" stroke-width="1"/>
+  <text x="278" y="250" text-anchor="middle" font-size="8" fill="#0EA5E9">Processing</text>
+
+  <rect x="355" y="230" width="95" height="32" rx="6" fill="white" stroke="#0EA5E9" stroke-width="1"/>
+  <text x="403" y="250" text-anchor="middle" font-size="8" fill="#0EA5E9">Reporting</text>
+
+  <!-- Internal transitions -->
+  <line x1="200" y1="246" x2="230" y2="246" stroke="#0EA5E9" stroke-width="1" marker-end="url(#arr)"/>
+  <line x1="325" y1="246" x2="355" y2="246" stroke="#0EA5E9" stroke-width="1" marker-end="url(#arr)"/>
+  <path d="M 403 262 L 403 280 L 153 280 L 153 262" fill="none" stroke="#0EA5E9" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="278" y="292" text-anchor="middle" font-size="6" fill="#0EA5E9">cycle loop</text>
+
+  <!-- Ready → Running -->
+  <line x1="480" y1="156" x2="480" y2="195" stroke="#0EA5E9" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="490" y="178" font-size="6" fill="#0EA5E9">prodStart</text>
+
+  <!-- Running → Ready -->
+  <path d="M 540 250 L 560 250 L 560 155 L 540 155" fill="none" stroke="#94A3B8" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="570" y="200" font-size="6" fill="#94A3B8">prodStop</text>
+
+  <!-- ═══ DEGRADED ═══ -->
+  <rect x="600" y="195" width="250" height="120" rx="10" fill="#FFFBEB" stroke="#F59E0B" stroke-width="2" filter="url(#shadow)"/>
+  <text x="725" y="215" text-anchor="middle" font-size="10" fill="#F59E0B" font-weight="bold">Degraded</text>
+  <text x="615" y="235" font-size="7" fill="#64748B">entry / enableEnhancedMonitoring</text>
+  <text x="615" y="245" font-size="7" fill="#64748B">entry / notifyOperator</text>
+
+  <rect x="615" y="258" width="95" height="24" rx="5" fill="white" stroke="#F59E0B" stroke-width="0.8"/>
+  <text x="663" y="274" text-anchor="middle" font-size="7" fill="#F59E0B">Drift Warning</text>
+  <rect x="720" y="258" width="115" height="24" rx="5" fill="white" stroke="#F59E0B" stroke-width="0.8"/>
+  <text x="778" y="274" text-anchor="middle" font-size="7" fill="#F59E0B">Partial Hardware</text>
+  <rect x="660" y="286" width="110" height="24" rx="5" fill="white" stroke="#F59E0B" stroke-width="0.8"/>
+  <text x="715" y="302" text-anchor="middle" font-size="7" fill="#F59E0B">Perf. Degraded</text>
+
+  <!-- Running → Degraded -->
+  <line x1="540" y1="255" x2="600" y2="255" stroke="#F59E0B" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="570" y="248" font-size="6" fill="#F59E0B">degradation</text>
+
+  <!-- Degraded → Running -->
+  <path d="M 600 230 L 575 230 L 575 225 L 540 225" fill="none" stroke="#10B981" stroke-width="1" marker-end="url(#arrG)"/>
+  <text x="570" y="220" font-size="6" fill="#10B981">resolved</text>
+
+  <!-- ═══ MAINTENANCE ═══ -->
+  <rect x="600" y="355" width="250" height="100" rx="10" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2" filter="url(#shadow)"/>
+  <text x="725" y="375" text-anchor="middle" font-size="10" fill="#8B5CF6" font-weight="bold">Maintenance</text>
+
+  <rect x="615" y="390" width="95" height="22" rx="5" fill="white" stroke="#8B5CF6" stroke-width="0.8"/>
+  <text x="663" y="405" text-anchor="middle" font-size="7" fill="#8B5CF6">Recalibrating</text>
+  <rect x="720" y="390" width="115" height="22" rx="5" fill="white" stroke="#8B5CF6" stroke-width="0.8"/>
+  <text x="778" y="405" text-anchor="middle" font-size="7" fill="#8B5CF6">Retraining</text>
+  <rect x="660" y="418" width="110" height="22" rx="5" fill="white" stroke="#8B5CF6" stroke-width="0.8"/>
+  <text x="715" y="433" text-anchor="middle" font-size="7" fill="#8B5CF6">HW Maintenance</text>
+
+  <!-- Degraded → Maintenance -->
+  <line x1="725" y1="315" x2="725" y2="355" stroke="#8B5CF6" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="740" y="338" font-size="6" fill="#8B5CF6">maintReq</text>
+
+  <!-- Running → Maintenance -->
+  <path d="M 312 315 L 312 380 L 600 380" fill="none" stroke="#8B5CF6" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="440" y="374" font-size="6" fill="#8B5CF6">maintScheduled</text>
+
+  <!-- Maintenance → Calibrating -->
+  <path d="M 600 400 L 315 400 L 315 156" fill="none" stroke="#F59E0B" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="420" y="408" font-size="6" fill="#F59E0B">maintComplete → recalibrate</text>
+
+  <!-- ═══ STOPPED ═══ -->
+  <rect x="85" y="355" width="130" height="48" rx="8" fill="#FEF2F2" stroke="#EF4444" stroke-width="2" filter="url(#shadow)"/>
+  <text x="150" y="373" text-anchor="middle" font-size="9" fill="#EF4444" font-weight="bold">Stopped</text>
+  <line x1="85" y1="379" x2="215" y2="379" stroke="#FECACA" stroke-width="0.5"/>
+  <text x="95" y="392" font-size="7" fill="#64748B">entry / logShutdownReason</text>
+  <text x="95" y="400" font-size="7" fill="#64748B">entry / notifyEnterprise</text>
+
+  <!-- Calibrate fail → Stopped -->
+  <path d="M 315 156 L 315 175 L 150 175 L 150 355" fill="none" stroke="#EF4444" stroke-width="1" marker-end="url(#arrR)"/>
+  <text x="230" y="182" font-size="6" fill="#EF4444">calFailed</text>
+
+  <!-- Degraded → Stopped -->
+  <path d="M 600 310 L 215 370" fill="none" stroke="#EF4444" stroke-width="1" marker-end="url(#arrR)"/>
+  <text x="400" y="340" font-size="6" fill="#EF4444">criticalFailure</text>
+
+  <!-- Running → Stopped (emergency) -->
+  <path d="M 85 260 L 60 260 L 60 379 L 85 379" fill="none" stroke="#EF4444" stroke-width="1.5" marker-end="url(#arrR)"/>
+  <text x="36" y="320" font-size="7" fill="#EF4444" font-weight="bold" transform="rotate(-90,36,320)">E-STOP</text>
+
+  <!-- Stopped → Initialising -->
+  <path d="M 150 355 L 150 175 L 110 175 L 110 156" fill="none" stroke="#10B981" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrG)"/>
+  <text x="125" y="168" font-size="6" fill="#10B981">restart</text>
+
+  <!-- ═══ MODEL LIFECYCLE (bottom) ═══ -->
+  <rect x="20" y="475" width="730" height="26" rx="4" fill="#10B981"/>
+  <text x="385" y="493" text-anchor="middle" font-size="10" fill="white" font-weight="bold">Model Lifecycle State Machine</text>
+
+  <!-- Model states -->
+  <rect x="50" y="520" width="90" height="30" rx="8" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5"/>
+  <text x="95" y="539" text-anchor="middle" font-size="8" fill="#10B981" font-weight="bold">Training</text>
+
+  <rect x="175" y="520" width="90" height="30" rx="8" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5"/>
+  <text x="220" y="539" text-anchor="middle" font-size="8" fill="#10B981" font-weight="bold">Validating</text>
+  <line x1="140" y1="535" x2="175" y2="535" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrG)"/>
+
+  <rect x="300" y="520" width="80" height="30" rx="8" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5"/>
+  <text x="340" y="539" text-anchor="middle" font-size="8" fill="#10B981" font-weight="bold">Staged</text>
+  <line x1="265" y1="535" x2="300" y2="535" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrG)"/>
+  <text x="283" y="528" font-size="6" fill="#10B981">pass</text>
+
+  <rect x="415" y="520" width="80" height="30" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="455" y="539" text-anchor="middle" font-size="8" fill="#F59E0B" font-weight="bold">Canary</text>
+  <line x1="380" y1="535" x2="415" y2="535" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrG)"/>
+
+  <rect x="530" y="520" width="90" height="30" rx="8" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="2"/>
+  <text x="575" y="539" text-anchor="middle" font-size="8" fill="#0EA5E9" font-weight="bold">Champion</text>
+  <line x1="495" y1="535" x2="530" y2="535" stroke="#0EA5E9" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="513" y="528" font-size="6" fill="#0EA5E9">metrics met</text>
+
+  <rect x="660" y="520" width="80" height="30" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="700" y="539" text-anchor="middle" font-size="8" fill="#94A3B8" font-weight="bold">Retired</text>
+  <line x1="620" y1="535" x2="660" y2="535" stroke="#94A3B8" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="640" y="528" font-size="6" fill="#94A3B8">EOL</text>
+
+  <!-- Validation fail → retrain loop -->
+  <path d="M 220 520 L 220 505 L 95 505 L 95 520" fill="none" stroke="#EF4444" stroke-width="1" marker-end="url(#arrR)"/>
+  <text x="158" y="500" text-anchor="middle" font-size="6" fill="#EF4444">fail → retrain</text>
+
+  <!-- Canary fail → retired -->
+  <path d="M 455 550 L 455 570 L 700 570 L 700 550" fill="none" stroke="#EF4444" stroke-width="0.8" marker-end="url(#arrR)"/>
+  <text x="580" y="566" text-anchor="middle" font-size="6" fill="#EF4444">metrics failed → rollback</text>
+
+  <!-- Challenger state -->
+  <rect x="530" y="590" width="90" height="26" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1"/>
+  <text x="575" y="607" text-anchor="middle" font-size="8" fill="#8B5CF6">Challenger</text>
+  <line x1="575" y1="550" x2="575" y2="590" stroke="#8B5CF6" stroke-width="0.8" marker-end="url(#arr)"/>
+  <text x="588" y="575" font-size="6" fill="#8B5CF6">new candidate</text>
+  <line x1="620" y1="603" x2="660" y2="545" stroke="#94A3B8" stroke-width="0.8" marker-end="url(#arr)"/>
+  <text x="650" y="580" font-size="6" fill="#94A3B8">replaced</text>
+
+  <!-- Initial node for model lifecycle -->
+  <circle cx="30" cy="535" r="8" fill="#10B981"/>
+  <line x1="38" y1="535" x2="50" y2="535" stroke="#10B981" stroke-width="1.5"/>
+
+  <!-- ═══ Legend ═══ -->
+  <rect x="780" y="475" width="390" height="175" rx="5" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="975" y="495" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F1B2D">Legend</text>
+  <rect x="800" y="508" width="30" height="16" rx="6" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.5"/>
+  <text x="840" y="520" font-size="8" fill="#64748B">Composite state (with sub-states)</text>
+  <rect x="800" y="530" width="30" height="16" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+  <text x="840" y="542" font-size="8" fill="#64748B">Simple state</text>
+  <rect x="800" y="552" width="30" height="16" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="2"/>
+  <text x="840" y="564" font-size="8" fill="#64748B">Terminal / error state</text>
+  <circle cx="815" cy="582" r="6" fill="#0F1B2D"/>
+  <text x="840" y="586" font-size="8" fill="#64748B">Initial pseudo-state</text>
+  <line x1="800" y1="600" x2="830" y2="600" stroke="#10B981" stroke-width="1.5" marker-end="url(#arrG)"/>
+  <text x="840" y="604" font-size="8" fill="#64748B">Normal transition</text>
+  <line x1="800" y1="618" x2="830" y2="618" stroke="#EF4444" stroke-width="1.5" marker-end="url(#arrR)"/>
+  <text x="840" y="622" font-size="8" fill="#64748B">Error / emergency transition</text>
+  <line x1="800" y1="636" x2="830" y2="636" stroke="#10B981" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arrG)"/>
+  <text x="840" y="640" font-size="8" fill="#64748B">Recovery transition</text>
+
+  <!-- Footer -->
+  <text x="600" y="690" text-anchor="middle" font-size="9" fill="#94A3B8">Visual Intelligence Reference Architecture v0.1 — SysML v2 State Machine Diagram</text>
+  <text x="600" y="705" text-anchor="middle" font-size="8" fill="#CBD5E1">2 state machines | 7+7 states | System lifecycle + Model lifecycle | Composite states with sub-states</text>
+</svg>

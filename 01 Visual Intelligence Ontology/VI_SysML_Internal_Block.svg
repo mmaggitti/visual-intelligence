@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%"><feDropShadow dx="1" dy="1" stdDeviation="2" flood-opacity="0.1"/></filter>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0F1B2D"/></marker>
+    <marker id="arrT" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0EA5E9"/></marker>
+    <marker id="arrG" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#10B981"/></marker>
+    <marker id="arrP" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8B5CF6"/></marker>
+  </defs>
+  <rect width="1200" height="700" fill="#FAFBFC" rx="8"/>
+  <text x="600" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F1B2D">VI Reference Architecture — Internal Block Diagram (SysML v2)</text>
+  <text x="600" y="44" text-anchor="middle" font-size="11" fill="#64748B">ibd viSystem : VISolutionSystem — Ports, connections, and typed item flows</text>
+
+  <!-- System boundary -->
+  <rect x="30" y="60" width="1140" height="560" rx="8" fill="none" stroke="#0F1B2D" stroke-width="2.5"/>
+  <text x="600" y="78" text-anchor="middle" font-size="10" fill="#0F1B2D" font-weight="bold">viSystem : VISolutionSystem</text>
+
+  <!-- ═══ EXTERNAL PORTS (on boundary) ═══ -->
+  <!-- Trigger In -->
+  <rect x="20" y="155" width="20" height="20" rx="2" fill="#0F1B2D"/>
+  <text x="10" y="190" text-anchor="middle" font-size="7" fill="#0F1B2D" transform="rotate(-90,10,190)">extTriggerIn</text>
+
+  <!-- Decision Out -->
+  <rect x="1160" y="155" width="20" height="20" rx="2" fill="#EF4444"/>
+  <text x="1190" y="175" text-anchor="middle" font-size="7" fill="#EF4444" transform="rotate(90,1190,175)">extDecisionOut</text>
+
+  <!-- Enterprise Out -->
+  <rect x="1160" y="350" width="20" height="20" rx="2" fill="#0F1B2D"/>
+  <text x="1190" y="370" text-anchor="middle" font-size="7" fill="#0F1B2D" transform="rotate(90,1190,370)">extEnterpriseOut</text>
+
+  <!-- Control Out -->
+  <rect x="1160" y="240" width="20" height="20" rx="2" fill="#F59E0B"/>
+  <text x="1190" y="260" text-anchor="middle" font-size="7" fill="#F59E0B" transform="rotate(90,1190,260)">extControlOut</text>
+
+  <!-- ═══ PIPELINE SUBSYSTEMS ═══ -->
+  <!-- Sensing -->
+  <rect x="60" y="105" width="160" height="110" rx="6" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="2" filter="url(#shadow)"/>
+  <text x="140" y="125" text-anchor="middle" font-size="10" fill="#0EA5E9" font-weight="bold">Sensing</text>
+  <text x="140" y="138" text-anchor="middle" font-size="7" fill="#64748B">L1 Channel</text>
+  <text x="75" y="158" font-size="7" fill="#64748B">cameras [1..*]</text>
+  <text x="75" y="168" font-size="7" fill="#64748B">illuminators [0..*]</text>
+  <text x="75" y="178" font-size="7" fill="#64748B">optics [1..*]</text>
+  <text x="75" y="188" font-size="7" fill="#64748B">grabber [0..1]</text>
+  <text x="75" y="198" font-size="7" fill="#64748B">compPhoto [0..1]</text>
+  <!-- Ports on Sensing -->
+  <rect x="52" y="155" width="16" height="12" rx="2" fill="#0EA5E9"/><text x="60" y="164" text-anchor="middle" font-size="5" fill="white">tIn</text>
+  <rect x="212" y="143" width="16" height="12" rx="2" fill="white" stroke="#0EA5E9" stroke-width="1"/><text x="220" y="152" text-anchor="middle" font-size="5" fill="#0EA5E9">fOut</text>
+
+  <!-- Perception -->
+  <rect x="275" y="105" width="160" height="100" rx="6" fill="#F0FDF4" stroke="#10B981" stroke-width="2" filter="url(#shadow)"/>
+  <text x="355" y="125" text-anchor="middle" font-size="10" fill="#10B981" font-weight="bold">Perception</text>
+  <text x="355" y="138" text-anchor="middle" font-size="7" fill="#64748B">L2 Perception</text>
+  <text x="290" y="158" font-size="7" fill="#64748B">preprocessor</text>
+  <text x="290" y="168" font-size="7" fill="#64748B">featureExtractor</text>
+  <text x="290" y="178" font-size="7" fill="#64748B">segmenter [0..1]</text>
+  <!-- Ports -->
+  <rect x="267" y="143" width="16" height="12" rx="2" fill="#10B981"/><text x="275" y="152" text-anchor="middle" font-size="5" fill="white">fIn</text>
+  <rect x="427" y="143" width="16" height="12" rx="2" fill="white" stroke="#10B981" stroke-width="1"/><text x="435" y="152" text-anchor="middle" font-size="5" fill="#10B981">ftOut</text>
+  <rect x="267" y="178" width="16" height="12" rx="2" fill="#10B981"/><text x="275" y="187" text-anchor="middle" font-size="5" fill="white">mIn</text>
+
+  <!-- Representation -->
+  <rect x="490" y="105" width="160" height="100" rx="6" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" filter="url(#shadow)"/>
+  <text x="570" y="125" text-anchor="middle" font-size="10" fill="#F59E0B" font-weight="bold">Representation</text>
+  <text x="570" y="138" text-anchor="middle" font-size="7" fill="#64748B">L3 Representation</text>
+  <text x="505" y="158" font-size="7" fill="#64748B">detector [0..1]</text>
+  <text x="505" y="168" font-size="7" fill="#64748B">measurer [0..1]</text>
+  <text x="505" y="178" font-size="7" fill="#64748B">reconstructor [0..1]</text>
+  <rect x="482" y="143" width="16" height="12" rx="2" fill="#F59E0B"/><text x="490" y="152" text-anchor="middle" font-size="5" fill="white">ftIn</text>
+  <rect x="642" y="143" width="16" height="12" rx="2" fill="white" stroke="#F59E0B" stroke-width="1"/><text x="650" y="152" text-anchor="middle" font-size="5" fill="#F59E0B">dOut</text>
+
+  <!-- Meaning -->
+  <rect x="705" y="105" width="155" height="100" rx="6" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="2" filter="url(#shadow)"/>
+  <text x="783" y="125" text-anchor="middle" font-size="10" fill="#8B5CF6" font-weight="bold">Meaning</text>
+  <text x="783" y="138" text-anchor="middle" font-size="7" fill="#64748B">L4 Meaning</text>
+  <text x="720" y="158" font-size="7" fill="#64748B">classifier [0..1]</text>
+  <text x="720" y="168" font-size="7" fill="#64748B">anomalyDetector [0..1]</text>
+  <text x="720" y="178" font-size="7" fill="#64748B">temporalReasoner [0..1]</text>
+  <rect x="697" y="143" width="16" height="12" rx="2" fill="#8B5CF6"/><text x="705" y="152" text-anchor="middle" font-size="5" fill="white">dIn</text>
+  <rect x="852" y="143" width="16" height="12" rx="2" fill="white" stroke="#8B5CF6" stroke-width="1"/><text x="860" y="152" text-anchor="middle" font-size="5" fill="#8B5CF6">cOut</text>
+  <rect x="697" y="178" width="16" height="12" rx="2" fill="#8B5CF6"/><text x="705" y="187" text-anchor="middle" font-size="5" fill="white">mIn</text>
+
+  <!-- Task -->
+  <rect x="915" y="105" width="155" height="100" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="2" filter="url(#shadow)"/>
+  <text x="993" y="125" text-anchor="middle" font-size="10" fill="#EF4444" font-weight="bold">Task</text>
+  <text x="993" y="138" text-anchor="middle" font-size="7" fill="#64748B">L5 Task</text>
+  <text x="930" y="158" font-size="7" fill="#64748B">decisionEngine</text>
+  <text x="930" y="168" font-size="7" fill="#64748B">actuatorInterface [0..1]</text>
+  <text x="930" y="178" font-size="7" fill="#64748B">reporter</text>
+  <rect x="907" y="143" width="16" height="12" rx="2" fill="#EF4444"/><text x="915" y="152" text-anchor="middle" font-size="5" fill="white">mIn</text>
+  <rect x="1062" y="143" width="16" height="12" rx="2" fill="white" stroke="#EF4444" stroke-width="1"/><text x="1070" y="152" text-anchor="middle" font-size="5" fill="#EF4444">dOut</text>
+  <rect x="1062" y="175" width="16" height="12" rx="2" fill="white" stroke="#F59E0B" stroke-width="1"/><text x="1070" y="184" text-anchor="middle" font-size="5" fill="#F59E0B">cOut</text>
+  <rect x="1062" y="195" width="16" height="12" rx="2" fill="white" stroke="#94A3B8" stroke-width="1"/><text x="1070" y="204" text-anchor="middle" font-size="5" fill="#94A3B8">sOut</text>
+
+  <!-- ═══ PIPELINE CONNECTIONS ═══ -->
+  <!-- ExtTrigger → Sensing -->
+  <line x1="40" y1="165" x2="52" y2="161" stroke="#0F1B2D" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Sensing → Perception: ImageFrame -->
+  <line x1="228" y1="149" x2="267" y2="149" stroke="#0EA5E9" stroke-width="2" marker-end="url(#arrT)"/>
+  <rect x="233" y="131" width="48" height="14" rx="2" fill="white" stroke="#0EA5E9" stroke-width="0.5"/>
+  <text x="257" y="141" text-anchor="middle" font-size="6" fill="#0EA5E9" font-weight="bold">ImageFrame</text>
+
+  <!-- Perception → Representation: FeatureMap -->
+  <line x1="443" y1="149" x2="482" y2="149" stroke="#10B981" stroke-width="2" marker-end="url(#arrG)"/>
+  <rect x="448" y="131" width="48" height="14" rx="2" fill="white" stroke="#10B981" stroke-width="0.5"/>
+  <text x="472" y="141" text-anchor="middle" font-size="6" fill="#10B981" font-weight="bold">FeatureMap</text>
+
+  <!-- Representation → Meaning: DetectionResult -->
+  <line x1="658" y1="149" x2="697" y2="149" stroke="#F59E0B" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="657" y="131" width="55" height="14" rx="2" fill="white" stroke="#F59E0B" stroke-width="0.5"/>
+  <text x="685" y="141" text-anchor="middle" font-size="6" fill="#F59E0B" font-weight="bold">DetectionResult</text>
+
+  <!-- Meaning → Task: Classification -->
+  <line x1="868" y1="149" x2="907" y2="149" stroke="#8B5CF6" stroke-width="2" marker-end="url(#arrP)"/>
+  <rect x="870" y="131" width="48" height="14" rx="2" fill="white" stroke="#8B5CF6" stroke-width="0.5"/>
+  <text x="894" y="141" text-anchor="middle" font-size="6" fill="#8B5CF6" font-weight="bold">Classification</text>
+
+  <!-- Task → ExtDecisionOut -->
+  <line x1="1078" y1="149" x2="1160" y2="165" stroke="#EF4444" stroke-width="2" marker-end="url(#arr)"/>
+  <!-- Task → ExtControlOut -->
+  <line x1="1078" y1="181" x2="1160" y2="250" stroke="#F59E0B" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- ═══ CROSS-CUTTING SUBSYSTEMS ═══ -->
+  <!-- Integration -->
+  <rect x="60" y="275" width="370" height="85" rx="6" fill="#F0F4FA" stroke="#0F1B2D" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="245" y="295" text-anchor="middle" font-size="10" fill="#0F1B2D" font-weight="bold">Integration</text>
+  <text x="75" y="315" font-size="7" fill="#64748B">commBus | dataManager | enterpriseConnector [0..*] | hmi [0..1]</text>
+  <rect x="52" y="310" width="16" height="12" rx="2" fill="#0F1B2D"/><text x="60" y="319" text-anchor="middle" font-size="5" fill="white">dIn</text>
+  <rect x="422" y="310" width="16" height="12" rx="2" fill="white" stroke="#0F1B2D" stroke-width="1"/><text x="430" y="319" text-anchor="middle" font-size="5" fill="#0F1B2D">dOut</text>
+
+  <!-- Task → Integration -->
+  <path d="M 993 205 L 993 310 L 438 310" fill="none" stroke="#0F1B2D" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="720" y="304" font-size="7" fill="#0F1B2D" font-weight="bold">Decision (result logging)</text>
+
+  <!-- Integration → Enterprise -->
+  <path d="M 430 340 L 1100 340 L 1100 360 L 1160 360" fill="none" stroke="#0F1B2D" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Operations -->
+  <rect x="490" y="275" width="370" height="85" rx="6" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="675" y="295" text-anchor="middle" font-size="10" fill="#10B981" font-weight="bold">Operations</text>
+  <text x="505" y="315" font-size="7" fill="#64748B">modelRegistry | inferenceMonitor | cicdPipeline | maintenanceMgr</text>
+  <rect x="482" y="310" width="16" height="12" rx="2" fill="#10B981"/><text x="490" y="319" text-anchor="middle" font-size="5" fill="white">dIn</text>
+  <rect x="852" y="295" width="16" height="12" rx="2" fill="white" stroke="#10B981" stroke-width="1"/><text x="860" y="304" text-anchor="middle" font-size="5" fill="#10B981">dOut</text>
+  <rect x="852" y="315" width="16" height="12" rx="2" fill="white" stroke="#10B981" stroke-width="1"/><text x="860" y="324" text-anchor="middle" font-size="5" fill="#10B981">sOut</text>
+
+  <!-- Task telemetry → Operations -->
+  <path d="M 1070 201 L 1090 201 L 1090 316 L 868 316" fill="none" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="1095" y="260" font-size="7" fill="#94A3B8" transform="rotate(90,1095,260)">telemetry</text>
+
+  <!-- Operations → Perception (model update) -->
+  <path d="M 868 301 L 890 301 L 890 250 L 355 250 L 355 205" fill="none" stroke="#10B981" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrG)"/>
+  <text x="625" y="244" font-size="7" fill="#10B981" font-weight="bold">ModelArtifact (hot-swap deploy)</text>
+
+  <!-- Operations → Meaning (model update) -->
+  <path d="M 868 301 L 890 301 L 890 250 L 783 250 L 783 205" fill="none" stroke="#10B981" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrG)"/>
+
+  <!-- Governance -->
+  <rect x="60" y="400" width="370" height="80" rx="6" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="245" y="420" text-anchor="middle" font-size="10" fill="#EF4444" font-weight="bold">Governance</text>
+  <text x="75" y="440" font-size="7" fill="#64748B">regulatoryScreener | privacyManager | riskAssessor | auditLogger</text>
+  <rect x="52" y="435" width="16" height="12" rx="2" fill="#EF4444"/><text x="60" y="444" text-anchor="middle" font-size="5" fill="white">dIn</text>
+  <rect x="422" y="435" width="16" height="12" rx="2" fill="white" stroke="#EF4444" stroke-width="1"/><text x="430" y="444" text-anchor="middle" font-size="5" fill="#EF4444">dOut</text>
+
+  <!-- Operations drift → Governance -->
+  <path d="M 675 360 L 675 441 L 438 441" fill="none" stroke="#EF4444" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="680" y="405" font-size="7" fill="#EF4444">DriftSignal (regulatory impact)</text>
+
+  <!-- Governance → Task (compliance constraints) -->
+  <path d="M 430 460 L 993 460 L 993 205" fill="none" stroke="#EF4444" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="710" y="455" font-size="7" fill="#EF4444">compliance constraints</text>
+
+  <!-- ═══ Legend ═══ -->
+  <rect x="490" y="505" width="660" height="55" rx="4" fill="white" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="510" y="522" font-size="9" fill="#0F1B2D" font-weight="bold">Legend</text>
+  <rect x="510" y="532" width="10" height="10" rx="2" fill="#0EA5E9"/>
+  <text x="528" y="541" font-size="7" fill="#64748B">Provided port (in)</text>
+  <rect x="610" y="532" width="10" height="10" rx="2" fill="white" stroke="#0EA5E9" stroke-width="1"/>
+  <text x="628" y="541" font-size="7" fill="#64748B">Required port (out)</text>
+  <line x1="720" y1="537" x2="750" y2="537" stroke="#0EA5E9" stroke-width="2" marker-end="url(#arrT)"/>
+  <text x="758" y="541" font-size="7" fill="#64748B">Pipeline flow</text>
+  <line x1="840" y1="537" x2="870" y2="537" stroke="#10B981" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrG)"/>
+  <text x="878" y="541" font-size="7" fill="#64748B">Model deploy</text>
+  <line x1="960" y1="537" x2="990" y2="537" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+  <text x="998" y="541" font-size="7" fill="#64748B">Telemetry/async</text>
+  <rect x="1070" y="530" width="28" height="14" rx="2" fill="white" stroke="#0EA5E9" stroke-width="0.8"/>
+  <text x="1084" y="540" text-anchor="middle" font-size="6" fill="#0EA5E9">Label</text>
+  <text x="1105" y="541" font-size="7" fill="#64748B">Item flow type</text>
+
+  <!-- Footer -->
+  <text x="600" y="635" text-anchor="middle" font-size="9" fill="#94A3B8">Visual Intelligence Reference Architecture v0.1 — SysML v2 Internal Block Diagram</text>
+  <text x="600" y="650" text-anchor="middle" font-size="8" fill="#CBD5E1">8 subsystem parts | 4 external ports | 5 pipeline connections | 4 cross-cutting connections | Typed item flows</text>
+</svg>

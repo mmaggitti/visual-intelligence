@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" font-family="Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="1" dy="1" stdDeviation="2" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrowHead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94A3B8"/>
+    </marker>
+    <linearGradient id="navyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1E3A5F"/>
+      <stop offset="100%" stop-color="#0F1B2D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="880" fill="#FAFBFC" rx="8"/>
+
+  <!-- Title -->
+  <text x="600" y="36" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F1B2D">VI Reference Architecture — Package Diagram (SysML v2)</text>
+  <text x="600" y="54" text-anchor="middle" font-size="11" fill="#64748B">pkg VISolution — Top-level namespace hierarchy mapped to ontology levels L1–L5 + cross-cutting concerns</text>
+
+  <!-- Root package outline -->
+  <rect x="30" y="68" width="1140" height="800" rx="6" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-dasharray="8 4"/>
+  <rect x="30" y="68" width="120" height="22" fill="#0F1B2D" rx="3"/>
+  <text x="90" y="83" text-anchor="middle" font-size="10" fill="white" font-weight="bold">«package» VISolution</text>
+
+  <!-- ═══ L1: Sensing ═══ -->
+  <rect x="55" y="105" width="210" height="230" rx="5" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="55" y="105" width="210" height="24" rx="5" fill="#0EA5E9"/>
+  <rect x="55" y="120" width="210" height="9" fill="#0EA5E9"/>
+  <text x="62" y="98" font-size="9" fill="#64748B" font-weight="bold">L1</text>
+  <text x="160" y="121" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Sensing</text>
+  <!-- Sub-packages -->
+  <rect x="68" y="140" width="184" height="24" rx="3" fill="white" stroke="#0EA5E9" stroke-width="0.8"/>
+  <text x="160" y="156" text-anchor="middle" font-size="9" fill="#1E293B">ImagingHardware</text>
+  <rect x="68" y="170" width="184" height="24" rx="3" fill="white" stroke="#0EA5E9" stroke-width="0.8"/>
+  <text x="160" y="186" text-anchor="middle" font-size="9" fill="#1E293B">Illumination</text>
+  <rect x="68" y="200" width="184" height="24" rx="3" fill="white" stroke="#0EA5E9" stroke-width="0.8"/>
+  <text x="160" y="216" text-anchor="middle" font-size="9" fill="#1E293B">Optics</text>
+  <rect x="68" y="230" width="184" height="24" rx="3" fill="white" stroke="#0EA5E9" stroke-width="0.8"/>
+  <text x="160" y="246" text-anchor="middle" font-size="9" fill="#1E293B">FrameAcquisition</text>
+  <rect x="68" y="260" width="184" height="24" rx="3" fill="white" stroke="#0EA5E9" stroke-width="0.8"/>
+  <text x="160" y="276" text-anchor="middle" font-size="9" fill="#1E293B">ComputationalPhotography</text>
+  <text x="160" y="325" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">Photons → Pixels</text>
+
+  <!-- ═══ L2: Perception ═══ -->
+  <rect x="290" y="105" width="210" height="190" rx="5" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="290" y="105" width="210" height="24" rx="5" fill="#10B981"/>
+  <rect x="290" y="120" width="210" height="9" fill="#10B981"/>
+  <text x="297" y="98" font-size="9" fill="#64748B" font-weight="bold">L2</text>
+  <text x="395" y="121" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Perception</text>
+  <rect x="303" y="140" width="184" height="24" rx="3" fill="white" stroke="#10B981" stroke-width="0.8"/>
+  <text x="395" y="156" text-anchor="middle" font-size="9" fill="#1E293B">Preprocessing</text>
+  <rect x="303" y="170" width="184" height="24" rx="3" fill="white" stroke="#10B981" stroke-width="0.8"/>
+  <text x="395" y="186" text-anchor="middle" font-size="9" fill="#1E293B">FeatureExtraction</text>
+  <rect x="303" y="200" width="184" height="24" rx="3" fill="white" stroke="#10B981" stroke-width="0.8"/>
+  <text x="395" y="216" text-anchor="middle" font-size="9" fill="#1E293B">Segmentation</text>
+  <text x="395" y="285" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">Pixels → Features</text>
+
+  <!-- ═══ L3: Representation ═══ -->
+  <rect x="525" y="105" width="210" height="190" rx="5" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="525" y="105" width="210" height="24" rx="5" fill="#F59E0B"/>
+  <rect x="525" y="120" width="210" height="9" fill="#F59E0B"/>
+  <text x="532" y="98" font-size="9" fill="#64748B" font-weight="bold">L3</text>
+  <text x="630" y="121" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Representation</text>
+  <rect x="538" y="140" width="184" height="24" rx="3" fill="white" stroke="#F59E0B" stroke-width="0.8"/>
+  <text x="630" y="156" text-anchor="middle" font-size="9" fill="#1E293B">ObjectDetection</text>
+  <rect x="538" y="170" width="184" height="24" rx="3" fill="white" stroke="#F59E0B" stroke-width="0.8"/>
+  <text x="630" y="186" text-anchor="middle" font-size="9" fill="#1E293B">Measurement</text>
+  <rect x="538" y="200" width="184" height="24" rx="3" fill="white" stroke="#F59E0B" stroke-width="0.8"/>
+  <text x="630" y="216" text-anchor="middle" font-size="9" fill="#1E293B">SceneReconstruction</text>
+  <text x="630" y="285" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">Features → Objects</text>
+
+  <!-- ═══ L4: Meaning ═══ -->
+  <rect x="760" y="105" width="210" height="190" rx="5" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="760" y="105" width="210" height="24" rx="5" fill="#8B5CF6"/>
+  <rect x="760" y="120" width="210" height="9" fill="#8B5CF6"/>
+  <text x="767" y="98" font-size="9" fill="#64748B" font-weight="bold">L4</text>
+  <text x="865" y="121" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Meaning</text>
+  <rect x="773" y="140" width="184" height="24" rx="3" fill="white" stroke="#8B5CF6" stroke-width="0.8"/>
+  <text x="865" y="156" text-anchor="middle" font-size="9" fill="#1E293B">Classification</text>
+  <rect x="773" y="170" width="184" height="24" rx="3" fill="white" stroke="#8B5CF6" stroke-width="0.8"/>
+  <text x="865" y="186" text-anchor="middle" font-size="9" fill="#1E293B">AnomalyDetection</text>
+  <rect x="773" y="200" width="184" height="24" rx="3" fill="white" stroke="#8B5CF6" stroke-width="0.8"/>
+  <text x="865" y="216" text-anchor="middle" font-size="9" fill="#1E293B">TemporalReasoning</text>
+  <text x="865" y="285" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">Objects → Scenes</text>
+
+  <!-- ═══ L5: Task ═══ -->
+  <rect x="995" y="105" width="160" height="190" rx="5" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="995" y="105" width="160" height="24" rx="5" fill="#EF4444"/>
+  <rect x="995" y="120" width="160" height="9" fill="#EF4444"/>
+  <text x="1002" y="98" font-size="9" fill="#64748B" font-weight="bold">L5</text>
+  <text x="1075" y="121" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Task</text>
+  <rect x="1008" y="140" width="134" height="24" rx="3" fill="white" stroke="#EF4444" stroke-width="0.8"/>
+  <text x="1075" y="156" text-anchor="middle" font-size="9" fill="#1E293B">DecisionEngine</text>
+  <rect x="1008" y="170" width="134" height="24" rx="3" fill="white" stroke="#EF4444" stroke-width="0.8"/>
+  <text x="1075" y="186" text-anchor="middle" font-size="9" fill="#1E293B">ActuatorInterface</text>
+  <rect x="1008" y="200" width="134" height="24" rx="3" fill="white" stroke="#EF4444" stroke-width="0.8"/>
+  <text x="1075" y="216" text-anchor="middle" font-size="9" fill="#1E293B">Reporting</text>
+  <text x="1075" y="285" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">Scenes → Actions</text>
+
+  <!-- ═══ Flow arrows between L1-L5 ═══ -->
+  <line x1="265" y1="200" x2="290" y2="200" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowHead)"/>
+  <line x1="500" y1="200" x2="525" y2="200" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowHead)"/>
+  <line x1="735" y1="200" x2="760" y2="200" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowHead)"/>
+  <line x1="970" y1="200" x2="995" y2="200" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowHead)"/>
+
+  <!-- ═══ CROSS-CUTTING SECTION LABEL ═══ -->
+  <text x="600" y="365" text-anchor="middle" font-size="12" fill="#64748B" font-weight="bold" letter-spacing="3">CROSS-CUTTING CONCERNS</text>
+  <line x1="55" y1="375" x2="1155" y2="375" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- ═══ Integration ═══ -->
+  <rect x="55" y="395" width="265" height="210" rx="5" fill="#F0F4FA" stroke="#0F1B2D" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="55" y="395" width="265" height="24" rx="5" fill="url(#navyGrad)"/>
+  <rect x="55" y="410" width="265" height="9" fill="url(#navyGrad)"/>
+  <text x="187" y="411" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Integration</text>
+  <rect x="68" y="425" width="239" height="24" rx="3" fill="white" stroke="#0F1B2D" stroke-width="0.8"/>
+  <text x="187" y="441" text-anchor="middle" font-size="9" fill="#1E293B">Communication</text>
+  <rect x="68" y="455" width="239" height="24" rx="3" fill="white" stroke="#0F1B2D" stroke-width="0.8"/>
+  <text x="187" y="471" text-anchor="middle" font-size="9" fill="#1E293B">DataManagement</text>
+  <rect x="68" y="485" width="239" height="24" rx="3" fill="white" stroke="#0F1B2D" stroke-width="0.8"/>
+  <text x="187" y="501" text-anchor="middle" font-size="9" fill="#1E293B">EnterpriseConnectors</text>
+  <rect x="68" y="515" width="239" height="24" rx="3" fill="white" stroke="#0F1B2D" stroke-width="0.8"/>
+  <text x="187" y="531" text-anchor="middle" font-size="9" fill="#1E293B">HumanMachineInterface</text>
+  <text x="187" y="595" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">Spans all levels — buses, storage, enterprise, HMI</text>
+
+  <!-- ═══ Operations ═══ -->
+  <rect x="345" y="395" width="265" height="210" rx="5" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="345" y="395" width="265" height="24" rx="5" fill="#10B981"/>
+  <rect x="345" y="410" width="265" height="9" fill="#10B981"/>
+  <text x="477" y="411" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Operations</text>
+  <rect x="358" y="425" width="239" height="24" rx="3" fill="white" stroke="#10B981" stroke-width="0.8"/>
+  <text x="477" y="441" text-anchor="middle" font-size="9" fill="#1E293B">ModelLifecycle</text>
+  <rect x="358" y="455" width="239" height="24" rx="3" fill="white" stroke="#10B981" stroke-width="0.8"/>
+  <text x="477" y="471" text-anchor="middle" font-size="9" fill="#1E293B">Monitoring</text>
+  <rect x="358" y="485" width="239" height="24" rx="3" fill="white" stroke="#10B981" stroke-width="0.8"/>
+  <text x="477" y="501" text-anchor="middle" font-size="9" fill="#1E293B">CICDPipeline</text>
+  <rect x="358" y="515" width="239" height="24" rx="3" fill="white" stroke="#10B981" stroke-width="0.8"/>
+  <text x="477" y="531" text-anchor="middle" font-size="9" fill="#1E293B">Maintenance</text>
+  <text x="477" y="595" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">MLOps, drift, CI/CD, recalibration</text>
+
+  <!-- ═══ Governance ═══ -->
+  <rect x="635" y="395" width="265" height="210" rx="5" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="635" y="395" width="265" height="24" rx="5" fill="#EF4444"/>
+  <rect x="635" y="410" width="265" height="9" fill="#EF4444"/>
+  <text x="767" y="411" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Governance</text>
+  <rect x="648" y="425" width="239" height="24" rx="3" fill="white" stroke="#EF4444" stroke-width="0.8"/>
+  <text x="767" y="441" text-anchor="middle" font-size="9" fill="#1E293B">RegulatoryCompliance</text>
+  <rect x="648" y="455" width="239" height="24" rx="3" fill="white" stroke="#EF4444" stroke-width="0.8"/>
+  <text x="767" y="471" text-anchor="middle" font-size="9" fill="#1E293B">DataPrivacy</text>
+  <rect x="648" y="485" width="239" height="24" rx="3" fill="white" stroke="#EF4444" stroke-width="0.8"/>
+  <text x="767" y="501" text-anchor="middle" font-size="9" fill="#1E293B">RiskManagement</text>
+  <rect x="648" y="515" width="239" height="24" rx="3" fill="white" stroke="#EF4444" stroke-width="0.8"/>
+  <text x="767" y="531" text-anchor="middle" font-size="9" fill="#1E293B">AuditAndTraceability</text>
+  <text x="767" y="595" text-anchor="middle" font-size="8" fill="#94A3B8" font-style="italic">EU AI Act, GDPR, risk, audit trail</text>
+
+  <!-- ═══ Vertical dependency arrows from L1-L5 down to cross-cutting ═══ -->
+  <line x1="160" y1="335" x2="160" y2="395" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="395" y1="295" x2="395" y2="395" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="630" y1="295" x2="630" y2="395" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="865" y1="295" x2="865" y2="395" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+  <line x1="1075" y1="295" x2="1075" y2="395" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <!-- Cross-cutting horizontal span bar -->
+  <rect x="55" y="620" width="845" height="3" fill="#CBD5E1" rx="1"/>
+  <text x="477" y="640" text-anchor="middle" font-size="8" fill="#94A3B8">Cross-cutting packages have dependencies on all pipeline packages (L1–L5)</text>
+
+  <!-- ═══ Legend ═══ -->
+  <rect x="935" y="395" width="220" height="210" rx="5" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1045" y="415" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F1B2D">Legend</text>
+  <rect x="950" y="428" width="14" height="14" rx="2" fill="#0EA5E9"/>
+  <text x="972" y="440" font-size="9" fill="#1E293B">L1 Sensing (Channel)</text>
+  <rect x="950" y="450" width="14" height="14" rx="2" fill="#10B981"/>
+  <text x="972" y="462" font-size="9" fill="#1E293B">L2 Perception (Features)</text>
+  <rect x="950" y="472" width="14" height="14" rx="2" fill="#F59E0B"/>
+  <text x="972" y="484" font-size="9" fill="#1E293B">L3 Representation (Objects)</text>
+  <rect x="950" y="494" width="14" height="14" rx="2" fill="#8B5CF6"/>
+  <text x="972" y="506" font-size="9" fill="#1E293B">L4 Meaning (Scenes)</text>
+  <rect x="950" y="516" width="14" height="14" rx="2" fill="#EF4444"/>
+  <text x="972" y="528" font-size="9" fill="#1E293B">L5 Task (Actions)</text>
+  <line x1="950" y1="543" x2="1140" y2="543" stroke="#E2E8F0" stroke-width="0.5"/>
+  <line x1="950" y1="556" x2="964" y2="556" stroke="#94A3B8" stroke-width="1.5" marker-end="url(#arrowHead)"/>
+  <text x="972" y="560" font-size="9" fill="#1E293B">Data flow direction</text>
+  <line x1="950" y1="575" x2="964" y2="575" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="972" y="579" font-size="9" fill="#1E293B">Cross-cutting dependency</text>
+  <rect x="950" y="590" width="14" height="14" rx="2" fill="white" stroke="#0F1B2D" stroke-width="0.8"/>
+  <text x="972" y="602" font-size="9" fill="#1E293B">Sub-package</text>
+
+  <!-- ═══ Ontology mapping bar ═══ -->
+  <rect x="55" y="660" width="1100" height="50" rx="5" fill="#0F1B2D"/>
+  <text x="600" y="678" text-anchor="middle" font-size="10" fill="#94A3B8" font-weight="bold">VI ONTOLOGY LEVEL MAPPING</text>
+  <text x="160" y="698" text-anchor="middle" font-size="10" fill="#0EA5E9" font-weight="bold">L1 Channel</text>
+  <text x="160" y="706" text-anchor="middle" font-size="7" fill="#94A3B8">(Pixels)</text>
+  <text x="395" y="698" text-anchor="middle" font-size="10" fill="#10B981" font-weight="bold">L2 Perception</text>
+  <text x="395" y="706" text-anchor="middle" font-size="7" fill="#94A3B8">(Features)</text>
+  <text x="630" y="698" text-anchor="middle" font-size="10" fill="#F59E0B" font-weight="bold">L3 Representation</text>
+  <text x="630" y="706" text-anchor="middle" font-size="7" fill="#94A3B8">(Objects)</text>
+  <text x="865" y="698" text-anchor="middle" font-size="10" fill="#8B5CF6" font-weight="bold">L4 Meaning</text>
+  <text x="865" y="706" text-anchor="middle" font-size="7" fill="#94A3B8">(Scenes)</text>
+  <text x="1075" y="698" text-anchor="middle" font-size="10" fill="#EF4444" font-weight="bold">L5 Task</text>
+  <text x="1075" y="706" text-anchor="middle" font-size="7" fill="#94A3B8">(Actions)</text>
+
+  <!-- Arrows between ontology levels -->
+  <text x="278" y="700" text-anchor="middle" font-size="14" fill="#475569">→</text>
+  <text x="513" y="700" text-anchor="middle" font-size="14" fill="#475569">→</text>
+  <text x="748" y="700" text-anchor="middle" font-size="14" fill="#475569">→</text>
+  <text x="970" y="700" text-anchor="middle" font-size="14" fill="#475569">→</text>
+
+  <!-- Five Problem Types bar -->
+  <rect x="55" y="725" width="1100" height="38" rx="5" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="600" y="740" text-anchor="middle" font-size="9" fill="#64748B" font-weight="bold">FIVE CANONICAL PROBLEM TYPES (Span L3–L5)</text>
+  <text x="160" y="756" text-anchor="middle" font-size="10" fill="#0F1B2D" font-weight="bold">Identify</text>
+  <text x="380" y="756" text-anchor="middle" font-size="10" fill="#0F1B2D" font-weight="bold">Measure</text>
+  <text x="600" y="756" text-anchor="middle" font-size="10" fill="#0F1B2D" font-weight="bold">Verify</text>
+  <text x="820" y="756" text-anchor="middle" font-size="10" fill="#0F1B2D" font-weight="bold">Track</text>
+  <text x="1040" y="756" text-anchor="middle" font-size="10" fill="#0F1B2D" font-weight="bold">Control</text>
+
+  <!-- Footer -->
+  <text x="600" y="845" text-anchor="middle" font-size="9" fill="#94A3B8">Visual Intelligence Reference Architecture v0.1 — SysML v2 Package Diagram</text>
+  <text x="600" y="860" text-anchor="middle" font-size="8" fill="#CBD5E1">7 first-class packages | 22 sub-packages | 5 ontology levels + 3 cross-cutting concerns</text>
+</svg>

@@ -1,0 +1,407 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1100" font-family="Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-2%" width="104%" height="104%">
+      <feDropShadow dx="1" dy="1" stdDeviation="2" flood-opacity="0.1"/>
+    </filter>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94A3B8"/>
+    </marker>
+    <marker id="diamond" markerWidth="12" markerHeight="8" refX="0" refY="4" orient="auto">
+      <polygon points="0 4, 6 0, 12 4, 6 8" fill="#0F1B2D"/>
+    </marker>
+    <marker id="hollowDiamond" markerWidth="12" markerHeight="8" refX="0" refY="4" orient="auto">
+      <polygon points="0 4, 6 0, 12 4, 6 8" fill="white" stroke="#0F1B2D" stroke-width="1"/>
+    </marker>
+    <marker id="hollowTriangle" markerWidth="12" markerHeight="10" refX="0" refY="5" orient="auto">
+      <polygon points="0 5, 12 0, 12 10" fill="white" stroke="#64748B" stroke-width="1.5"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1400" height="1100" fill="#FAFBFC" rx="8"/>
+
+  <!-- Title -->
+  <text x="700" y="32" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F1B2D">VI Reference Architecture — Block Definition Diagram (SysML v2)</text>
+  <text x="700" y="50" text-anchor="middle" font-size="11" fill="#64748B">bdd VISolution — Part definitions, attributes, ports, and generalisation hierarchy</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- ABSTRACT BASE: VIComponent -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="540" y="68" width="320" height="105" rx="4" fill="#F8FAFC" stroke="#0F1B2D" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="540" y="68" width="320" height="22" rx="4" fill="#0F1B2D"/>
+  <rect x="540" y="82" width="320" height="8" fill="#0F1B2D"/>
+  <text x="700" y="84" text-anchor="middle" font-size="10" fill="white" font-weight="bold">«abstract» VIComponent</text>
+  <line x1="540" y1="95" x2="860" y2="95" stroke="#CBD5E1" stroke-width="0.5"/>
+  <text x="552" y="108" font-size="8" fill="#64748B">componentId : String</text>
+  <text x="552" y="119" font-size="8" fill="#64748B">name : String</text>
+  <text x="552" y="130" font-size="8" fill="#64748B">version : String</text>
+  <text x="552" y="141" font-size="8" fill="#64748B">vendor : String</text>
+  <line x1="540" y1="148" x2="860" y2="148" stroke="#CBD5E1" stroke-width="0.5"/>
+  <text x="552" y="160" font-size="8" fill="#0EA5E9">port dataIn : DataPort</text>
+  <text x="552" y="168" font-size="8" fill="#0EA5E9">port dataOut : DataPort</text>
+  <!-- Port symbols -->
+  <rect x="536" y="155" width="8" height="8" fill="#0EA5E9" stroke="#0EA5E9" stroke-width="1"/>
+  <rect x="536" y="163" width="8" height="8" fill="white" stroke="#0EA5E9" stroke-width="1"/>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- TOP-LEVEL: VISolutionSystem -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="20" y="68" width="280" height="130" rx="4" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="2" filter="url(#shadow)"/>
+  <rect x="20" y="68" width="280" height="22" rx="4" fill="#0EA5E9"/>
+  <rect x="20" y="82" width="280" height="8" fill="#0EA5E9"/>
+  <text x="160" y="84" text-anchor="middle" font-size="10" fill="white" font-weight="bold">«part def» VISolutionSystem</text>
+  <line x1="20" y1="95" x2="300" y2="95" stroke="#B8D4E8" stroke-width="0.5"/>
+  <text x="32" y="108" font-size="8" fill="#64748B">systemThroughput : Throughput</text>
+  <text x="32" y="119" font-size="8" fill="#64748B">endToEndLatency : Latency</text>
+  <text x="32" y="130" font-size="8" fill="#64748B">overallAccuracy : Accuracy</text>
+  <text x="32" y="141" font-size="8" fill="#64748B">deploymentTarget : DeploymentTarget</text>
+  <line x1="20" y1="148" x2="300" y2="148" stroke="#B8D4E8" stroke-width="0.5"/>
+  <text x="32" y="160" font-size="8" fill="#1E293B">part sensing : SensingSubsystem</text>
+  <text x="32" y="170" font-size="8" fill="#1E293B">part perception : PerceptionSubsystem</text>
+  <text x="32" y="180" font-size="8" fill="#1E293B">part ... (8 subsystems total)</text>
+
+  <!-- Composition arrow from VISolutionSystem down -->
+  <line x1="160" y1="198" x2="160" y2="240" stroke="#0F1B2D" stroke-width="1.5" marker-start="url(#diamond)"/>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- ROW 1: Pipeline Subsystems (L1–L5) -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+
+  <!-- SensingSubsystem -->
+  <rect x="20" y="240" width="250" height="135" rx="4" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="20" y="240" width="250" height="20" rx="4" fill="#0EA5E9"/>
+  <rect x="20" y="253" width="250" height="7" fill="#0EA5E9"/>
+  <text x="145" y="255" text-anchor="middle" font-size="9" fill="white" font-weight="bold">SensingSubsystem</text>
+  <text x="28" y="276" font-size="7.5" fill="#1E293B">part cameras : Camera [1..*]</text>
+  <text x="28" y="287" font-size="7.5" fill="#1E293B">part illuminators : Illuminator [0..*]</text>
+  <text x="28" y="298" font-size="7.5" fill="#1E293B">part optics : OpticalAssembly [1..*]</text>
+  <text x="28" y="309" font-size="7.5" fill="#1E293B">part grabber : FrameGrabber [0..1]</text>
+  <text x="28" y="320" font-size="7.5" fill="#1E293B">part compPhoto : CompPhotoEngine [0..1]</text>
+  <line x1="20" y1="328" x2="270" y2="328" stroke="#B8D4E8" stroke-width="0.5"/>
+  <text x="28" y="340" font-size="7.5" fill="#0EA5E9">port triggerIn : TriggerPort</text>
+  <text x="28" y="351" font-size="7.5" fill="#0EA5E9">port framesOut : DataPort → ImageFrame</text>
+  <!-- L1 badge -->
+  <rect x="240" y="244" width="24" height="12" rx="2" fill="white" opacity="0.8"/>
+  <text x="252" y="253" text-anchor="middle" font-size="7" fill="#0EA5E9" font-weight="bold">L1</text>
+
+  <!-- PerceptionSubsystem -->
+  <rect x="295" y="240" width="240" height="115" rx="4" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="295" y="240" width="240" height="20" rx="4" fill="#10B981"/>
+  <rect x="295" y="253" width="240" height="7" fill="#10B981"/>
+  <text x="415" y="255" text-anchor="middle" font-size="9" fill="white" font-weight="bold">PerceptionSubsystem</text>
+  <text x="303" y="276" font-size="7.5" fill="#1E293B">part preprocessor : ImagePreprocessor</text>
+  <text x="303" y="287" font-size="7.5" fill="#1E293B">part featureExtractor : FeatureExtractor</text>
+  <text x="303" y="298" font-size="7.5" fill="#1E293B">part segmenter : Segmenter [0..1]</text>
+  <line x1="295" y1="305" x2="535" y2="305" stroke="#BBE8D5" stroke-width="0.5"/>
+  <text x="303" y="318" font-size="7.5" fill="#0EA5E9">port framesIn : DataPort</text>
+  <text x="303" y="329" font-size="7.5" fill="#0EA5E9">port featuresOut : DataPort → FeatureMap</text>
+  <rect x="505" y="244" width="24" height="12" rx="2" fill="white" opacity="0.8"/>
+  <text x="517" y="253" text-anchor="middle" font-size="7" fill="#10B981" font-weight="bold">L2</text>
+
+  <!-- RepresentationSubsystem -->
+  <rect x="560" y="240" width="250" height="125" rx="4" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="560" y="240" width="250" height="20" rx="4" fill="#F59E0B"/>
+  <rect x="560" y="253" width="250" height="7" fill="#F59E0B"/>
+  <text x="685" y="255" text-anchor="middle" font-size="9" fill="white" font-weight="bold">RepresentationSubsystem</text>
+  <text x="568" y="276" font-size="7.5" fill="#1E293B">part detector : ObjectDetector [0..1]</text>
+  <text x="568" y="287" font-size="7.5" fill="#1E293B">part measurer : DimensionalMeasurer [0..1]</text>
+  <text x="568" y="298" font-size="7.5" fill="#1E293B">part reconstructor : SceneReconstructor [0..1]</text>
+  <line x1="560" y1="305" x2="810" y2="305" stroke="#FBBF24" stroke-width="0.5"/>
+  <text x="568" y="318" font-size="7.5" fill="#0EA5E9">port featuresIn : DataPort</text>
+  <text x="568" y="329" font-size="7.5" fill="#0EA5E9">port detectionsOut : DataPort → DetectionResult</text>
+  <text x="568" y="340" font-size="7.5" fill="#0EA5E9">port measurementsOut : DataPort → MeasurementResult</text>
+  <rect x="780" y="244" width="24" height="12" rx="2" fill="white" opacity="0.8"/>
+  <text x="792" y="253" text-anchor="middle" font-size="7" fill="#F59E0B" font-weight="bold">L3</text>
+
+  <!-- MeaningSubsystem -->
+  <rect x="835" y="240" width="250" height="125" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="835" y="240" width="250" height="20" rx="4" fill="#8B5CF6"/>
+  <rect x="835" y="253" width="250" height="7" fill="#8B5CF6"/>
+  <text x="960" y="255" text-anchor="middle" font-size="9" fill="white" font-weight="bold">MeaningSubsystem</text>
+  <text x="843" y="276" font-size="7.5" fill="#1E293B">part classifier : Classifier [0..1]</text>
+  <text x="843" y="287" font-size="7.5" fill="#1E293B">part anomalyDetector : AnomalyDetector [0..1]</text>
+  <text x="843" y="298" font-size="7.5" fill="#1E293B">part temporalReasoner : TemporalReasoner [0..1]</text>
+  <line x1="835" y1="305" x2="1085" y2="305" stroke="#C4B5FD" stroke-width="0.5"/>
+  <text x="843" y="318" font-size="7.5" fill="#0EA5E9">port detectionsIn : DataPort</text>
+  <text x="843" y="329" font-size="7.5" fill="#0EA5E9">port classificationsOut : DataPort</text>
+  <text x="843" y="340" font-size="7.5" fill="#0EA5E9">port anomaliesOut : DataPort</text>
+  <rect x="1055" y="244" width="24" height="12" rx="2" fill="white" opacity="0.8"/>
+  <text x="1067" y="253" text-anchor="middle" font-size="7" fill="#8B5CF6" font-weight="bold">L4</text>
+
+  <!-- TaskSubsystem -->
+  <rect x="1110" y="240" width="270" height="135" rx="4" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="1110" y="240" width="270" height="20" rx="4" fill="#EF4444"/>
+  <rect x="1110" y="253" width="270" height="7" fill="#EF4444"/>
+  <text x="1245" y="255" text-anchor="middle" font-size="9" fill="white" font-weight="bold">TaskSubsystem</text>
+  <text x="1118" y="276" font-size="7.5" fill="#64748B">activeProblemTypes : ProblemType [1..*]</text>
+  <line x1="1110" y1="283" x2="1380" y2="283" stroke="#FECACA" stroke-width="0.5"/>
+  <text x="1118" y="296" font-size="7.5" fill="#1E293B">part decisionEngine : DecisionEngine</text>
+  <text x="1118" y="307" font-size="7.5" fill="#1E293B">part actuatorInterface : ActuatorInterface [0..1]</text>
+  <text x="1118" y="318" font-size="7.5" fill="#1E293B">part reporter : Reporter</text>
+  <line x1="1110" y1="325" x2="1380" y2="325" stroke="#FECACA" stroke-width="0.5"/>
+  <text x="1118" y="338" font-size="7.5" fill="#0EA5E9">port meaningIn : DataPort</text>
+  <text x="1118" y="349" font-size="7.5" fill="#0EA5E9">port decisionsOut : DataPort → Decision</text>
+  <text x="1118" y="360" font-size="7.5" fill="#0EA5E9">port controlOut : ControlPort</text>
+  <rect x="1350" y="244" width="24" height="12" rx="2" fill="white" opacity="0.8"/>
+  <text x="1362" y="253" text-anchor="middle" font-size="7" fill="#EF4444" font-weight="bold">L5</text>
+
+  <!-- ═══ Connection arrows between subsystems ═══ -->
+  <line x1="270" y1="310" x2="295" y2="310" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="283" y="305" text-anchor="middle" font-size="6" fill="#94A3B8">ImageFrame</text>
+  <line x1="535" y1="310" x2="560" y2="310" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="548" y="305" text-anchor="middle" font-size="6" fill="#94A3B8">FeatureMap</text>
+  <line x1="810" y1="310" x2="835" y2="310" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="823" y="305" text-anchor="middle" font-size="6" fill="#94A3B8">DetectionResult</text>
+  <line x1="1085" y1="310" x2="1110" y2="310" stroke="#94A3B8" stroke-width="1.2" marker-end="url(#arrow)"/>
+  <text x="1098" y="305" text-anchor="middle" font-size="6" fill="#94A3B8">Classifications</text>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- ROW 2: Concrete Part Definitions (Leaf Parts) -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+
+  <!-- Generalisation arrows from VIComponent to subsystems -->
+  <line x1="700" y1="173" x2="700" y2="196" stroke="#64748B" stroke-width="1" stroke-dasharray="5 3"/>
+  <line x1="145" y1="196" x2="1245" y2="196" stroke="#64748B" stroke-width="1" stroke-dasharray="5 3"/>
+  <line x1="145" y1="196" x2="145" y2="240" stroke="#64748B" stroke-width="1"/>
+  <line x1="415" y1="196" x2="415" y2="240" stroke="#64748B" stroke-width="1"/>
+  <line x1="685" y1="196" x2="685" y2="240" stroke="#64748B" stroke-width="1"/>
+  <line x1="960" y1="196" x2="960" y2="240" stroke="#64748B" stroke-width="1"/>
+  <line x1="1245" y1="196" x2="1245" y2="240" stroke="#64748B" stroke-width="1"/>
+  <!-- Generalisation triangle at top -->
+  <polygon points="694 196, 700 185, 706 196" fill="white" stroke="#64748B" stroke-width="1.2"/>
+
+  <!-- ─── Sensing leaf parts ─── -->
+  <g transform="translate(0,395)">
+    <!-- Camera -->
+    <rect x="20" y="0" width="175" height="100" rx="3" fill="white" stroke="#0EA5E9" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="20" y="0" width="175" height="17" rx="3" fill="#0EA5E9" opacity="0.15"/>
+    <rect x="20" y="12" width="175" height="5" fill="#0EA5E9" opacity="0.15"/>
+    <text x="108" y="12" text-anchor="middle" font-size="8" fill="#0EA5E9" font-weight="bold">Camera</text>
+    <text x="28" y="30" font-size="7" fill="#64748B">modality : SensorModality</text>
+    <text x="28" y="40" font-size="7" fill="#64748B">resolutionX : Integer</text>
+    <text x="28" y="50" font-size="7" fill="#64748B">resolutionY : Integer</text>
+    <text x="28" y="60" font-size="7" fill="#64748B">pixelSizeUm : Real</text>
+    <text x="28" y="70" font-size="7" fill="#64748B">maxFrameRate : FrameRate</text>
+    <text x="28" y="80" font-size="7" fill="#64748B">bitDepth : Integer</text>
+    <text x="28" y="90" font-size="7" fill="#64748B">interface : String</text>
+
+    <!-- Illuminator -->
+    <rect x="205" y="0" width="155" height="80" rx="3" fill="white" stroke="#0EA5E9" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="205" y="0" width="155" height="17" rx="3" fill="#0EA5E9" opacity="0.15"/>
+    <rect x="205" y="12" width="155" height="5" fill="#0EA5E9" opacity="0.15"/>
+    <text x="283" y="12" text-anchor="middle" font-size="8" fill="#0EA5E9" font-weight="bold">Illuminator</text>
+    <text x="213" y="30" font-size="7" fill="#64748B">wavelength : Wavelength</text>
+    <text x="213" y="40" font-size="7" fill="#64748B">powerWatts : Real</text>
+    <text x="213" y="50" font-size="7" fill="#64748B">strobeCapable : Boolean</text>
+    <text x="213" y="60" font-size="7" fill="#64748B">geometry : String</text>
+  </g>
+
+  <!-- Composition lines from SensingSubsystem to leaf parts -->
+  <line x1="108" y1="375" x2="108" y2="395" stroke="#0F1B2D" stroke-width="1" marker-start="url(#diamond)"/>
+  <line x1="283" y1="375" x2="283" y2="395" stroke="#0F1B2D" stroke-width="1" marker-start="url(#diamond)"/>
+
+  <!-- ─── Perception leaf parts ─── -->
+  <g transform="translate(370,395)">
+    <rect x="0" y="0" width="155" height="70" rx="3" fill="white" stroke="#10B981" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="155" height="17" rx="3" fill="#10B981" opacity="0.15"/>
+    <rect x="0" y="12" width="155" height="5" fill="#10B981" opacity="0.15"/>
+    <text x="78" y="12" text-anchor="middle" font-size="8" fill="#10B981" font-weight="bold">FeatureExtractor</text>
+    <text x="8" y="30" font-size="7" fill="#64748B">extractorType : InferenceMode</text>
+    <text x="8" y="40" font-size="7" fill="#64748B">backboneName : String</text>
+    <text x="8" y="50" font-size="7" fill="#64748B">embeddingDim : Integer</text>
+
+    <rect x="165" y="0" width="135" height="60" rx="3" fill="white" stroke="#10B981" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="165" y="0" width="135" height="17" rx="3" fill="#10B981" opacity="0.15"/>
+    <rect x="165" y="12" width="135" height="5" fill="#10B981" opacity="0.15"/>
+    <text x="233" y="12" text-anchor="middle" font-size="8" fill="#10B981" font-weight="bold">Segmenter</text>
+    <text x="173" y="30" font-size="7" fill="#64748B">segmentationType : String</text>
+    <text x="173" y="40" font-size="7" fill="#64748B">numClasses : Integer</text>
+  </g>
+  <line x1="448" y1="355" x2="448" y2="395" stroke="#0F1B2D" stroke-width="1" marker-start="url(#diamond)"/>
+
+  <!-- ─── Representation leaf parts ─── -->
+  <g transform="translate(690,395)">
+    <rect x="0" y="0" width="160" height="70" rx="3" fill="white" stroke="#F59E0B" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="160" height="17" rx="3" fill="#F59E0B" opacity="0.15"/>
+    <rect x="0" y="12" width="160" height="5" fill="#F59E0B" opacity="0.15"/>
+    <text x="80" y="12" text-anchor="middle" font-size="8" fill="#F59E0B" font-weight="bold">ObjectDetector</text>
+    <text x="8" y="30" font-size="7" fill="#64748B">detectorArchitecture : String</text>
+    <text x="8" y="40" font-size="7" fill="#64748B">inferenceMode : InferenceMode</text>
+    <text x="8" y="50" font-size="7" fill="#64748B">confidenceThreshold : Real</text>
+
+    <rect x="170" y="0" width="150" height="60" rx="3" fill="white" stroke="#F59E0B" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="170" y="0" width="150" height="17" rx="3" fill="#F59E0B" opacity="0.15"/>
+    <rect x="170" y="12" width="150" height="5" fill="#F59E0B" opacity="0.15"/>
+    <text x="245" y="12" text-anchor="middle" font-size="8" fill="#F59E0B" font-weight="bold">DimensionalMeasurer</text>
+    <text x="178" y="30" font-size="7" fill="#64748B">calibrationModel : String</text>
+    <text x="178" y="40" font-size="7" fill="#64748B">repeatabilityUm : Real</text>
+  </g>
+  <line x1="770" y1="365" x2="770" y2="395" stroke="#0F1B2D" stroke-width="1" marker-start="url(#diamond)"/>
+
+  <!-- ─── Meaning leaf parts ─── -->
+  <g transform="translate(1020,395)">
+    <rect x="0" y="0" width="150" height="60" rx="3" fill="white" stroke="#8B5CF6" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="150" height="17" rx="3" fill="#8B5CF6" opacity="0.15"/>
+    <rect x="0" y="12" width="150" height="5" fill="#8B5CF6" opacity="0.15"/>
+    <text x="75" y="12" text-anchor="middle" font-size="8" fill="#8B5CF6" font-weight="bold">AnomalyDetector</text>
+    <text x="8" y="30" font-size="7" fill="#64748B">method : String</text>
+    <text x="8" y="40" font-size="7" fill="#64748B">anomalyThreshold : Real</text>
+
+    <rect x="160" y="0" width="140" height="60" rx="3" fill="white" stroke="#8B5CF6" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="160" y="0" width="140" height="17" rx="3" fill="#8B5CF6" opacity="0.15"/>
+    <rect x="160" y="12" width="140" height="5" fill="#8B5CF6" opacity="0.15"/>
+    <text x="230" y="12" text-anchor="middle" font-size="8" fill="#8B5CF6" font-weight="bold">Classifier</text>
+    <text x="168" y="30" font-size="7" fill="#64748B">taxonomy : String [1..*]</text>
+    <text x="168" y="40" font-size="7" fill="#64748B">inferenceMode : InferenceMode</text>
+  </g>
+  <line x1="1095" y1="365" x2="1095" y2="395" stroke="#0F1B2D" stroke-width="1" marker-start="url(#diamond)"/>
+
+  <!-- ─── Task leaf parts ─── -->
+  <g transform="translate(1120,510)">
+    <rect x="0" y="0" width="155" height="80" rx="3" fill="white" stroke="#EF4444" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="0" y="0" width="155" height="17" rx="3" fill="#EF4444" opacity="0.15"/>
+    <rect x="0" y="12" width="155" height="5" fill="#EF4444" opacity="0.15"/>
+    <text x="78" y="12" text-anchor="middle" font-size="8" fill="#EF4444" font-weight="bold">DecisionEngine</text>
+    <text x="8" y="30" font-size="7" fill="#64748B">rules : String [0..*]</text>
+    <text x="8" y="40" font-size="7" fill="#64748B">confidenceGate : Real</text>
+    <text x="8" y="50" font-size="7" fill="#64748B">escalationPolicy : String</text>
+
+    <rect x="165" y="0" width="155" height="80" rx="3" fill="white" stroke="#EF4444" stroke-width="1" filter="url(#shadow)"/>
+    <rect x="165" y="0" width="155" height="17" rx="3" fill="#EF4444" opacity="0.15"/>
+    <rect x="165" y="12" width="155" height="5" fill="#EF4444" opacity="0.15"/>
+    <text x="243" y="12" text-anchor="middle" font-size="8" fill="#EF4444" font-weight="bold">ActuatorInterface</text>
+    <text x="173" y="30" font-size="7" fill="#64748B">actuatorType : String</text>
+    <text x="173" y="40" font-size="7" fill="#64748B">protocol : String</text>
+    <text x="173" y="50" font-size="7" fill="#64748B">safetyRating : String</text>
+  </g>
+  <line x1="1245" y1="375" x2="1245" y2="510" stroke="#0F1B2D" stroke-width="1" marker-start="url(#diamond)"/>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- ROW 3: Item Definitions (Flow Items) -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="20" y="530" width="1070" height="30" rx="4" fill="#0F1B2D"/>
+  <text x="555" y="549" text-anchor="middle" font-size="10" fill="white" font-weight="bold">ITEM DEFINITIONS — Things That Flow Through Ports</text>
+
+  <g transform="translate(0,570)">
+    <!-- ImageFrame -->
+    <rect x="20" y="0" width="150" height="80" rx="3" fill="white" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 2" filter="url(#shadow)"/>
+    <text x="95" y="14" text-anchor="middle" font-size="8" fill="#0F1B2D" font-weight="bold">«item» ImageFrame</text>
+    <line x1="20" y1="18" x2="170" y2="18" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="28" y="30" font-size="6.5" fill="#64748B">width, height : Integer</text>
+    <text x="28" y="40" font-size="6.5" fill="#64748B">bitDepth, channels : Integer</text>
+    <text x="28" y="50" font-size="6.5" fill="#64748B">timestamp : String</text>
+    <text x="28" y="60" font-size="6.5" fill="#64748B">sensorModality : SensorModality</text>
+
+    <!-- FeatureMap -->
+    <rect x="185" y="0" width="150" height="70" rx="3" fill="white" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 2" filter="url(#shadow)"/>
+    <text x="260" y="14" text-anchor="middle" font-size="8" fill="#0F1B2D" font-weight="bold">«item» FeatureMap</text>
+    <line x1="185" y1="18" x2="335" y2="18" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="193" y="30" font-size="6.5" fill="#64748B">tensorShape : Integer [0..*]</text>
+    <text x="193" y="40" font-size="6.5" fill="#64748B">featureType : String</text>
+    <text x="193" y="50" font-size="6.5" fill="#64748B">sourceFrameId : String</text>
+
+    <!-- DetectionResult -->
+    <rect x="350" y="0" width="155" height="60" rx="3" fill="white" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 2" filter="url(#shadow)"/>
+    <text x="428" y="14" text-anchor="middle" font-size="8" fill="#0F1B2D" font-weight="bold">«item» DetectionResult</text>
+    <line x1="350" y1="18" x2="505" y2="18" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="358" y="30" font-size="6.5" fill="#64748B">objectCount : Integer</text>
+    <text x="358" y="40" font-size="6.5" fill="#64748B">detections : Detection [0..*]</text>
+
+    <!-- MeasurementResult -->
+    <rect x="520" y="0" width="160" height="80" rx="3" fill="white" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 2" filter="url(#shadow)"/>
+    <text x="600" y="14" text-anchor="middle" font-size="8" fill="#0F1B2D" font-weight="bold">«item» MeasurementResult</text>
+    <line x1="520" y1="18" x2="680" y2="18" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="528" y="30" font-size="6.5" fill="#64748B">measurand : String</text>
+    <text x="528" y="40" font-size="6.5" fill="#64748B">nominalValue, measuredValue : Real</text>
+    <text x="528" y="50" font-size="6.5" fill="#64748B">uncertainty : Real</text>
+    <text x="528" y="60" font-size="6.5" fill="#64748B">inTolerance : Boolean</text>
+
+    <!-- Decision -->
+    <rect x="695" y="0" width="150" height="80" rx="3" fill="white" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 2" filter="url(#shadow)"/>
+    <text x="770" y="14" text-anchor="middle" font-size="8" fill="#0F1B2D" font-weight="bold">«item» Decision</text>
+    <line x1="695" y1="18" x2="845" y2="18" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="703" y="30" font-size="6.5" fill="#64748B">problemType : ProblemType</text>
+    <text x="703" y="40" font-size="6.5" fill="#64748B">verdict : String</text>
+    <text x="703" y="50" font-size="6.5" fill="#64748B">confidence : Real</text>
+    <text x="703" y="60" font-size="6.5" fill="#64748B">escalate : Boolean</text>
+
+    <!-- DriftSignal -->
+    <rect x="860" y="0" width="150" height="70" rx="3" fill="white" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 2" filter="url(#shadow)"/>
+    <text x="935" y="14" text-anchor="middle" font-size="8" fill="#0F1B2D" font-weight="bold">«item» DriftSignal</text>
+    <line x1="860" y1="18" x2="1010" y2="18" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="868" y="30" font-size="6.5" fill="#64748B">metricName : String</text>
+    <text x="868" y="40" font-size="6.5" fill="#64748B">baselineValue : Real</text>
+    <text x="868" y="50" font-size="6.5" fill="#64748B">severity : DriftSeverity</text>
+  </g>
+
+  <!-- Flow arrows between items -->
+  <line x1="170" y1="600" x2="185" y2="600" stroke="#94A3B8" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <line x1="335" y1="600" x2="350" y2="600" stroke="#94A3B8" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <line x1="505" y1="600" x2="520" y2="600" stroke="#94A3B8" stroke-width="0.8" marker-end="url(#arrow)"/>
+  <line x1="680" y1="600" x2="695" y2="600" stroke="#94A3B8" stroke-width="0.8" marker-end="url(#arrow)"/>
+
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <!-- ROW 4: Enumerations -->
+  <!-- ═══════════════════════════════════════════════════════════ -->
+  <rect x="20" y="680" width="1070" height="25" rx="4" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="555" y="697" text-anchor="middle" font-size="9" fill="#64748B" font-weight="bold">ENUMERATIONS</text>
+
+  <g transform="translate(0,715)">
+    <rect x="20" y="0" width="145" height="110" rx="3" fill="white" stroke="#CBD5E1" stroke-width="0.8"/>
+    <text x="93" y="13" text-anchor="middle" font-size="8" fill="#0F1B2D" font-weight="bold">«enum» SensorModality</text>
+    <line x1="20" y1="17" x2="165" y2="17" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="28" y="28" font-size="6.5" fill="#64748B">AreaScan</text>
+    <text x="28" y="38" font-size="6.5" fill="#64748B">LineScan</text>
+    <text x="28" y="48" font-size="6.5" fill="#64748B">EventBased</text>
+    <text x="28" y="58" font-size="6.5" fill="#64748B">Multispectral</text>
+    <text x="28" y="68" font-size="6.5" fill="#64748B">SWIR</text>
+    <text x="28" y="78" font-size="6.5" fill="#64748B">Thermal</text>
+    <text x="28" y="88" font-size="6.5" fill="#64748B">StructuredLight3D</text>
+    <text x="28" y="98" font-size="6.5" fill="#64748B">TimeOfFlight3D, Stereo3D</text>
+
+    <rect x="180" y="0" width="120" height="75" rx="3" fill="white" stroke="#CBD5E1" stroke-width="0.8"/>
+    <text x="240" y="13" text-anchor="middle" font-size="8" fill="#0F1B2D" font-weight="bold">«enum» ProblemType</text>
+    <line x1="180" y1="17" x2="300" y2="17" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="188" y="28" font-size="6.5" fill="#64748B">Identify</text>
+    <text x="188" y="38" font-size="6.5" fill="#64748B">Measure</text>
+    <text x="188" y="48" font-size="6.5" fill="#64748B">Verify</text>
+    <text x="188" y="58" font-size="6.5" fill="#64748B">Track</text>
+    <text x="188" y="68" font-size="6.5" fill="#64748B">Control</text>
+
+    <rect x="315" y="0" width="140" height="75" rx="3" fill="white" stroke="#CBD5E1" stroke-width="0.8"/>
+    <text x="385" y="13" text-anchor="middle" font-size="8" fill="#0F1B2D" font-weight="bold">«enum» InferenceMode</text>
+    <line x1="315" y1="17" x2="455" y2="17" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="323" y="28" font-size="6.5" fill="#64748B">Classical</text>
+    <text x="323" y="38" font-size="6.5" fill="#64748B">SupervisedDL</text>
+    <text x="323" y="48" font-size="6.5" fill="#64748B">UnsupervisedAnomaly</text>
+    <text x="323" y="58" font-size="6.5" fill="#64748B">FoundationModel</text>
+    <text x="323" y="68" font-size="6.5" fill="#64748B">Hybrid</text>
+
+    <rect x="470" y="0" width="130" height="65" rx="3" fill="white" stroke="#CBD5E1" stroke-width="0.8"/>
+    <text x="535" y="13" text-anchor="middle" font-size="8" fill="#0F1B2D" font-weight="bold">«enum» DeploymentTarget</text>
+    <line x1="470" y1="17" x2="600" y2="17" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="478" y="28" font-size="6.5" fill="#64748B">EdgeDevice</text>
+    <text x="478" y="38" font-size="6.5" fill="#64748B">OnPremServer</text>
+    <text x="478" y="48" font-size="6.5" fill="#64748B">CloudService</text>
+    <text x="478" y="58" font-size="6.5" fill="#64748B">HybridEdgeCloud</text>
+  </g>
+
+  <!-- ═══ Legend ═══ -->
+  <rect x="1100" y="680" width="280" height="145" rx="5" fill="white" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="1240" y="700" text-anchor="middle" font-size="10" font-weight="bold" fill="#0F1B2D">Legend</text>
+  <line x1="1112" y1="716" x2="1126" y2="716" stroke="#0F1B2D" stroke-width="1.5" marker-start="url(#diamond)"/>
+  <text x="1134" y="720" font-size="8" fill="#1E293B">Composition (owns lifecycle)</text>
+  <polygon points="1112 736, 1118 728, 1124 736" fill="white" stroke="#64748B" stroke-width="1"/>
+  <line x1="1118" y1="736" x2="1118" y2="744" stroke="#64748B" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="1134" y="740" font-size="8" fill="#1E293B">Generalisation (:> VIComponent)</text>
+  <line x1="1112" y1="756" x2="1126" y2="756" stroke="#94A3B8" stroke-width="1" marker-end="url(#arrow)"/>
+  <text x="1134" y="760" font-size="8" fill="#1E293B">Item flow (data exchange)</text>
+  <rect x="1112" y="770" width="14" height="10" rx="2" fill="white" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="1134" y="779" font-size="8" fill="#1E293B">«item» flow definition</text>
+  <rect x="1112" y="790" width="14" height="10" rx="2" fill="white" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="1134" y="799" font-size="8" fill="#1E293B">«enum» enumeration</text>
+
+  <!-- Footer -->
+  <text x="700" y="860" text-anchor="middle" font-size="9" fill="#94A3B8">Visual Intelligence Reference Architecture v0.1 — SysML v2 Block Definition Diagram</text>
+  <text x="700" y="875" text-anchor="middle" font-size="8" fill="#CBD5E1">1 abstract base | 5 pipeline subsystems | 15+ concrete parts | 6 item definitions | 4 enumerations</text>
+</svg>

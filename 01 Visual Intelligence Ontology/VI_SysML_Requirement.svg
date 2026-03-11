@@ -1,0 +1,327 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 850" font-family="Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
+      <feOffset dx="1" dy="1" result="shifted"/>
+      <feFlood flood-color="#000" flood-opacity="0.08" result="color"/>
+      <feComposite in="color" in2="shifted" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="850" fill="#FAFBFC" rx="8"/>
+
+  <!-- Title -->
+  <text x="600" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F1B2D">VI Reference Architecture &#x2014; Requirement Diagram (SysML v2)</text>
+  <text x="600" y="48" text-anchor="middle" font-size="11" fill="#64748B">req VISolution &#x2014; 10 functional + 10 non-functional requirements with satisfaction traceability</text>
+
+  <!-- ========== FUNCTIONAL REQUIREMENTS (left) ========== -->
+  <rect x="30" y="68" width="555" height="30" rx="4" fill="#0EA5E9"/>
+  <text x="307" y="88" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Functional Requirements</text>
+
+  <g font-size="8">
+    <!-- Row 1 -->
+    <rect x="30" y="108" width="270" height="52" rx="3" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="40" y="124" fill="#0EA5E9" font-weight="bold" font-size="9">FR-01 Image Acquisition</text>
+    <text x="40" y="136" fill="#64748B">Acquire images with configurable exposure,</text>
+    <text x="40" y="148" fill="#64748B">gain, and triggering. [Must]</text>
+
+    <rect x="315" y="108" width="270" height="52" rx="3" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="325" y="124" fill="#0EA5E9" font-weight="bold" font-size="9">FR-02 Multi-Modal Sensing</text>
+    <text x="325" y="136" fill="#64748B">Support &#x2265;2 sensor modalities in a</text>
+    <text x="325" y="148" fill="#64748B">single inspection station. [Should]</text>
+
+    <!-- Row 2 -->
+    <rect x="30" y="170" width="270" height="52" rx="3" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="40" y="186" fill="#0EA5E9" font-weight="bold" font-size="9">FR-03 Feature Extraction</text>
+    <text x="40" y="198" fill="#64748B">Classical or learned features, selectable</text>
+    <text x="40" y="210" fill="#64748B">per application. [Must]</text>
+
+    <rect x="315" y="170" width="270" height="52" rx="3" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="325" y="186" fill="#0EA5E9" font-weight="bold" font-size="9">FR-04 Object Detection</text>
+    <text x="325" y="198" fill="#64748B">Detect &amp; localise with configurable</text>
+    <text x="325" y="210" fill="#64748B">confidence thresholds. [Must]</text>
+
+    <!-- Row 3 -->
+    <rect x="30" y="232" width="270" height="52" rx="3" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="40" y="248" fill="#0EA5E9" font-weight="bold" font-size="9">FR-05 Dimensional Measurement</text>
+    <text x="40" y="260" fill="#64748B">Calibrated measurements with stated</text>
+    <text x="40" y="272" fill="#64748B">repeatability and uncertainty. [Should]</text>
+
+    <rect x="315" y="232" width="270" height="52" rx="3" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="325" y="248" fill="#0EA5E9" font-weight="bold" font-size="9">FR-06 Anomaly Detection</text>
+    <text x="325" y="260" fill="#64748B">Unsupervised/semi-supervised when labelled</text>
+    <text x="325" y="272" fill="#64748B">defect samples unavailable. [Should]</text>
+
+    <!-- Row 4 -->
+    <rect x="30" y="294" width="270" height="52" rx="3" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="40" y="310" fill="#0EA5E9" font-weight="bold" font-size="9">FR-07 Decision Gating</text>
+    <text x="40" y="322" fill="#64748B">Confidence-based auto-accept / review /</text>
+    <text x="40" y="334" fill="#64748B">auto-reject zones. [Must]</text>
+
+    <rect x="315" y="294" width="270" height="52" rx="3" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="325" y="310" fill="#0EA5E9" font-weight="bold" font-size="9">FR-08 Closed-Loop Control</text>
+    <text x="325" y="322" fill="#64748B">Issue actuator commands within latency</text>
+    <text x="325" y="334" fill="#64748B">budget in Control mode. [Should]</text>
+
+    <!-- Row 5 -->
+    <rect x="30" y="356" width="270" height="52" rx="3" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="40" y="372" fill="#0EA5E9" font-weight="bold" font-size="9">FR-09 Enterprise Integration</text>
+    <text x="40" y="384" fill="#64748B">Exchange data with MES/ERP/QMS via</text>
+    <text x="40" y="396" fill="#64748B">standard industrial protocols. [Must]</text>
+
+    <rect x="315" y="356" width="270" height="52" rx="3" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="325" y="372" fill="#0EA5E9" font-weight="bold" font-size="9">FR-10 Result Reporting</text>
+    <text x="325" y="384" fill="#64748B">Log all results with images, metadata,</text>
+    <text x="325" y="396" fill="#64748B">timestamps to searchable archive. [Must]</text>
+  </g>
+
+  <!-- ========== NON-FUNCTIONAL REQUIREMENTS (right) ========== -->
+  <rect x="615" y="68" width="555" height="30" rx="4" fill="#EF4444"/>
+  <text x="892" y="88" text-anchor="middle" font-size="11" fill="white" font-weight="bold">Non-Functional Requirements</text>
+
+  <g font-size="8">
+    <!-- Row 1 -->
+    <rect x="615" y="108" width="270" height="52" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="625" y="124" fill="#EF4444" font-weight="bold" font-size="9">NFR-01 Inference Latency</text>
+    <text x="625" y="136" fill="#64748B">End-to-end &#x2264; configured budget</text>
+    <text x="625" y="148" fill="#64748B">(default 100 ms). [Must] Verify: Measurement</text>
+
+    <rect x="900" y="108" width="270" height="52" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="910" y="124" fill="#EF4444" font-weight="bold" font-size="9">NFR-02 Throughput</text>
+    <text x="910" y="136" fill="#64748B">Sustain configured parts/min without</text>
+    <text x="910" y="148" fill="#64748B">frame drops. [Must] Verify: Test</text>
+
+    <!-- Row 2 -->
+    <rect x="615" y="170" width="270" height="52" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="625" y="186" fill="#EF4444" font-weight="bold" font-size="9">NFR-03 Accuracy</text>
+    <text x="625" y="198" fill="#64748B">Meet acceptance criteria per validation</text>
+    <text x="625" y="210" fill="#64748B">methodology. [Must] Verify: Analysis</text>
+
+    <rect x="900" y="170" width="270" height="52" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="910" y="186" fill="#EF4444" font-weight="bold" font-size="9">NFR-04 Availability</text>
+    <text x="910" y="198" fill="#64748B">99.5% uptime during scheduled production</text>
+    <text x="910" y="210" fill="#64748B">hours. [Should] Verify: Demonstration</text>
+
+    <!-- Row 3 -->
+    <rect x="615" y="232" width="270" height="52" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="625" y="248" fill="#EF4444" font-weight="bold" font-size="9">NFR-05 Drift Detection</text>
+    <text x="625" y="260" fill="#64748B">Detect distribution shift within 1000</text>
+    <text x="625" y="272" fill="#64748B">inference cycles. [Must] Verify: Test</text>
+
+    <rect x="900" y="232" width="270" height="52" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="910" y="248" fill="#EF4444" font-weight="bold" font-size="9">NFR-06 Audit Traceability</text>
+    <text x="910" y="260" fill="#64748B">Every decision traceable to model version,</text>
+    <text x="910" y="272" fill="#64748B">input, config. [Must] Verify: Inspection</text>
+
+    <!-- Row 4 -->
+    <rect x="615" y="294" width="270" height="52" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="625" y="310" fill="#EF4444" font-weight="bold" font-size="9">NFR-07 Portability</text>
+    <text x="625" y="322" fill="#64748B">Open standards (ONNX, OPC UA, GenICam)</text>
+    <text x="625" y="334" fill="#64748B">to avoid vendor lock-in. [Should]</text>
+
+    <rect x="900" y="294" width="270" height="52" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="910" y="310" fill="#EF4444" font-weight="bold" font-size="9">NFR-08 Regulatory Compliance</text>
+    <text x="910" y="322" fill="#64748B">Support EU AI Act, FDA, industry-specific</text>
+    <text x="910" y="334" fill="#64748B">conformity assessment. [Must]</text>
+
+    <!-- Row 5 -->
+    <rect x="615" y="356" width="270" height="52" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="625" y="372" fill="#EF4444" font-weight="bold" font-size="9">NFR-09 Scalability</text>
+    <text x="625" y="384" fill="#64748B">Single-camera to multi-line without</text>
+    <text x="625" y="396" fill="#64748B">architectural redesign. [Should]</text>
+
+    <rect x="900" y="356" width="270" height="52" rx="3" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" filter="url(#shadow)"/>
+    <text x="910" y="372" fill="#EF4444" font-weight="bold" font-size="9">NFR-10 Security</text>
+    <text x="910" y="384" fill="#64748B">RBAC, encrypted data at rest/transit,</text>
+    <text x="910" y="396" fill="#64748B">secure model storage. [Must]</text>
+  </g>
+
+  <!-- ========== SATISFACTION TRACEABILITY TABLE ========== -->
+  <rect x="30" y="428" width="1140" height="28" rx="4" fill="#0F1B2D"/>
+  <text x="600" y="447" text-anchor="middle" font-size="10" fill="white" font-weight="bold">&#x00AB;satisfy&#x00BB; Traceability &#x2014; Requirements to Part Definitions</text>
+
+  <!-- Table: 4 column-pairs, 5 data rows, no gaps -->
+  <g font-size="8">
+    <!-- Header row -->
+    <rect x="30"  y="466" width="143" height="22" fill="#0F1B2D"/>
+    <text x="101" y="481" text-anchor="middle" fill="white" font-weight="bold">Requirement</text>
+    <rect x="173" y="466" width="117" height="22" fill="#0F1B2D"/>
+    <text x="231" y="481" text-anchor="middle" fill="white" font-weight="bold">Satisfied By</text>
+
+    <rect x="310" y="466" width="120" height="22" fill="#0F1B2D"/>
+    <text x="370" y="481" text-anchor="middle" fill="white" font-weight="bold">Requirement</text>
+    <rect x="430" y="466" width="130" height="22" fill="#0F1B2D"/>
+    <text x="495" y="481" text-anchor="middle" fill="white" font-weight="bold">Satisfied By</text>
+
+    <rect x="580" y="466" width="120" height="22" fill="#0F1B2D"/>
+    <text x="640" y="481" text-anchor="middle" fill="white" font-weight="bold">Requirement</text>
+    <rect x="700" y="466" width="130" height="22" fill="#0F1B2D"/>
+    <text x="765" y="481" text-anchor="middle" fill="white" font-weight="bold">Satisfied By</text>
+
+    <rect x="850" y="466" width="120" height="22" fill="#0F1B2D"/>
+    <text x="910" y="481" text-anchor="middle" fill="white" font-weight="bold">Requirement</text>
+    <rect x="970" y="466" width="200" height="22" fill="#0F1B2D"/>
+    <text x="1070" y="481" text-anchor="middle" fill="white" font-weight="bold">Satisfied By</text>
+
+    <!-- Row 1: FR-01, FR-06, NFR-01, NFR-06 -->
+    <rect x="30"  y="488" width="143" height="20" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="101" y="501" text-anchor="middle" fill="#0EA5E9" font-weight="bold">FR-01</text>
+    <rect x="173" y="488" width="117" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="231" y="501" text-anchor="middle" fill="#1E293B">SensingSubsystem</text>
+
+    <rect x="310" y="488" width="120" height="20" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="370" y="501" text-anchor="middle" fill="#0EA5E9" font-weight="bold">FR-06</text>
+    <rect x="430" y="488" width="130" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="495" y="501" text-anchor="middle" fill="#1E293B">AnomalyDetector</text>
+
+    <rect x="580" y="488" width="120" height="20" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="640" y="501" text-anchor="middle" fill="#EF4444" font-weight="bold">NFR-01</text>
+    <rect x="700" y="488" width="130" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="765" y="501" text-anchor="middle" fill="#1E293B">VISolutionSystem</text>
+
+    <rect x="850" y="488" width="120" height="20" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="910" y="501" text-anchor="middle" fill="#EF4444" font-weight="bold">NFR-06</text>
+    <rect x="970" y="488" width="200" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="1070" y="501" text-anchor="middle" fill="#1E293B">AuditLogger</text>
+
+    <!-- Row 2: FR-02, FR-07, NFR-02, NFR-07 -->
+    <rect x="30"  y="508" width="143" height="20" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="101" y="521" text-anchor="middle" fill="#0EA5E9" font-weight="bold">FR-02</text>
+    <rect x="173" y="508" width="117" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="231" y="521" text-anchor="middle" fill="#1E293B">Camera</text>
+
+    <rect x="310" y="508" width="120" height="20" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="370" y="521" text-anchor="middle" fill="#0EA5E9" font-weight="bold">FR-07</text>
+    <rect x="430" y="508" width="130" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="495" y="521" text-anchor="middle" fill="#1E293B">DecisionEngine</text>
+
+    <rect x="580" y="508" width="120" height="20" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="640" y="521" text-anchor="middle" fill="#EF4444" font-weight="bold">NFR-02</text>
+    <rect x="700" y="508" width="130" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="765" y="521" text-anchor="middle" fill="#1E293B">VISolutionSystem</text>
+
+    <rect x="850" y="508" width="120" height="20" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="910" y="521" text-anchor="middle" fill="#EF4444" font-weight="bold">NFR-07</text>
+    <rect x="970" y="508" width="200" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="1070" y="521" text-anchor="middle" fill="#1E293B">VISolutionSystem</text>
+
+    <!-- Row 3: FR-03, FR-08, NFR-03, NFR-08 -->
+    <rect x="30"  y="528" width="143" height="20" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="101" y="541" text-anchor="middle" fill="#0EA5E9" font-weight="bold">FR-03</text>
+    <rect x="173" y="528" width="117" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="231" y="541" text-anchor="middle" fill="#1E293B">FeatureExtractor</text>
+
+    <rect x="310" y="528" width="120" height="20" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="370" y="541" text-anchor="middle" fill="#0EA5E9" font-weight="bold">FR-08</text>
+    <rect x="430" y="528" width="130" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="495" y="541" text-anchor="middle" fill="#1E293B">ActuatorInterface</text>
+
+    <rect x="580" y="528" width="120" height="20" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="640" y="541" text-anchor="middle" fill="#EF4444" font-weight="bold">NFR-03</text>
+    <rect x="700" y="528" width="130" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="765" y="541" text-anchor="middle" fill="#1E293B">VISolutionSystem</text>
+
+    <rect x="850" y="528" width="120" height="20" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="910" y="541" text-anchor="middle" fill="#EF4444" font-weight="bold">NFR-08</text>
+    <rect x="970" y="528" width="200" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="1070" y="541" text-anchor="middle" fill="#1E293B">RegulatoryScreener</text>
+
+    <!-- Row 4: FR-04, FR-09, NFR-04, NFR-09 -->
+    <rect x="30"  y="548" width="143" height="20" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="101" y="561" text-anchor="middle" fill="#0EA5E9" font-weight="bold">FR-04</text>
+    <rect x="173" y="548" width="117" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="231" y="561" text-anchor="middle" fill="#1E293B">ObjectDetector</text>
+
+    <rect x="310" y="548" width="120" height="20" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="370" y="561" text-anchor="middle" fill="#0EA5E9" font-weight="bold">FR-09</text>
+    <rect x="430" y="548" width="130" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="495" y="561" text-anchor="middle" fill="#1E293B">EnterpriseConnector</text>
+
+    <rect x="580" y="548" width="120" height="20" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="640" y="561" text-anchor="middle" fill="#EF4444" font-weight="bold">NFR-04</text>
+    <rect x="700" y="548" width="130" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="765" y="561" text-anchor="middle" fill="#1E293B">OperationsSubsystem</text>
+
+    <rect x="850" y="548" width="120" height="20" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="910" y="561" text-anchor="middle" fill="#EF4444" font-weight="bold">NFR-09</text>
+    <rect x="970" y="548" width="200" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="1070" y="561" text-anchor="middle" fill="#1E293B">VISolutionSystem</text>
+
+    <!-- Row 5: FR-05, FR-10, NFR-05, NFR-10 -->
+    <rect x="30"  y="568" width="143" height="20" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="101" y="581" text-anchor="middle" fill="#0EA5E9" font-weight="bold">FR-05</text>
+    <rect x="173" y="568" width="117" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="231" y="581" text-anchor="middle" fill="#1E293B">DimensionalMeasurer</text>
+
+    <rect x="310" y="568" width="120" height="20" fill="#EFF6FF" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="370" y="581" text-anchor="middle" fill="#0EA5E9" font-weight="bold">FR-10</text>
+    <rect x="430" y="568" width="130" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="495" y="581" text-anchor="middle" fill="#1E293B">Reporter</text>
+
+    <rect x="580" y="568" width="120" height="20" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="640" y="581" text-anchor="middle" fill="#EF4444" font-weight="bold">NFR-05</text>
+    <rect x="700" y="568" width="130" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="765" y="581" text-anchor="middle" fill="#1E293B">InferenceMonitor</text>
+
+    <rect x="850" y="568" width="120" height="20" fill="#FEF2F2" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="910" y="581" text-anchor="middle" fill="#EF4444" font-weight="bold">NFR-10</text>
+    <rect x="970" y="568" width="200" height="20" fill="white" stroke="#E2E8F0" stroke-width="0.5"/>
+    <text x="1070" y="581" text-anchor="middle" fill="#1E293B">IntegrationSubsystem</text>
+  </g>
+
+  <!-- ========== VERIFICATION METHODS ========== -->
+  <rect x="30" y="608" width="1140" height="28" rx="4" fill="#10B981"/>
+  <text x="600" y="627" text-anchor="middle" font-size="10" fill="white" font-weight="bold">&#x00AB;verify&#x00BB; Methods &#x2014; How each NFR is verified</text>
+
+  <g font-size="8">
+    <rect x="30" y="646" width="215" height="52" rx="3" fill="#F0FDF4" stroke="#10B981" stroke-width="1"/>
+    <text x="137" y="662" text-anchor="middle" fill="#10B981" font-weight="bold" font-size="9">Measurement</text>
+    <text x="137" y="676" text-anchor="middle" fill="#64748B">NFR-01 Inference Latency</text>
+    <text x="137" y="688" text-anchor="middle" fill="#94A3B8" font-size="7">Automated benchmark harness</text>
+
+    <rect x="260" y="646" width="215" height="52" rx="3" fill="#F0FDF4" stroke="#10B981" stroke-width="1"/>
+    <text x="367" y="662" text-anchor="middle" fill="#10B981" font-weight="bold" font-size="9">Test</text>
+    <text x="367" y="676" text-anchor="middle" fill="#64748B">NFR-02 Throughput</text>
+    <text x="367" y="688" text-anchor="middle" fill="#64748B">NFR-05 Drift | NFR-10 Security</text>
+
+    <rect x="490" y="646" width="215" height="52" rx="3" fill="#F0FDF4" stroke="#10B981" stroke-width="1"/>
+    <text x="597" y="662" text-anchor="middle" fill="#10B981" font-weight="bold" font-size="9">Analysis</text>
+    <text x="597" y="676" text-anchor="middle" fill="#64748B">NFR-03 Accuracy</text>
+    <text x="597" y="688" text-anchor="middle" fill="#64748B">NFR-09 Scalability</text>
+
+    <rect x="720" y="646" width="215" height="52" rx="3" fill="#F0FDF4" stroke="#10B981" stroke-width="1"/>
+    <text x="827" y="662" text-anchor="middle" fill="#10B981" font-weight="bold" font-size="9">Demonstration</text>
+    <text x="827" y="676" text-anchor="middle" fill="#64748B">NFR-04 Availability</text>
+    <text x="827" y="688" text-anchor="middle" fill="#94A3B8" font-size="7">Operational uptime logging</text>
+
+    <rect x="950" y="646" width="220" height="52" rx="3" fill="#F0FDF4" stroke="#10B981" stroke-width="1"/>
+    <text x="1060" y="662" text-anchor="middle" fill="#10B981" font-weight="bold" font-size="9">Inspection</text>
+    <text x="1060" y="676" text-anchor="middle" fill="#64748B">NFR-06 Audit | NFR-07 Portability</text>
+    <text x="1060" y="688" text-anchor="middle" fill="#64748B">NFR-08 Regulatory</text>
+  </g>
+
+  <!-- ========== FOOTER ========== -->
+  <text x="600" y="740" text-anchor="middle" font-size="9" fill="#94A3B8">Visual Intelligence Reference Architecture v0.1 &#x2014; SysML v2 Requirement Diagram</text>
+  <text x="600" y="755" text-anchor="middle" font-size="8" fill="#CBD5E1">10 FR + 10 NFR | 20 &#x00AB;satisfy&#x00BB; links | 5 verification methods | Full BDD traceability</text>
+
+  <!-- ========== LEGEND ========== -->
+  <rect x="30" y="770" width="560" height="38" rx="4" fill="white" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="45" y="793" font-size="8" fill="#0F1B2D" font-weight="bold">Legend:</text>
+
+  <rect x="90" y="782" width="14" height="14" rx="2" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1"/>
+  <text x="112" y="793" font-size="8" fill="#64748B">Functional (FR)</text>
+
+  <rect x="200" y="782" width="14" height="14" rx="2" fill="#FEF2F2" stroke="#EF4444" stroke-width="1"/>
+  <text x="222" y="793" font-size="8" fill="#64748B">Non-Functional (NFR)</text>
+
+  <rect x="340" y="782" width="14" height="14" rx="2" fill="#F0FDF4" stroke="#10B981" stroke-width="1"/>
+  <text x="362" y="793" font-size="8" fill="#64748B">Verification Method</text>
+
+  <line x1="480" y1="789" x2="500" y2="789" stroke="#94A3B8" stroke-width="1" marker-end="url(#arr)"/>
+  <text x="510" y="793" font-size="8" fill="#64748B">&#x00AB;satisfy&#x00BB; / &#x00AB;verify&#x00BB;</text>
+</svg>

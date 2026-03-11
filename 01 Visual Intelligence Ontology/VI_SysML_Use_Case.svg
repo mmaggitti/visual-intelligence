@@ -1,0 +1,235 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" font-family="Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="108%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2" result="blur"/>
+      <feOffset dx="1" dy="1" result="shifted"/>
+      <feFlood flood-color="#000" flood-opacity="0.08" result="color"/>
+      <feComposite in="color" in2="shifted" operator="in" result="shadow"/>
+      <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#94A3B8"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="800" fill="#FAFBFC" rx="8"/>
+
+  <!-- Title -->
+  <text x="600" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#0F1B2D">VI Reference Architecture &#x2014; Use Case Diagram (SysML v2)</text>
+  <text x="600" y="48" text-anchor="middle" font-size="11" fill="#64748B">uc VISolution &#x2014; Five problem types + cross-cutting operations</text>
+
+  <!-- ========== SYSTEM BOUNDARY ========== -->
+  <rect x="230" y="65" width="730" height="640" rx="12" fill="none" stroke="#0F1B2D" stroke-width="2" stroke-dasharray="8 4"/>
+  <text x="595" y="84" text-anchor="middle" font-size="12" fill="#0F1B2D" font-weight="bold">&#x00AB;system&#x00BB; VISolutionSystem</text>
+
+  <!-- ========== HUMAN ACTORS (left) ========== -->
+  <!-- Operator -->
+  <circle cx="80" cy="155" r="14" fill="none" stroke="#0EA5E9" stroke-width="2"/>
+  <line x1="80" y1="169" x2="80" y2="200" stroke="#0EA5E9" stroke-width="2"/>
+  <line x1="60" y1="184" x2="100" y2="184" stroke="#0EA5E9" stroke-width="2"/>
+  <line x1="80" y1="200" x2="62" y2="225" stroke="#0EA5E9" stroke-width="2"/>
+  <line x1="80" y1="200" x2="98" y2="225" stroke="#0EA5E9" stroke-width="2"/>
+  <text x="80" y="242" text-anchor="middle" font-size="9" fill="#0EA5E9" font-weight="bold">Operator</text>
+
+  <!-- Vision Engineer -->
+  <circle cx="80" cy="330" r="14" fill="none" stroke="#10B981" stroke-width="2"/>
+  <line x1="80" y1="344" x2="80" y2="375" stroke="#10B981" stroke-width="2"/>
+  <line x1="60" y1="359" x2="100" y2="359" stroke="#10B981" stroke-width="2"/>
+  <line x1="80" y1="375" x2="62" y2="400" stroke="#10B981" stroke-width="2"/>
+  <line x1="80" y1="375" x2="98" y2="400" stroke="#10B981" stroke-width="2"/>
+  <text x="80" y="417" text-anchor="middle" font-size="9" fill="#10B981" font-weight="bold">Vision Engineer</text>
+
+  <!-- Data Scientist -->
+  <circle cx="80" cy="500" r="14" fill="none" stroke="#8B5CF6" stroke-width="2"/>
+  <line x1="80" y1="514" x2="80" y2="545" stroke="#8B5CF6" stroke-width="2"/>
+  <line x1="60" y1="529" x2="100" y2="529" stroke="#8B5CF6" stroke-width="2"/>
+  <line x1="80" y1="545" x2="62" y2="570" stroke="#8B5CF6" stroke-width="2"/>
+  <line x1="80" y1="545" x2="98" y2="570" stroke="#8B5CF6" stroke-width="2"/>
+  <text x="80" y="587" text-anchor="middle" font-size="9" fill="#8B5CF6" font-weight="bold">Data Scientist</text>
+
+  <!-- Quality / Compliance -->
+  <circle cx="80" cy="650" r="14" fill="none" stroke="#F59E0B" stroke-width="2"/>
+  <line x1="80" y1="664" x2="80" y2="690" stroke="#F59E0B" stroke-width="2"/>
+  <line x1="60" y1="677" x2="100" y2="677" stroke="#F59E0B" stroke-width="2"/>
+  <line x1="80" y1="690" x2="62" y2="712" stroke="#F59E0B" stroke-width="2"/>
+  <line x1="80" y1="690" x2="98" y2="712" stroke="#F59E0B" stroke-width="2"/>
+  <text x="80" y="728" text-anchor="middle" font-size="8" fill="#F59E0B" font-weight="bold">Quality / Compliance</text>
+
+  <!-- ========== SYSTEM ACTORS (right) ========== -->
+  <!-- Production Line -->
+  <rect x="1030" y="130" width="110" height="50" rx="4" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.5"/>
+  <text x="1085" y="150" text-anchor="middle" font-size="8" fill="#0EA5E9" font-weight="bold">&#x00AB;system&#x00BB;</text>
+  <text x="1085" y="165" text-anchor="middle" font-size="9" fill="#0F1B2D" font-weight="bold">Production Line</text>
+
+  <!-- Enterprise System -->
+  <rect x="1030" y="370" width="110" height="50" rx="4" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5"/>
+  <text x="1085" y="390" text-anchor="middle" font-size="8" fill="#10B981" font-weight="bold">&#x00AB;system&#x00BB;</text>
+  <text x="1085" y="405" text-anchor="middle" font-size="9" fill="#0F1B2D" font-weight="bold">Enterprise (MES)</text>
+
+  <!-- Model Repository -->
+  <rect x="1030" y="525" width="110" height="50" rx="4" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5"/>
+  <text x="1085" y="545" text-anchor="middle" font-size="8" fill="#8B5CF6" font-weight="bold">&#x00AB;system&#x00BB;</text>
+  <text x="1085" y="560" text-anchor="middle" font-size="9" fill="#0F1B2D" font-weight="bold">Model Registry</text>
+
+  <!-- ========== USE CASES — Five Problem Types ========== -->
+  <text x="595" y="105" text-anchor="middle" font-size="10" fill="#64748B" font-weight="bold">Problem-Type Use Cases</text>
+
+  <!-- Identify -->
+  <ellipse cx="370" cy="145" rx="88" ry="28" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="370" y="142" text-anchor="middle" font-size="10" fill="#0EA5E9" font-weight="bold">Identify</text>
+  <text x="370" y="155" text-anchor="middle" font-size="7" fill="#64748B">Detect &amp; classify objects</text>
+
+  <!-- Measure -->
+  <ellipse cx="580" cy="145" rx="88" ry="28" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="580" y="142" text-anchor="middle" font-size="10" fill="#0EA5E9" font-weight="bold">Measure</text>
+  <text x="580" y="155" text-anchor="middle" font-size="7" fill="#64748B">Calibrated metrology</text>
+
+  <!-- Verify -->
+  <ellipse cx="370" cy="220" rx="88" ry="28" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="370" y="217" text-anchor="middle" font-size="10" fill="#0EA5E9" font-weight="bold">Verify</text>
+  <text x="370" y="230" text-anchor="middle" font-size="7" fill="#64748B">Conformance &amp; anomaly</text>
+
+  <!-- Track -->
+  <ellipse cx="580" cy="220" rx="88" ry="28" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="580" y="217" text-anchor="middle" font-size="10" fill="#0EA5E9" font-weight="bold">Track</text>
+  <text x="580" y="230" text-anchor="middle" font-size="7" fill="#64748B">Object trajectory</text>
+
+  <!-- Control -->
+  <ellipse cx="790" cy="180" rx="88" ry="28" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="790" y="177" text-anchor="middle" font-size="10" fill="#0EA5E9" font-weight="bold">Control</text>
+  <text x="790" y="190" text-anchor="middle" font-size="7" fill="#64748B">Closed-loop actuate</text>
+
+  <!-- ========== SHARED INCLUDED USE CASES ========== -->
+  <ellipse cx="470" cy="310" rx="82" ry="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="470" y="314" text-anchor="middle" font-size="8" fill="#64748B">Acquire Image</text>
+
+  <ellipse cx="700" cy="310" rx="82" ry="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="700" y="314" text-anchor="middle" font-size="8" fill="#64748B">Extract Features</text>
+
+  <ellipse cx="470" cy="365" rx="82" ry="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="470" y="369" text-anchor="middle" font-size="8" fill="#64748B">Report Result</text>
+
+  <!-- Include arrows (dashed) -->
+  <!-- Identify → Acquire Image -->
+  <line x1="370" y1="173" x2="440" y2="292" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Measure → Acquire Image -->
+  <line x1="540" y1="168" x2="485" y2="292" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Verify → Acquire Image -->
+  <line x1="370" y1="248" x2="440" y2="292" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Track → Acquire Image -->
+  <line x1="540" y1="242" x2="490" y2="292" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Control → Extract Features -->
+  <line x1="760" y1="205" x2="720" y2="292" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+  <!-- Identify → Report Result -->
+  <line x1="390" y1="248" x2="440" y2="347" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- Include labels (horizontal, readable) -->
+  <rect x="330" y="277" width="58" height="14" rx="2" fill="white" fill-opacity="0.9"/>
+  <text x="359" y="287" text-anchor="middle" font-size="7" fill="#94A3B8">&#x00AB;include&#x00BB;</text>
+
+  <rect x="690" y="255" width="58" height="14" rx="2" fill="white" fill-opacity="0.9"/>
+  <text x="719" y="265" text-anchor="middle" font-size="7" fill="#94A3B8">&#x00AB;include&#x00BB;</text>
+
+  <rect x="345" y="327" width="58" height="14" rx="2" fill="white" fill-opacity="0.9"/>
+  <text x="374" y="337" text-anchor="middle" font-size="7" fill="#94A3B8">&#x00AB;include&#x00BB;</text>
+
+  <!-- Extend: Escalate to Human -->
+  <ellipse cx="700" cy="365" rx="82" ry="22" fill="#FEF2F2" stroke="#EF4444" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="700" y="369" text-anchor="middle" font-size="8" fill="#EF4444">Escalate to Human</text>
+
+  <!-- Extend arrow from Verify -->
+  <line x1="458" y1="220" x2="618" y2="365" stroke="#EF4444" stroke-width="0.8" stroke-dasharray="4 3"/>
+  <rect x="500" y="290" width="56" height="14" rx="2" fill="white" fill-opacity="0.9"/>
+  <text x="528" y="300" text-anchor="middle" font-size="7" fill="#EF4444">&#x00AB;extend&#x00BB;</text>
+
+  <!-- ========== CROSS-CUTTING SEPARATOR ========== -->
+  <line x1="250" y1="420" x2="940" y2="420" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="6 3"/>
+  <text x="595" y="442" text-anchor="middle" font-size="10" fill="#64748B" font-weight="bold">Cross-Cutting Operations</text>
+
+  <!-- Configure System -->
+  <ellipse cx="350" cy="490" rx="88" ry="26" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="350" y="487" text-anchor="middle" font-size="9" fill="#10B981" font-weight="bold">Configure System</text>
+  <text x="350" y="500" text-anchor="middle" font-size="7" fill="#64748B">Setup &amp; calibrate</text>
+
+  <!-- Train Model -->
+  <ellipse cx="560" cy="490" rx="88" ry="26" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="560" y="487" text-anchor="middle" font-size="9" fill="#8B5CF6" font-weight="bold">Train Model</text>
+  <text x="560" y="500" text-anchor="middle" font-size="7" fill="#64748B">Label, train, validate</text>
+
+  <!-- Monitor Health -->
+  <ellipse cx="770" cy="490" rx="88" ry="26" fill="#F0FDF4" stroke="#10B981" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="770" y="487" text-anchor="middle" font-size="9" fill="#10B981" font-weight="bold">Monitor Health</text>
+  <text x="770" y="500" text-anchor="middle" font-size="7" fill="#64748B">Drift, latency, HW</text>
+
+  <!-- Deploy Model -->
+  <ellipse cx="440" cy="570" rx="88" ry="26" fill="#F5F3FF" stroke="#8B5CF6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="440" y="567" text-anchor="middle" font-size="9" fill="#8B5CF6" font-weight="bold">Deploy Model</text>
+  <text x="440" y="580" text-anchor="middle" font-size="7" fill="#64748B">CI/CD, canary, rollback</text>
+
+  <!-- Perform Audit -->
+  <ellipse cx="670" cy="570" rx="88" ry="26" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="670" y="567" text-anchor="middle" font-size="9" fill="#F59E0B" font-weight="bold">Perform Audit</text>
+  <text x="670" y="580" text-anchor="middle" font-size="7" fill="#64748B">Compliance, provenance</text>
+
+  <!-- ========== ACTOR-TO-USE-CASE CONNECTIONS ========== -->
+  <!-- Operator → Identify, Verify, Track, Measure (primary associations) -->
+  <line x1="105" y1="155" x2="282" y2="145" stroke="#0EA5E9" stroke-width="1.2"/>
+  <line x1="105" y1="185" x2="282" y2="220" stroke="#0EA5E9" stroke-width="1.2"/>
+  <line x1="105" y1="170" x2="492" y2="145" stroke="#0EA5E9" stroke-width="0.8" stroke-dasharray="3 3"/>
+  <line x1="105" y1="185" x2="492" y2="220" stroke="#0EA5E9" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <!-- Production Line → Control, Identify, Measure -->
+  <line x1="1030" y1="155" x2="878" y2="180" stroke="#0EA5E9" stroke-width="1.2"/>
+  <line x1="1030" y1="160" x2="668" y2="145" stroke="#0EA5E9" stroke-width="0.8"/>
+  <line x1="1030" y1="165" x2="458" y2="145" stroke="#0EA5E9" stroke-width="0.8"/>
+
+  <!-- Vision Engineer → Configure System, Monitor Health -->
+  <line x1="105" y1="360" x2="262" y2="490" stroke="#10B981" stroke-width="1.2"/>
+  <line x1="105" y1="360" x2="682" y2="490" stroke="#10B981" stroke-width="0.8"/>
+
+  <!-- Data Scientist → Train Model, Deploy Model -->
+  <line x1="105" y1="530" x2="472" y2="490" stroke="#8B5CF6" stroke-width="1.2"/>
+  <line x1="105" y1="550" x2="352" y2="570" stroke="#8B5CF6" stroke-width="1.2"/>
+
+  <!-- Quality/Compliance → Perform Audit, Verify -->
+  <line x1="105" y1="650" x2="582" y2="570" stroke="#F59E0B" stroke-width="1.2"/>
+  <line x1="105" y1="650" x2="282" y2="220" stroke="#F59E0B" stroke-width="0.8" stroke-dasharray="3 3"/>
+
+  <!-- Enterprise (MES) → Monitor Health, Report Result -->
+  <line x1="1030" y1="395" x2="858" y2="490" stroke="#10B981" stroke-width="0.8"/>
+  <line x1="1030" y1="395" x2="552" y2="365" stroke="#94A3B8" stroke-width="0.6" stroke-dasharray="3 3"/>
+
+  <!-- Model Registry → Train Model, Deploy Model -->
+  <line x1="1030" y1="550" x2="648" y2="490" stroke="#8B5CF6" stroke-width="0.8"/>
+  <line x1="1030" y1="555" x2="528" y2="570" stroke="#8B5CF6" stroke-width="0.8"/>
+
+  <!-- ========== FOOTER ========== -->
+  <text x="600" y="720" text-anchor="middle" font-size="9" fill="#94A3B8">Visual Intelligence Reference Architecture v0.1 &#x2014; SysML v2 Use Case Diagram</text>
+  <text x="600" y="735" text-anchor="middle" font-size="8" fill="#CBD5E1">4 human actors | 3 system actors | 5 problem-type UCs | 5 cross-cutting UCs | 3 shared included UCs</text>
+
+  <!-- ========== LEGEND ========== -->
+  <rect x="30" y="750" width="680" height="38" rx="4" fill="white" stroke="#CBD5E1" stroke-width="0.8"/>
+  <text x="45" y="773" font-size="8" fill="#0F1B2D" font-weight="bold">Legend:</text>
+
+  <!-- Primary UC -->
+  <ellipse cx="120" cy="770" rx="22" ry="9" fill="#EFF6FF" stroke="#0EA5E9" stroke-width="1"/>
+  <text x="120" y="773" text-anchor="middle" font-size="6" fill="#0EA5E9">UC</text>
+  <text x="153" y="773" font-size="8" fill="#64748B">Problem-Type UC</text>
+
+  <!-- Cross-cutting UC -->
+  <ellipse cx="250" cy="770" rx="22" ry="9" fill="#F0FDF4" stroke="#10B981" stroke-width="1"/>
+  <text x="283" y="773" font-size="8" fill="#64748B">Cross-Cutting UC</text>
+
+  <!-- Shared/Included -->
+  <ellipse cx="385" cy="770" rx="22" ry="9" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+  <text x="418" y="773" font-size="8" fill="#64748B">Included (shared)</text>
+
+  <!-- Extension -->
+  <ellipse cx="520" cy="770" rx="22" ry="9" fill="#FEF2F2" stroke="#EF4444" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="553" y="773" font-size="8" fill="#64748B">Extension point</text>
+
+  <!-- Association line -->
+  <line x1="636" y1="770" x2="660" y2="770" stroke="#0F1B2D" stroke-width="1.2"/>
+  <text x="672" y="773" font-size="8" fill="#64748B">Association</text>
+</svg>
