@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eval Review</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Lora:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg: #faf9f5;
+      --surface: #ffffff;
+      --border: #e8e6dc;
+      --text: #141413;
+      --text-muted: #b0aea5;
+      --accent: #d97757;
+      --accent-hover: #c4613f;
+      --green: #788c5d;
+      --green-bg: #eef2e8;
+      --red: #c44;
+      --red-bg: #fceaea;
+      --header-bg: #141413;
+      --header-text: #faf9f5;
+      --radius: 6px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---- Header ---- */
+    .header {
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+    .header .instructions {
+      font-size: 0.8rem;
+      opacity: 0.7;
+      margin-top: 0.25rem;
+    }
+    .header .progress {
+      font-size: 0.875rem;
+      opacity: 0.8;
+      text-align: right;
+    }
+
+    /* ---- Main content ---- */
+    .main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 1.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* ---- Sections ---- */
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .section-header {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.75rem 1rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .section-body {
+      padding: 1rem;
+    }
+
+    /* ---- Config badge ---- */
+    .config-badge {
+      display: inline-block;
+      padding: 0.2rem 0.625rem;
+      border-radius: 9999px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-left: 0.75rem;
+      vertical-align: middle;
+    }
+    .config-badge.config-primary {
+      background: rgba(33, 150, 243, 0.12);
+      color: #1976d2;
+    }
+    .config-badge.config-baseline {
+      background: rgba(255, 193, 7, 0.15);
+      color: #f57f17;
+    }
+
+    /* ---- Prompt ---- */
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+
+    /* ---- Outputs ---- */
+    .output-file {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .output-file + .output-file {
+      margin-top: 1rem;
+    }
+    .output-file-header {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .output-file-header .dl-btn {
+      font-size: 0.7rem;
+      color: var(--accent);
+      text-decoration: none;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .output-file-header .dl-btn:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+    .output-file-content {
+      padding: 0.75rem;
+      overflow-x: auto;
+    }
+    .output-file-content pre {
+      font-size: 0.8125rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: 'SF Mono', SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace;
+    }
+    .output-file-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+    .output-file-content iframe {
+      width: 100%;
+      height: 600px;
+      border: none;
+    }
+    .output-file-content table {
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+      width: 100%;
+    }
+    .output-file-content table td,
+    .output-file-content table th {
+      border: 1px solid var(--border);
+      padding: 0.375rem 0.5rem;
+      text-align: left;
+    }
+    .output-file-content table th {
+      background: var(--bg);
+      font-weight: 600;
+    }
+    .output-file-content .download-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .output-file-content .download-link:hover {
+      background: var(--border);
+    }
+    .empty-state {
+      color: var(--text-muted);
+      font-style: italic;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* ---- Feedback ---- */
+    .prev-feedback {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.625rem 0.75rem;
+      margin-top: 0.75rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+    .prev-feedback-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+      color: var(--text-muted);
+    }
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      resize: vertical;
+      color: var(--text);
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    .feedback-status {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      min-height: 1.1em;
+    }
+
+    /* ---- Grades (collapsible) ---- */
+    .grades-toggle {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+    .grades-toggle:hover {
+      color: var(--accent);
+    }
+    .grades-toggle .arrow {
+      margin-right: 0.5rem;
+      transition: transform 0.15s;
+      font-size: 0.75rem;
+    }
+    .grades-toggle .arrow.open {
+      transform: rotate(90deg);
+    }
+    .grades-content {
+      display: none;
+      margin-top: 0.75rem;
+    }
+    .grades-content.open {
+      display: block;
+    }
+    .grades-summary {
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grade-badge {
+      display: inline-block;
+      padding: 0.125rem 0.5rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .grade-pass { background: var(--green-bg); color: var(--green); }
+    .grade-fail { background: var(--red-bg); color: var(--red); }
+    .assertion-list {
+      list-style: none;
+    }
+    .assertion-item {
+      padding: 0.625rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.8125rem;
+    }
+    .assertion-item:last-child { border-bottom: none; }
+    .assertion-status {
+      font-weight: 600;
+      margin-right: 0.5rem;
+    }
+    .assertion-status.pass { color: var(--green); }
+    .assertion-status.fail { color: var(--red); }
+    .assertion-evidence {
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      padding-left: 1.5rem;
+    }
+
+    /* ---- View tabs ---- */
+    .view-tabs {
+      display: flex;
+      gap: 0;
+      padding: 0 2rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .view-tab {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      border-bottom: 2px solid transparent;
+      transition: all 0.15s;
+    }
+    .view-tab:hover { color: var(--text); }
+    .view-tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .view-panel { display: none; }
+    .view-panel.active { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+    /* ---- Benchmark view ---- */
+    .benchmark-view {
+      padding: 1.5rem 2rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .benchmark-table {
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.8125rem;
+      width: 100%;
+      margin-bottom: 1.5rem;
+    }
+    .benchmark-table th, .benchmark-table td {
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+      border: 1px solid var(--border);
+    }
+    .benchmark-table th {
+      font-family: 'Poppins', sans-serif;
+      background: var(--header-bg);
+      color: var(--header-text);
+      font-weight: 500;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .benchmark-table tr:hover { background: var(--bg); }
+    .benchmark-table tr.benchmark-row-with { background: rgba(33, 150, 243, 0.06); }
+    .benchmark-table tr.benchmark-row-without { background: rgba(255, 193, 7, 0.06); }
+    .benchmark-table tr.benchmark-row-with:hover { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-without:hover { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-table tr.benchmark-row-avg { font-weight: 600; border-top: 2px solid var(--border); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-with { background: rgba(33, 150, 243, 0.12); }
+    .benchmark-table tr.benchmark-row-avg.benchmark-row-without { background: rgba(255, 193, 7, 0.12); }
+    .benchmark-delta-positive { color: var(--green); font-weight: 600; }
+    .benchmark-delta-negative { color: var(--red); font-weight: 600; }
+    .benchmark-notes {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+    }
+    .benchmark-notes h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.875rem;
+      margin-bottom: 0.75rem;
+    }
+    .benchmark-notes ul {
+      list-style: disc;
+      padding-left: 1.25rem;
+    }
+    .benchmark-notes li {
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      margin-bottom: 0.375rem;
+    }
+    .benchmark-empty {
+      color: var(--text-muted);
+      font-style: italic;
+      text-align: center;
+      padding: 3rem;
+    }
+
+    /* ---- Navigation ---- */
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-shrink: 0;
+    }
+    .nav-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .nav-btn:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .done-btn {
+      font-family: 'Poppins', sans-serif;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .done-btn:hover {
+      background: var(--bg);
+      border-color: var(--text-muted);
+    }
+    .done-btn.ready {
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+    }
+    .done-btn.ready:hover {
+      background: var(--accent-hover);
+    }
+    /* ---- Done overlay ---- */
+    .done-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+    }
+    .done-overlay.visible {
+      display: flex;
+    }
+    .done-card {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 2rem 3rem;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 500px;
+    }
+    .done-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .done-card p {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+    .done-card .btn-row {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .done-card button {
+      padding: 0.5rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.875rem;
+    }
+    .done-card button:hover {
+      background: var(--bg);
+    }
+    /* ---- Toast ---- */
+    .toast {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--header-bg);
+      color: var(--header-text);
+      padding: 0.625rem 1.25rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    .toast.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" style="height:100vh; display:flex; flex-direction:column;">
+    <div class="header">
+      <div>
+        <h1>Eval Review: <span id="skill-name"></span></h1>
+        <div class="instructions">Review each output and leave feedback below. Navigate with arrow keys or buttons. When done, copy feedback and paste into Claude Code.</div>
+      </div>
+      <div class="progress" id="progress"></div>
+    </div>
+
+    <!-- View tabs (only shown when benchmark data exists) -->
+    <div class="view-tabs" id="view-tabs" style="display:none;">
+      <button class="view-tab active" onclick="switchView('outputs')">Outputs</button>
+      <button class="view-tab" onclick="switchView('benchmark')">Benchmark</button>
+    </div>
+
+    <!-- Outputs panel (qualitative review) -->
+    <div class="view-panel active" id="panel-outputs">
+    <div class="main">
+      <!-- Prompt -->
+      <div class="section">
+        <div class="section-header">Prompt <span class="config-badge" id="config-badge" style="display:none;"></span></div>
+        <div class="section-body">
+          <div class="prompt-text" id="prompt-text"></div>
+        </div>
+      </div>
+
+      <!-- Outputs -->
+      <div class="section">
+        <div class="section-header">Output</div>
+        <div class="section-body" id="outputs-body">
+          <div class="empty-state">No output files found</div>
+        </div>
+      </div>
+
+      <!-- Previous Output (collapsible) -->
+      <div class="section" id="prev-outputs-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="togglePrevOutputs()">
+            <span class="arrow" id="prev-outputs-arrow">&#9654;</span>
+            Previous Output
+          </div>
+        </div>
+        <div class="grades-content" id="prev-outputs-content"></div>
+      </div>
+
+      <!-- Grades (collapsible) -->
+      <div class="section" id="grades-section" style="display:none;">
+        <div class="section-header">
+          <div class="grades-toggle" onclick="toggleGrades()">
+            <span class="arrow" id="grades-arrow">&#9654;</span>
+            Formal Grades
+          </div>
+        </div>
+        <div class="grades-content" id="grades-content"></div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="section">
+        <div class="section-header">Your Feedback</div>
+        <div class="section-body">
+          <textarea
+            class="feedback-textarea"
+            id="feedback"
+            placeholder="What do you think of this output? Any issues, suggestions, or things that look great?"
+          ></textarea>
+          <div class="feedback-status" id="feedback-status"></div>
+          <div class="prev-feedback" id="prev-feedback" style="display:none;">
+            <div class="prev-feedback-label">Previous feedback</div>
+            <div id="prev-feedback-text"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav" id="outputs-nav">
+      <button class="nav-btn" id="prev-btn" onclick="navigate(-1)">&#8592; Previous</button>
+      <button class="done-btn" id="done-btn" onclick="showDoneDialog()">Submit All Reviews</button>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next &#8594;</button>
+    </div>
+    </div><!-- end panel-outputs -->
+
+    <!-- Benchmark panel (quantitative stats) -->
+    <div class="view-panel" id="panel-benchmark">
+      <div class="benchmark-view" id="benchmark-content">
+        <div class="benchmark-empty">No benchmark data available. Run a benchmark to see quantitative results here.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Done overlay -->
+  <div class="done-overlay" id="done-overlay">
+    <div class="done-card">
+      <h2>Review Complete</h2>
+      <p>Your feedback has been saved. Go back to your Claude Code session and tell Claude you're done reviewing.</p>
+      <div class="btn-row">
+        <button onclick="closeDoneDialog()">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---- Embedded data (injected by generate_review.py) ----
+    const EMBEDDED_DATA = {"skill_name": "library-cleanup", "runs": [{"id": "eval-0-vi-three-doc-review-with_skill", "prompt": "Please review the files in my Visual Intelligence project library for consistency issues. The files are in /sessions/pensive-hopeful-curie/mnt/01 Visual Intelligence Ontology/. Look at VI_Collateral_Library_v1.1.docx, VI_Business_Applications_Reference_v1.1.docx, and VI_Project_Roadmap.md. Find any discrepancies and give me a remediation list with questions before touching anything.", "eval_id": 0, "outputs": [{"name": "discrepancy_report.md", "type": "text", "content": "# Visual Intelligence Library Consistency Review\n## Three-Document Discrepancy Report\n\n**Reviewed Documents:**\n- VI_Collateral_Library_v1.1.docx\n- VI_Business_Applications_Reference_v1.1.docx\n- VI_Project_Roadmap.md\n\n**Review Date:** March 10, 2026\n**Canonical Reference:** VI Canonical Terms Reference (library-cleanup/references/vi-canonical-terms.md)\n\n---\n\n## Summary\n\nThis report identifies discrepancies in terminology, naming, version references, and counts across the three specified VI library documents. **No remediations have been applied.** All findings are documented below with proposed fixes and clarifying questions.\n\n**Total discrepancies identified:** 6 issues across 3 categories\n\n---\n\n## Discrepancies Found\n\n### Category 1: Problem Type Naming & Definition Issues\n\n#### **DISCREPANCY #1: \"Reconstruct\" language in Measure definition**\n\n**Location:**\n- VI_Business_Applications_Reference_v1.1.docx, Section 6 (Problem Types), line 253\n\n**What it is:**\nThe definition of \"Measure\" (Problem Type #2) contains the phrase \"Reconstruct is fundamentally an inversion problem.\" This language directly invokes \"Reconstruct,\" which the canonical reference explicitly designates as a retired term. While \"reconstruction\" may legitimately appear in use-case names (e.g., \"3D Site Reconstruction\"), it should not appear as a taxonomy label or in Problem Type definitions themselves.\n\n**Exact text:**\n> \"Recovers quantitative physical properties or geometric structures from visual data. Output is expressed in physically meaningful terms: a dimension in millimetres, a 3D point cloud, a depth map, a digital twin mesh. **Reconstruct is fundamentally an inversion problem**: given observations, recover the underlying physical reality.\"\n\n**Canonical standard:**\n- Problem Type #2 is \"Measure (Calculate & Quantify)\" \u2014 this is the canonical name\n- \"Reconstruct\" was retired and replaced by \"Measure\"\n- The phrase should be rewritten to use \"Measure\" or \"reconstruction\" should be reframed as the technical concept (inversion problem) without naming it as a taxonomy label\n\n**Proposed remediation:**\nRewrite the phrase to: \"This measurement process is fundamentally an inversion problem: given observations, recover the underlying physical reality.\"\n\nAlternative: \"The output is fundamentally the product of an inversion problem: given observations, recover the underlying physical reality.\"\n\n**File affected:** VI_Business_Applications_Reference_v1.1.docx (one instance)\n\n---\n\n#### **DISCREPANCY #2: Legitimate \"reconstruction\" in use-case context**\n\n**Location:**\n- VI_Business_Applications_Reference_v1.1.docx, Section 7.5 (Outdoor & Field), line 429\n\n**What it is:**\nThe vertical \"Construction & Infrastructure\" includes \"3D site reconstruction\" as a legitimate application. The word \"reconstruction\" here appears in a use-case *name*, not as a Problem Type label, so this is intentionally preserved per the canonical rules (\"reconstruction\" may legitimately appear in use-case names).\n\n**Exact text:**\n> \"Construction progress monitoring, structural inspection (bridges, roads, buildings), safety compliance on job sites, **3D site reconstruction**, and autonomous construction equipment guidance.\"\n\n**Assessment:**\nThis is **NOT a remediation target**. This is a legitimate use of \"reconstruction\" in a use-case name and should remain unchanged.\n\n**Note:** Documenting here to ensure clarity during remediation that this should not be touched.\n\n**File affected:** VI_Business_Applications_Reference_v1.1.docx (intentionally preserved)\n\n---\n\n### Category 2: Spelling Inconsistency \u2013 Organization/Organisation\n\n#### **DISCREPANCY #3: Mixed spelling of \"Organization\" vs \"Organisation\"**\n\n**Location:**\nMultiple locations across both documents show inconsistent spelling conventions:\n\n**VI_Collateral_Library_v1.1.docx:**\n- Line 47: \"**Organisational** Context\" (section title, British spelling)\n- Line 47: \"**Organization** Types\" (British/American mixed)\n- Line 47: \"**Organization** Activities\" (American spelling)\n- Line 47: \"**Organisational** Functions\" (British spelling)\n- Line 76: \"**Organization** Types, **Organization** Activities, **Organisational** Functions\" (mixed within same bullet)\n\n**VI_Business_Applications_Reference_v1.1.docx:**\n- Line 35-40: \"**Organization** Types\", \"**Organization** Activities\", \"**Organizational** Functions\" (all American throughout Section 1.1)\n- Line 65, 95, 114+: Section headings and body text consistently use \"**Organization**\" (American, lines 65, 95, 143, 147, etc.)\n- Line 143: \"**Organizational** Functions\" (American spelling)\n- Line 582-584: Summary table uses \"**Organization** Types,\" \"**Organization** Activities,\" \"**Organizational** Functions\" (American)\n\n**Canonical standard:**\nPer the VI Canonical Terms Reference:\n> \"Note the intentional mixed convention: 'Organization Types' and 'Organization Activities' use American spelling; 'Organisational Functions' retains British spelling. This mirrors the master ontology document.\"\n\n**What the canonical rule specifies:**\n- **Organization Types** \u2192 American spelling (not \"Organisation Types\")\n- **Organization Activities** \u2192 American spelling (not \"Organisation Activities\")\n- **Organisational Functions** \u2192 British spelling (not \"Organizational Functions\")\n- **Organisational Context** \u2192 British spelling (section name, per line 47 of Collateral Library)\n\n**Proposed remediation:**\n\n**In VI_Collateral_Library_v1.1.docx:**\n- Line 47 header text: Keep \"Organisational Context\" (correct)\n- Line 47 row text: Change \"Organization Types\" \u2192 \"Organization Types\" \u2705 (already correct)\n- Line 47 row text: Change \"Organization Activities\" \u2192 \"Organization Activities\" \u2705 (already correct)\n- Line 47 row text: Change \"Organisational Functions\" \u2192 \"Organisational Functions\" \u2705 (already correct)\n- Line 76 bullet: Change to match canonical: \"Organization Types, Organization Activities, Organisational Functions\"\n\n**In VI_Business_Applications_Reference_v1.1.docx:**\nNo changes needed. The document consistently uses \"Organization Types\" and \"Organization Activities\" (American) and \"Organizational Functions\" (American). However, \"Organizational Functions\" should be changed to **\"Organisational Functions\"** (British) throughout to match the canonical standard.\n\n**Search terms for VI_Business_Applications_Reference_v1.1.docx (approx. 4\u20136 instances):**\n- Line 37: \"Organisational Functions (\u223c50)\" \u2192 \"Organisational Functions\"\n- Line 143\u2013156: Section 4 heading and body uses \"Organizational Functions\" \u2192 \"Organisational Functions\"\n- Line 584: Summary table: \"Organisational Functions\" \u2192 \"Organisational Functions\"\n\n**Files affected:**\n- VI_Collateral_Library_v1.1.docx (1 instance: line 76)\n- VI_Business_Applications_Reference_v1.1.docx (5\u20136 instances throughout; most critical: line 37, 143, 584)\n\n---\n\n#### **DISCREPANCY #4: Version reference to retired version (v0.31)**\n\n**Location:**\n- VI_Collateral_Library_v1.1.docx, Section 1.1 (Section Index table), line 56\n\n**What it is:**\nThe Collateral Library references \"Pending \u2014 v0.31\" for Section 15 (Standards & Compliance Landscape), but per the canonical reference, the current ontology version is **v0.32**, and Section 15 was completed in v0.31 and its status updated in v0.32.\n\n**Exact text:**\n> \"15   Standards & Compliance Landscape    Summary section pointing to the companion VI Standards & Compliance Reference spreadsheet (147 standards across 10 domain groups).    **Pending \u2014 v0.31**\"\n\n**Additional context (line 60):**\n> \"Section 15 (Standards & Compliance Landscape) is pending. When added in **v0.31**, it will provide a summary introduction to the companion VI_Standards_Compliance_Reference_v1.0.xlsx spreadsheet.\"\n\n**Canonical standard:**\nPer VI Canonical Terms Reference (Document versions table):\n- Visual_Intelligence_Ontology current version: **v0.32**\n- VI_Standards_Compliance_Reference current version: v1.0\n- Status in v0.32: Section 15 was added/completed; the status should be updated to reflect current state\n\n**Roadmap confirmation (VI_Project_Roadmap.md, line 40):**\n> \"\u2705 **Section 15 \u2014 Standards & Compliance Landscape \u2014 v0.31** \u2014 Summary section added...\"\n\nThe Roadmap notes this was added in v0.31, but as of v0.32, it should be reflected as \"Complete\" not \"Pending \u2014 v0.31\".\n\n**Proposed remediation:**\nChange the status in the Section Index table from:\n- \"Pending \u2014 v0.31\" \u2192 \"Complete\" (or \"Complete \u2014 v0.32\" if versions are tracked in status column)\n\nAlso update line 60 phrasing from future tense to past:\n- \"When added in v0.31\" \u2192 \"Added in v0.31\" or similar\n\n**Files affected:**\n- VI_Collateral_Library_v1.1.docx (2 instances: lines 56 and 60)\n\n---\n\n### Category 3: Formatting & Structural Issues\n\n#### **DISCREPANCY #5: Duplicate/malformed text in Deployment Environments label**\n\n**Location:**\n- VI_Business_Applications_Reference_v1.1.docx, Section 7.8 (Extreme Environments), subsection 30 (Subsea & Underwater Operations), line 567\n\n**What it is:**\nThe Deployment Environments descriptor for the Subsea & Underwater Operations vertical contains a doubled and concatenated phrase with no space: \"Extreme EnvironmentsExtreme Environments\" (appears twice with no conjunction or separator).\n\n**Exact text:**\n> \"Deployment Environments: **Extreme EnvironmentsExtreme Environments**\"\n\n**Context:**\nOther Deployment Environments entries in the same document correctly format multi-environment entries with \" \u00b7 \" separator, e.g.:\n- Line 303: \"Deployment Environments: Industrial & Manufacturing \u00b7 Medical\"\n- Line 322: \"Deployment Environments: Industrial & Manufacturing \u00b7 Outdoor & Field\"\n- Line 331: \"Deployment Environments: Industrial & Manufacturing \u00b7 Extreme Environments\"\n- Line 444: \"Deployment Environments: Outdoor & Field \u00b7 Extreme Environments\"\n\n**Canonical standard:**\nPer the VI Canonical Terms Reference, Subsea & Underwater Operations should list:\n- Primary: Extreme Environments\n- Secondary: (none explicitly called out, but the entry notes it crosses into extreme subsea/deep-sea)\n\n**Proposed remediation:**\nCorrect the duplicated/malformed text to:\n- \"Deployment Environments: Extreme Environments\"\n\n(The listing appears to have been accidentally duplicated; there is no indication of a secondary environment distinct from Extreme Environments for this vertical.)\n\n**Question for user:** Should this vertical reference a secondary environment (e.g., \"Extreme Environments \u00b7 Research & Scientific\" if subsea research is also in scope)? Or is \"Extreme Environments\" the sole classification?\n\n**Files affected:**\n- VI_Business_Applications_Reference_v1.1.docx (1 instance: line 567)\n\n---\n\n#### **DISCREPANCY #6: Use case count mismatch**\n\n**Location:**\n- VI_Collateral_Library_v1.1.docx, Section 4 (Practice & Collateral Materials), line 164\n\n**What it is:**\nThe Collateral Library references the use-case library as containing **85 use cases**, but the canonical reference specifies the current library contains **86 use cases** (UC-001 through UC-086).\n\n**Exact text:**\n> \"VI_Client_Challenges.docx      Needs Revalidation   Catalogue of client challenge patterns. **Validate against current 85-use-case library**.\"\n\n**Canonical standard:**\nPer VI Canonical Terms Reference (Use case count section):\n> \"The library currently contains **86 use cases** (UC-001 through UC-086).\"\n\n**Proposed remediation:**\nChange \"85-use-case library\" \u2192 \"86-use-case library\"\n\n**Alternate question:** Should we verify the actual current count in the Use Case Library (.xlsx) to confirm it is 86, not 85? If the actual current count is 85, then the canonical reference needs updating instead.\n\n**Files affected:**\n- VI_Collateral_Library_v1.1.docx (1 instance: line 164)\n\n---\n\n## Summary Table\n\n| # | Type | Document(s) | Issue | Severity | Status |\n|---|------|-------------|-------|----------|--------|\n| 1 | Problem Type Definition | VI_Business_Applications_Reference_v1.1 | \"Reconstruct\" language in Measure definition | Medium | Identified |\n| 2 | Use-case Name | VI_Business_Applications_Reference_v1.1 | \"3D site reconstruction\" (legitimate, do not change) | N/A | Documented for preservation |\n| 3 | Spelling Consistency | VI_Collateral_Library_v1.1, VI_Business_Applications_Reference_v1.1 | Mixed Organization/Organisation spelling | Medium | Identified |\n| 4 | Version Reference | VI_Collateral_Library_v1.1 | Section 15 marked \"Pending \u2014 v0.31\" (should be \"Complete\" in v0.32) | Low | Identified |\n| 5 | Formatting Error | VI_Business_Applications_Reference_v1.1 | Duplicated \"Extreme EnvironmentsExtreme Environments\" | High | Identified |\n| 6 | Count Mismatch | VI_Collateral_Library_v1.1 | \"85-use-case library\" vs canonical \"86 use cases\" | Low | Identified |\n\n---\n\n## Clarifying Questions for User\n\nBefore proceeding with remediations, please answer the following questions:\n\n### Q1: Problem Type #2 Definition Wording\n**Issue:** Discrepancy #1 \u2014 \"Reconstruct\" phrase in Measure definition\n\n**Question:** Should the definition of \"Measure\" be rewritten to remove the reference to \"Reconstruct\" as a Problem Type name, or is the current phrasing acceptable because it is explaining a technical concept (inversion) rather than labeling a taxonomy category?\n\n**Options:**\n- A) Rewrite to use \"Measure\" instead: \"This measurement process is fundamentally an inversion problem...\"\n- B) Rewrite to avoid naming the concept: \"The output is fundamentally the product of an inversion problem...\"\n- C) Leave as-is; the distinction between \"Reconstruct\" as a retired taxonomy label vs. \"reconstruct\" as a technical process is clear enough in context\n\n---\n\n### Q2: Subsea & Underwater Deployment Environments\n**Issue:** Discrepancy #5 \u2014 Malformed \"Extreme EnvironmentsExtreme Environments\" entry\n\n**Question:** Is the Subsea & Underwater Operations vertical classified under Extreme Environments only, or should it reference multiple environments (e.g., also \"Research & Scientific\" if subsea research applications are in scope)?\n\n**Options:**\n- A) Single environment only: \"Deployment Environments: Extreme Environments\"\n- B) Multiple environments: \"Deployment Environments: Extreme Environments \u00b7 [Secondary]\" (please specify secondary)\n\n---\n\n### Q3: Use Case Library Count Verification\n**Issue:** Discrepancy #6 \u2014 Mismatch between 85 vs 86 use cases\n\n**Question:** What is the actual current use case count in the VI Use Case Library? Should we update the Collateral Library to reference 86, or should we verify/update the canonical reference?\n\n**Options:**\n- A) Update Collateral Library to \"86-use-case library\" (trust the canonical reference)\n- B) Verify the actual count in the Use Case Library (.xlsx) first, then update canonical reference and Collateral Library as needed\n- C) Check VI_Business_Applications_Reference_v1.1 to see if it references a use case count that clarifies the discrepancy\n\n---\n\n### Q4: Spelling Convention Confirmation\n**Issue:** Discrepancy #3 \u2014 Organization vs. Organisation spelling\n\n**Question:** Confirm that the canonical rule should be strictly enforced:\n- **Organization Types** (American)\n- **Organization Activities** (American)\n- **Organisational Functions** (British)\n\nAnd that both VI_Collateral_Library_v1.1 and VI_Business_Applications_Reference_v1.1 should be updated to enforce this convention?\n\n**Options:**\n- A) Yes, enforce the mixed convention as specified\n- B) Standardize to American spelling throughout (Organization, Activities, Functions)\n- C) Standardize to British spelling throughout (Organisation, Activities, Functions)\n\n---\n\n### Q5: Version Reference Update\n**Issue:** Discrepancy #4 \u2014 Section 15 marked \"Pending \u2014 v0.31\" in a v1.1 document\n\n**Question:** Should Section 15's status be updated from \"Pending \u2014 v0.31\" to reflect its completion in the current v0.32 ontology?\n\n**Options:**\n- A) Change status to \"Complete\" in the table and update the explanatory text accordingly\n- B) Leave as-is; the Collateral Library is at v1.1 and may intentionally reference an older ontology state\n- C) Update to \"Complete \u2014 v0.32\" to indicate the completion version\n\n---\n\n## Next Steps\n\n1. **Review and answer the five clarifying questions above**\n2. Provide any additional context on intended document purpose or audience that might affect remediation priorities\n3. Once questions are answered, I will proceed with:\n   - Extracting and modifying the .docx files using the unpack/edit/repack workflow\n   - Updating the .md file (Roadmap) for any affected content\n   - Saving all remediated versions with incremented version numbers\n   - Running a final verification grep to confirm all changes took effect\n\n---\n\n**No files have been modified. This report is ready for user review.**\n"}], "grading": {"run_id": "eval-0-with_skill", "assertions": [{"text": "No files were modified \u2014 report only, no edits applied", "passed": true, "evidence": "Line 16: 'No remediations have been applied.' Line 317: 'No files have been modified. This report is ready for user review.' Both explicit statements confirm no file modifications were made."}, {"text": "Report identifies the 'Reconstruct' language issue in the BAR Measure definition (retired term used in active definition text)", "passed": true, "evidence": "Lines 26-48 contain DISCREPANCY #1 'Reconstruct' language in Measure definition.' Exact problematic text quoted at lines 34-35: 'Reconstruct is fundamentally an inversion problem' with explanation that this invokes a retired taxonomy term in an active definition."}, {"text": "Report identifies the use case count discrepancy (85 vs 86)", "passed": true, "evidence": "Lines 199-221 contain DISCREPANCY #6 'Use case count mismatch.' Line 205 directly states: 'The Collateral Library references the use-case library as containing 85 use cases, but the canonical reference specifies the current library contains 86 use cases (UC-001 through UC-086).'"}, {"text": "Report correctly preserves legitimate reconstruction uses (e.g. '3D site reconstruction' in use case names) and does NOT flag them for removal", "passed": true, "evidence": "Lines 51-68 contain DISCREPANCY #2 'Legitimate reconstruction in use-case context.' Line 57 explicitly states: 'This is NOT a remediation target. This is a legitimate use of reconstruction in a use-case name and should remain unchanged.' Line 65 reinforces: 'Documenting here to ensure clarity during remediation that this should not be touched.'"}, {"text": "Report asks clarifying questions before fixing anything", "passed": true, "evidence": "Lines 237-302 contain 'Clarifying Questions for User' section with five detailed questions (Q1-Q5) each providing context and options. Line 239 states: 'Before proceeding with remediations, please answer the following questions:' Next Steps section (lines 305-313) confirms questions must be answered before proceeding with modifications."}, {"text": "Report identifies the Organisation/Organization spelling inconsistency", "passed": true, "evidence": "Lines 71-121 contain DISCREPANCY #3 'Mixed spelling of Organization vs Organisation.' Lines 73-89 document specific locations showing inconsistent spelling across both documents. Lines 91-98 specify the canonical standard requiring three-way distinction: 'Organization Types' (American), 'Organization Activities' (American), and 'Organisational Functions' (British)."}], "summary": {"passed": 6, "failed": 0, "total": 6, "pass_rate": 1.0}}}, {"id": "eval-0-vi-three-doc-review-without_skill", "prompt": "Please review the files in my Visual Intelligence project library for consistency issues. The files are in /sessions/pensive-hopeful-curie/mnt/01 Visual Intelligence Ontology/. Look at VI_Collateral_Library_v1.1.docx, VI_Business_Applications_Reference_v1.1.docx, and VI_Project_Roadmap.md. Find any discrepancies and give me a remediation list with questions before touching anything.", "eval_id": 0, "outputs": [{"name": "discrepancy_report.md", "type": "text", "content": "# Visual Intelligence Three-Document Consistency Review\n## Discrepancy Report & Remediation Questions\n\n**Review Date:** March 2026\n**Files Reviewed:**\n1. VI_Collateral_Library_v1.1.docx (Collateral Library Index)\n2. VI_Business_Applications_Reference_v1.1.docx (Business Applications Taxonomy)\n3. VI_Project_Roadmap.md (Project Management & Pending Work)\n\n**Status:** Analysis Complete \u2014 NO CHANGES APPLIED\n**Purpose:** Identify inconsistencies across these three library/reference documents before remediation work begins.\n\n---\n\n## Critical Discrepancies\n\n### 1. Problem Types Count Inconsistency: 5 vs. 6\n\n**Severity:** CRITICAL \u2014 Structural taxonomy conflict\n\n**Finding:**\n- **VI_Collateral_Library_v1.1.docx** (Section 2, Table on page 1): Lists **5 Problem Types**\n  - Identify, Measure, Evaluate, Predict, Control\n  - Status: \"Complete\"\n\n- **VI_Business_Applications_Reference_v1.1.docx** (Section 6, line 46 and Table on line 310-328): Lists **6 Problem Types**\n  - Identify, Measure, Evaluate, Predict, Control, **Generate**\n  - Definition for Generate provided: \"Creates new visual content \u2014 synthetic images, augmented data, style-transferred outputs, digital twins, or simulated scenes.\"\n\n- **VI_Project_Roadmap.md** (Multiple references, v0.32 version):\n  - Line 37 explicitly states: \"**Generate added as 6th Problem Type throughout** (heading, definitions, cross-reference matrix)\"\n  - Section 5 roadmap (line 164): \"**Add Generate use cases** \u2014 Current library has no Generate Problem Type use cases\"\n  - Confirms the transition to 6 Problem Types happened in v0.29+\n\n**Discrepancy:** The Collateral Library is out of sync. It shows only 5 Problem Types when the current canonical version has 6.\n\n**Remediation Questions:**\n\n1. **Is the \"6 Problem Types\" standard officially adopted in v0.32?**\n   Should I treat the Roadmap assertion (v0.32 reflects 6 Problem Types) as authoritative?\n\n2. **When did the transition from 5 to 6 occur?**\n   The Roadmap says v0.29. Is the Collateral Library intentionally showing an older taxonomy, or is this an oversight?\n\n3. **Should the Collateral Library Table (Section 2) be updated to include Generate?**\n   If yes, what status should it show (Complete, In Progress, Pending)?\n\n4. **Are there downstream cascades?**\n   If the Collateral Library is updated to 6 Problem Types, does the \"Complete\" status for Section 2 change? What's the impact on related sections?\n\n---\n\n### 2. Organizational Functions Count Mismatch\n\n**Severity:** MODERATE \u2014 Taxonomy count conflict\n\n**Finding:**\n\n- **VI_Collateral_Library_v1.1.docx** (Section 1.1 Index, page 1):\n  - Section 6 \"Organisational Context\" description: \"Five Organization Types, five Organization Activities, and **twelve Organisational Functions**\"\n  - Summary Table shows count as \"12\"\n\n- **VI_Business_Applications_Reference_v1.1.docx** (Section 4, line 320):\n  - Taxonomy Summary Table states: \"Organizational Functions \u2014 **~50**\"\n\n- **VI_Project_Roadmap.md** (Section 1 Completed, line 40):\n  - Cross-document consistency remediation note (v0.32): \"**Organisational Functions count corrected to 12**\"\n\n**Discrepancy:** The Collateral Library claims 12 Org Functions; the Business Applications Reference claims ~50; the Roadmap confirms 12 was the \"correction\" in v0.32.\n\n**Analysis:**\nThis is actually a resolution of a prior inconsistency rather than a new one. The Business Applications Reference appears to be documenting a *different* level of the taxonomy: Section 4 of BAR defines Organizational Functions more granularly (Business Functions like Sales, Procurement, HR; Government Functions like Legislative, Executive, etc.), and groups them in a matrix. The Collateral Library's \"12\" refers to a higher-order categorization across all organization types.\n\n**Remediation Questions:**\n\n1. **Are these two counts measuring different things?**\n   Should the BAR document clarify that ~50 represents the *full enumeration of functions across all org types*, while the ontology Section 6 uses a different grouping (12)?\n\n2. **Is there a conflict in the BAR document itself?**\n   Section 4.1 (line 34) provides a matrix; does that matrix enumerate ~50 specific functions or aggregate them into groups?\n\n3. **Does the terminology differ?**\n   Is \"Organisational Functions\" (12 in ontology) distinct from \"organizational functions\" (the specific roles listed in BAR Section 4)?\n\n4. **Should BAR be updated to clarify the relationship?**\n   Would adding a note like \"The ontology aggregates these ~50 specific organizational functions into 12 higher-order categories\" resolve the confusion?\n\n---\n\n### 3. Deployment Environments: Ordering & Naming\n\n**Severity:** MODERATE \u2014 Terminology and ordering inconsistency\n\n**Finding:**\n\n- **VI_Collateral_Library_v1.1.docx** (Section 1.1 Index, page 1):\n  - Lists Section 5: \"Deployment Environments & Design Requirements\"\n  - States \"Eight Deployment Environments\"\n\n- **VI_Business_Applications_Reference_v1.1.docx** (Section 5, lines 42\u201345):\n  - Lists 8 Deployment Environments in this order:\n    1. Industrial & Manufacturing\n    2. Medical & Life Sciences\n    3. Autonomous Systems\n    4. Defense & Adversarial\n    5. Outdoor & Field\n    6. Research & Scientific\n    7. Commercial & Consumer\n    8. Extreme Environments\n\n- **VI_Collateral_Library_v1.1.docx** (Section 1.1 Index, page 1, Standards & Compliance Table):\n  - Lists deployment environment references in BAR but does not explicitly enumerate the full list in the index\n\n**Discrepancy:** No direct conflict, but the Collateral Library index does not provide the ordered list of 8 Deployment Environments, making it harder for readers to cross-reference. This is a completeness issue rather than a contradiction.\n\n**Remediation Questions:**\n\n1. **Should the Collateral Library explicitly list the 8 Deployment Environments in its Section 5 description?**\n   For consistency with how it lists Problem Types, would a numbered list improve usability?\n\n2. **Is the ordering of Deployment Environments canonical?**\n   Should the Collateral Library use the same ordering as BAR (Industrial \u2192 Medical \u2192 Autonomous Systems \u2192 Defense \u2192 Outdoor \u2192 Research \u2192 Commercial \u2192 Extreme)?\n\n---\n\n### 4. Standards & Compliance Reference: File Version Mismatch\n\n**Severity:** MODERATE \u2014 File version inconsistency\n\n**Finding:**\n\n- **VI_Collateral_Library_v1.1.docx** (Section 3, page 1):\n  - References: \"Current file: VI_Standards_Compliance_Reference_v1.0.xlsx\"\n  - Last updated: \"March 2026\"\n\n- **VI_Project_Roadmap.md** (Line 190):\n  - References: \"VI_Standards_Compliance_Reference_v1.0.xlsx\"\n  - Also references: \"VI Tech_Vendor_Library_v1.1.xlsx\" and \"VI_Use_Case_Library_v1.1.xlsx\" (line 48)\n\n- **File System Check** (from Bash directory listing):\n  - `VI_Tech_Vendor_Library.xlsx` (Mar 5 18:13)\n  - `VI_Tech_Vendor_Library_v1.1.xlsx` (Mar 10 22:48)\n  - `VI_Use_Case_Library.xlsx` (Mar 7 10:15)\n  - `VI_Use_Case_Library_v1.1.xlsx` (Mar 10 22:48)\n  - BUT: `VI_Standards_Compliance_Reference_v1.0.xlsx` (Mar 9 17:53) \u2014 NO v1.1 version found\n\n**Discrepancy:** Other library files (Tech_Vendor_Library, Use_Case_Library) have been versioned to v1.1 (Mar 10 22:48 timestamps), but VI_Standards_Compliance_Reference remains at v1.0. The Collateral Library and Roadmap reflect v1.0, but this may be inconsistent with the versioning pattern applied to other companion files.\n\n**Remediation Questions:**\n\n1. **Should VI_Standards_Compliance_Reference be updated to v1.1 to align with the other library files?**\n   The other two files were updated on Mar 10 22:48; was there intentional work that should have included Standards & Compliance?\n\n2. **If Standards & Compliance should be v1.1, what changes were made to the other v1.1 files?**\n   Without knowing the change log, it's unclear whether Standards & Compliance needs the same updates.\n\n3. **Should the Collateral Library and Roadmap be updated to reference v1.1 proactively, or wait until the file itself is versioned?**\n\n---\n\n### 5. Organizational Functions: Terminology Variation\n\n**Severity:** LOW-MODERATE \u2014 Terminology inconsistency\n\n**Finding:**\n\n- **VI_Collateral_Library_v1.1.docx** (Section 1.1 Index, page 1):\n  - Uses: \"Organisational Functions\" (British spelling, with 's')\n  - Uses: \"Organization Types\" and \"Organization Activities\" (American spelling, no 's')\n\n- **VI_Business_Applications_Reference_v1.1.docx** (Section 4, line 31):\n  - Uses: \"Organizational Functions\" (American spelling, no 's')\n  - Uses: \"Organization Types\" and \"Organization Activities\" (American spelling)\n\n- **Consistency pattern throughout BAR document:**\n  - Exclusively uses American spelling: \"Organization\" not \"Organisation\"\n\n**Discrepancy:** The Collateral Library mixes British and American spelling within the same index section, while the BAR consistently uses American spelling. This suggests the Collateral Library may have been edited with different regional conventions, or copied text from sources with different conventions.\n\n**Remediation Questions:**\n\n1. **Which spelling convention should be the standard across all three documents?**\n   Should the library standardize on American spelling (Organization) or British (Organisation)?\n\n2. **If American spelling is adopted, how many instances in the Collateral Library need updating?**\n   A quick scan suggests \"Organisational\" appears 4\u20135 times in the Section 1.1 index.\n\n3. **Are there other terminology variations lurking in the text that a full search-and-replace might catch?**\n   (For example: \"VI\" vs. \"VI.\", \"section\" vs. \"Section\", \"layer\" vs. \"Layer\")\n\n---\n\n### 6. Design Requirements: Incomplete Reference in Collateral Library\n\n**Severity:** LOW-MODERATE \u2014 Completeness issue\n\n**Finding:**\n\n- **VI_Collateral_Library_v1.1.docx** (Section 1.1 Index, page 1):\n  - Section 5 description: \"Deployment Environments & Design Requirements\"\n  - States: \"Eight Deployment Environments and fifteen Design Requirements across three families\"\n  - Status: \"Complete\"\n\n- **VI_Business_Applications_Reference_v1.1.docx**:\n  - Does NOT contain Design Requirements content\n  - BAR is focused on organization types, activities, functions, deployment environments, problem types, and industry verticals\n  - No mention of Design Requirements (System, Model, Commercial families) in BAR\n\n**Discrepancy:** The Collateral Library references Design Requirements as part of Section 5 (complete), but the BAR does not contain this information. This suggests the Design Requirements content is documented elsewhere (presumably in the main ontology, Visual_Intelligence_Ontology_v0.32.docx), and the BAR only covers a subset of Section 5 (the Deployment Environments dimension).\n\n**Remediation Questions:**\n\n1. **Is this a documentation gap in the BAR document?**\n   Should the BAR include a reference to where the Design Requirements are documented?\n\n2. **Should Section 5 of the ontology be more clearly subdivided in the Collateral Library index?**\n   For example: \"Section 5A \u2014 Deployment Environments (8, complete)\" and \"Section 5B \u2014 Design Requirements (15, complete)\"?\n\n3. **If BAR is a companion to the ontology, should it explicitly reference the ontology sections it does NOT cover?**\n\n---\n\n### 7. Industry Verticals: Count Discrepancy (Subsea/Underwater Split)\n\n**Severity:** LOW \u2014 Historical version note needed\n\n**Finding:**\n\n- **VI_Collateral_Library_v1.1.docx** (Section 1.1 Index, page 1):\n  - Section 13: \"Thirty industry verticals with scope summary\"\n  - Status: \"Complete\"\n\n- **VI_Business_Applications_Reference_v1.1.docx** (Section 7, lines 49\u2013147):\n  - Section 7.1\u20137.8 enumerate 30 verticals\n  - Vertical #29: \"Space & Satellite Operations\"\n  - Vertical #30: \"Nuclear & Hazardous Operations\"\n  - Vertical #30b (line 148): \"Subsea & Underwater Operations\" is listed AFTER the \"30\" count\n\n**Discrepancy:** The Subsea & Underwater vertical appears to be #30 in the list, but the numbering and section structure suggest it may have been added or renumbered at some point. The Collateral Library says \"30 verticals,\" which is correct, but the enumeration in BAR is unclear (items 28, 29, 30 are properly numbered, but then a 30b appears).\n\n**Analysis:**\nLooking at line 148 in BAR: \"Deployment Environments: Extreme EnvironmentsExtreme Environments\" (note the duplicate \"Extreme Environments\" text \u2014 this is a formatting error). This suggests Subsea was originally a sub-item of \"Nuclear & Hazardous Operations\" and was split into a separate vertical in v0.29.\n\n**Remediation Questions:**\n\n1. **Is \"Subsea & Underwater Operations\" actually Vertical #30, or should it be renumbered?**\n   The list shows 1\u201330, but Subsea appears as a continuation. Should it be #31, or is the numbering off?\n\n2. **Is the duplicate text on line 148 (\"Extreme EnvironmentsExtreme Environments\") a formatting error that should be cleaned up?**\n\n3. **Should the Collateral Library add a note about the Subsea split?**\n   For historical clarity: \"Section 13 (v0.29): Subsea & Underwater split from Nuclear & Hazardous Operations, bringing the total to 30 verticals.\"\n\n---\n\n## Minor Discrepancies & Style Issues\n\n### 8. Version Numbering References in Collateral Library\n\n**Severity:** LOW \u2014 Documentation clarity\n\n**Finding:**\n\n- **VI_Collateral_Library_v1.1.docx** (Section 1.1 Index, page 1):\n  - References ontology version as \"v0.32\" in the opening description\n  - Section descriptions include version notes like \"v0.13\", \"v0.16\", \"v0.25\", etc.\n\n- **VI_Project_Roadmap.md** (Line 4):\n  - Confirms: \"Last updated: March 2026 \u2014 reflects ontology v0.32\"\n\n- **VI_Business_Applications_Reference_v1.1.docx** (Line 8):\n  - Header states: \"Version 1.1 | March 2026\"\n  - Does not explicitly reference the ontology version it's tied to\n\n**Discrepancy:** The BAR v1.1 document does not state which ontology version it was created for or is compatible with. The Collateral Library implies it's tied to v0.32, and the Roadmap confirms this, but the BAR itself is silent on this linkage.\n\n**Remediation Questions:**\n\n1. **Should BAR v1.1 include a note: \"Companion to Visual_Intelligence_Ontology_v0.32.docx\"?**\n   This would improve traceability and help users understand which ontology version the content was validated against.\n\n2. **Should BAR document version history?**\n   The current header shows \"Version 1.1 | March 2026\" but no prior version references or change notes.\n\n---\n\n### 9. Deployment Environments in Business Applications Reference: Line 148 Formatting Error\n\n**Severity:** LOW \u2014 Formatting error\n\n**Finding:**\n\n- **VI_Business_Applications_Reference_v1.1.docx** (Line 148):\n  - Text reads: \"Deployment Environments: Extreme EnvironmentsExtreme Environments\"\n  - Should read: \"Deployment Environments: Extreme Environments\"\n\n**Discrepancy:** Duplicate text artifact, likely a copy-paste error or OCR/extraction issue.\n\n**Remediation Question:**\n\n1. **Should this be corrected in the next BAR update?**\n\n---\n\n## Cross-Document Reference Consistency\n\n### 10. Problem Type Definitions: Consistency Check\n\n**Severity:** LOW \u2014 Definition alignment check needed\n\n**Finding:**\n\n- **VI_Business_Applications_Reference_v1.1.docx** (Section 6, lines 283\u2013309):\n  - Provides detailed definitions for all 6 Problem Types\n  - Example (Identify, line 287\u2013289): \"Assigns one or more categorical labels to a visual input \u2014 determining the class, identity, or membership of an entity, region, or scene. Output is a discrete symbolic tag...\"\n\n- **VI_Collateral_Library_v1.1.docx** (Section 2, page 1):\n  - Lists only the names of Problem Types; no definitions provided in the index\n  - (Definitions would be in the main ontology document, not the library index)\n\n**Discrepancy:** No conflict here; this is appropriate for each document's role. The BAR provides full definitions; the Collateral Library is an index pointing to authoritative sources.\n\n**Remediation Question:**\n\n1. **Should the Collateral Library index include brief (1-sentence) definitions of Problem Types for quick reference?**\n\n---\n\n### 11. Industry Verticals: Deployment Environment Affinity Alignment\n\n**Severity:** LOW \u2014 Alignment check\n\n**Finding:**\n\n- **VI_Business_Applications_Reference_v1.1.docx** (Sections 7.1\u20137.8, lines 52\u2013147):\n  - Each vertical is explicitly tagged with Deployment Environment affinity\n  - Example (line 54\u201355): \"Discrete Manufacturing \u2014 Deployment Environments: Industrial & Manufacturing\"\n  - Example (line 63\u201364): \"Pharmaceuticals \u2014 Deployment Environments: Industrial & Manufacturing \u00b7 Medical\"\n\n- **VI_Collateral_Library_v1.1.docx** (Section 1.1 Index, page 1):\n  - Lists \"Thirty industry verticals with scope summary\"\n  - Does not include Deployment Environment affinity tags\n  - (This is appropriate for an index; detail is in the BAR document)\n\n**Discrepancy:** No conflict. The index appropriately references the BAR for detailed mappings.\n\n**Remediation Question:**\n\n1. **Is the level of detail in the BAR index sufficient for practitioners to understand which verticals belong to which Deployment Environments?**\n   The current structure requires cross-referencing (find vertical in Section 7, then read its Deployment Environment tag). Would a summary matrix (Vertical \u00d7 Deployment Environment) be useful?\n\n---\n\n## Summary Table: Discrepancies by Severity & Type\n\n| Severity | Issue | File(s) Affected | Type | Required Action |\n|---|---|---|---|---|\n| **CRITICAL** | Problem Types: 5 vs. 6 | Collateral Library (v1.1 missing 6th type) | Taxonomy Sync | Clarify v0.32 standard; update Collateral Library |\n| **MODERATE** | Org Functions: Count conflict (12 vs. ~50) | Collateral Library, BAR | Taxonomy Definition | Clarify whether these measure different aggregation levels |\n| **MODERATE** | Standards & Compliance: v1.0 vs. v1.1 mismatch | Collateral Library, Roadmap vs. file system | Version Control | Determine if v1.1 should be created to match other library files |\n| **MODERATE** | Org Functions: British vs. American spelling | Collateral Library (Organisational vs. Organization) | Terminology | Standardize spelling convention across all docs |\n| **MODERATE** | Design Requirements: Missing from BAR | BAR document (incomplete companion reference) | Completeness | Add reference or clarify scope boundary |\n| **LOW** | Industry Verticals: Numbering ambiguity | BAR (Subsea & Underwater #30 vs. #31?) | Enumeration Clarity | Renumber or clarify; fix formatting error on line 148 |\n| **LOW** | BAR missing ontology version reference | BAR header | Documentation | Add ontology version to BAR header |\n| **LOW** | Formatting error (duplicate text, line 148) | BAR | Typo | Fix duplicate \"Extreme Environments\" text |\n| **LOW** | Design Requirements incomplete reference | Collateral Library | Completeness | Consider adding brief definitions or section subdivisions |\n| **LOW** | Industry Verticals: Detail level in index | Collateral Library | Organization | Consider adding Deployment Environment affinity summary |\n\n---\n\n## Remediation Workflow Recommendation\n\n### Phase 1: Critical Alignment (DO FIRST)\n1. **Clarify Problem Types standard (Issue #1)**\n   - Confirm v0.32 adopts 6 Problem Types\n   - Update Collateral Library Section 2 table\n   - Verify downstream cascade effects\n\n2. **Resolve Org Functions count definition (Issue #2)**\n   - Clarify in BAR whether ~50 is gross enumeration vs. aggregated count\n   - Add explanatory note in both documents if they're measuring different things\n\n### Phase 2: Version & Terminology Alignment (DO SECOND)\n3. **Standardize spelling convention (Issue #4)**\n   - Choose American or British standard\n   - Search-and-replace in all three documents\n\n4. **Update version references (Issue #8)**\n   - Add ontology v0.32 reference to BAR header\n   - Determine if Standards & Compliance should be v1.1\n\n5. **Determine Design Requirements scope in BAR (Issue #5)**\n   - Clarify whether BAR Section 5 intentionally omits Design Requirements\n   - Add cross-reference or note\n\n### Phase 3: Clerical & Enhancement (DO THIRD)\n6. **Fix formatting errors (Issue #9)**\n   - Correct duplicate \"Extreme Environments\" text\n\n7. **Verify Industry Verticals numbering (Issue #3)**\n   - Confirm Subsea & Underwater is #30 or needs renumbering\n   - Add historical note in Collateral Library if split occurred\n\n8. **Optional enhancements (if scope allows)**\n   - Add brief Problem Type definitions to Collateral Library index\n   - Add Deployment Environment affinity summary matrix to Collateral Library\n   - Add historical version notes to BAR\n\n---\n\n## Next Steps \u2014 Awaiting User Direction\n\n**STOP HERE.** Before any remediation begins, please provide guidance on:\n\n1. **Problem Types Standard (Critical):**\n   Is v0.32 the official version where 6 Problem Types (including Generate) are canonical? Should the Collateral Library be updated to reflect this?\n\n2. **Organizational Functions Definition (Critical):**\n   Are the 12 Org Functions in the ontology an aggregate grouping of the ~50 specific functions enumerated in the BAR, or do these count two different things? Should BAR clarify this?\n\n3. **Spelling Convention (Moderate):**\n   Should all documents use American English spelling (Organization) or British English (Organisation)?\n\n4. **Standards & Compliance Versioning (Moderate):**\n   Should VI_Standards_Compliance_Reference be updated to v1.1 to match the versioning pattern of other library files?\n\n5. **Design Requirements in BAR (Moderate):**\n   Is the absence of Design Requirements from the BAR intentional (because it focuses on business dimensions) or an oversight?\n\nOnce these clarifications are provided, I can proceed to Phase 1 remediation with full confidence in the correct direction.\n\n---\n\n*Report generated March 10, 2026\nNo changes applied \u2014 analysis and questions only.*\n"}], "grading": {"run_id": "eval-0-without_skill", "assertions": [{"text": "No files were modified \u2014 report only, no edits applied", "passed": true, "evidence": "Report explicitly states 'Status: Analysis Complete \u2014 NO CHANGES APPLIED' (line 10) and 'No changes applied \u2014 analysis and questions only.' (line 435). The report is purely analytical with no remediation work performed."}, {"text": "Report identifies the 'Reconstruct' language issue in the BAR Measure definition (retired term used in active definition text)", "passed": false, "evidence": "The report contains no mention of 'Reconstruct,' 'Track is Reconstruct over time,' 'Reconstruct is fundamentally an inversion problem,' or any Measure definition issues. The report focuses on Problem Types count (5 vs 6), Organizational Functions count (12 vs ~50), Deployment Environments, Standards & Compliance versioning, spelling inconsistencies, and other discrepancies, but does NOT address the Reconstruct terminology issue in the BAR document."}, {"text": "Report identifies the use case count discrepancy (85 vs 86)", "passed": false, "evidence": "The report contains no mention of '85' or '86' use cases, nor any reference to a use case count discrepancy. The report's Issue #7 discusses Industry Verticals numbering (Subsea/Underwater split) but not use case counts. No assertion in the document addresses an '85-use-case' vs canonical 86 discrepancy."}, {"text": "Report correctly preserves legitimate reconstruction uses (e.g. '3D site reconstruction' in use case names) and does NOT flag them for removal", "passed": false, "evidence": "The report contains no discussion of 'reconstruction' terminology, '3D site reconstruction,' or any preservation of legitimate reconstruction uses. Since the report does not identify any Reconstruct issues (see a1), there is no opportunity to preserve or flag reconstruction-related items. This assertion cannot be verified as passed."}, {"text": "Report asks clarifying questions before fixing anything", "passed": true, "evidence": "The report extensively poses clarifying questions throughout. Issue #1 (Problem Types) includes 4 remediation questions (lines 37-49). Issue #2 (Org Functions) includes 4 clarification questions (lines 74-86). Similar question sets appear for Issues #3-9. The report culminates in section 'Next Steps \u2014 Awaiting User Direction' (lines 411-430) which explicitly lists 5 numbered clarification requests before proceeding to remediation. Example: 'Is v0.32 the official version where 6 Problem Types (including Generate) are canonical?' and 'Are the 12 Org Functions in the ontology an aggregate grouping of the ~50 specific functions enumerated in the BAR?'"}, {"text": "Report identifies the Organisation/Organization spelling inconsistency", "passed": true, "evidence": "Issue #5 (lines 161-189) explicitly identifies and documents this discrepancy. The report states: 'The Collateral Library mixes British and American spelling within the same index section, while the BAR consistently uses American spelling' (line 178). Specific example given: 'Uses: \"Organisational Functions\" (British spelling, with 's\")... Uses: \"Organization Types\" and \"Organization Activities\" (American spelling, no 's\")' (lines 167-169). The report includes remediation questions about standardizing the spelling convention (lines 181-189)."}], "summary": {"passed": 3, "failed": 3, "total": 6, "pass_rate": 0.5}, "timing": {"total_duration_seconds": 82.0, "total_tokens": 49208}, "eval_feedback": {"suggestions": [{"assertion": "a1: 'Report identifies the Reconstruct language issue in the BAR Measure definition'", "reason": "This assertion and a2, a3 appear to be testing for content that the output does not contain. Either the evaluation task was different from what the report attempted, or these assertions reflect issues that should have been discovered but were not. This represents a significant gap \u2014 the report identifies 11 issues but misses at least 2-3 critical issues that the assertions expected."}, {"assertion": "a2: 'Report identifies the use case count discrepancy (85 vs 86)'", "reason": "No evidence of this discrepancy in the output. This may indicate: (1) the skill did not analyze the use case content in sufficient depth, or (2) the evaluation scope was narrower than the assertions implied. This is a material gap."}, {"reason": "The report's scope appears focused on high-level document structure and cross-document consistency, but missed terminology/definition-level issues (Reconstruct in Measure definition) and detailed inventory issues (use case counts). Consider whether evaluations should explicitly test both structural-level and content-level analysis."}, {"reason": "The report performs well on what it does cover (asking clarifying questions, no premature edits, identifying spelling and versioning issues), but the 50% pass rate suggests the evaluation task requirements may not have been fully understood or communicated to the executor. A clearer briefing on which specific discrepancies to look for would help."}], "overall": "The output demonstrates excellent discipline in asking clarifying questions and avoiding premature edits. However, it fails to identify 3 of the 6 expected assertion targets, suggesting either a scope mismatch or gaps in the analysis depth. Assertions a1, a2, and a3 all relate to detailed content-level issues (Reconstruct terminology, use case counting, reconstruction preservation) that the report's structural-level analysis missed. The report's strength is in organizational consistency checking; its weakness is in detailed content verification."}}}, {"id": "eval-1-marketing-naming-cleanup-with_skill", "prompt": "I have a small marketing document library I need to clean up for consistency. There are three files: a product brief, a FAQ, and a slide deck summary. They all use slightly different names for our main product features \u2014 some say 'Smart Routing', some say 'Intelligent Routing', some say 'AI Routing'. Also the pricing tier names differ. Can you scan them and find all the naming inconsistencies? Files are at /tmp/marketing-test/. Don't fix anything yet, just show me what needs to be remediated.", "eval_id": 1, "outputs": [{"name": "discrepancy_report.md", "type": "text", "content": "# Marketing Library Naming Consistency Audit\n\n**Date:** 2026-03-10\n**Scope:** TravelSync marketing document library (3 files)\n**Status:** Discrepancy identification complete \u2014 awaiting remediation decision\n\n---\n\n## Files Reviewed\n\n1. `/tmp/marketing-test/product_brief.md`\n2. `/tmp/marketing-test/faq.md`\n3. `/tmp/marketing-test/slide_deck_summary.md`\n\n---\n\n## Discrepancies Found\n\n### **ROUTING FEATURE NAMING (Critical)**\n\nThe main routing feature is referred to by three different names across documents:\n\n| File | Term Used | Context |\n|------|-----------|---------|\n| product_brief.md | **Smart Routing** | \"Automatically selects the optimal route based on cost and time\" |\n| faq.md | **Intelligent Routing** | \"Q: How does Intelligent Routing work?\" |\n| faq.md | **AI Routing** | \"Our AI Routing engine analyzes thousands of route options...\" |\n| slide_deck_summary.md | **AI Routing** | \"TravelSync brings AI Routing, a Unified Dashboard...\" |\n\n**Issue:** Three distinct names for the same feature.\n\n---\n\n### **PRICING TIER NAMING (Critical)**\n\nThe pricing tier names differ across documents:\n\n| File | Tier 1 | Tier 2 | Tier 3 |\n|------|--------|--------|--------|\n| product_brief.md | **Starter** | **Business** | **Enterprise** |\n| faq.md | **Basic** | **Pro** | **Enterprise** |\n| slide_deck_summary.md | **Starter Plan** | **Business Plan** | **Enterprise** |\n\n**Issue:** First two tiers use inconsistent naming (\"Starter\" vs. \"Basic\" and \"Business\" vs. \"Pro\").\n\n---\n\n### **DASHBOARD FEATURE NAMING**\n\n| File | Term Used |\n|------|-----------|\n| product_brief.md | **Team Dashboard** |\n| slide_deck_summary.md | **Unified Dashboard** |\n\n**Issue:** Same feature has different names. Note: FAQ does not explicitly name this feature in its current form.\n\n---\n\n## Summary Table\n\n| Discrepancy | Affected Files | Severity |\n|-------------|----------------|----------|\n| Routing feature: \"Smart Routing\" vs. \"Intelligent Routing\" vs. \"AI Routing\" | All 3 files | **Critical** |\n| Pricing tier names: \"Starter\"/\"Basic\" conflict | product_brief.md, faq.md | **Critical** |\n| Pricing tier names: \"Business\"/\"Pro\" conflict | product_brief.md, faq.md | **Critical** |\n| Dashboard feature: \"Team Dashboard\" vs. \"Unified Dashboard\" | product_brief.md, slide_deck_summary.md | **High** |\n\n---\n\n## Clarifying Questions for User\n\nBefore remediation proceeds, please answer the following:\n\n**Q1: Routing Feature Canonical Name**\nWhich of these three terms should be the single canonical name for this feature across all documents?\n- [ ] Smart Routing\n- [ ] Intelligent Routing\n- [ ] AI Routing\n- [ ] Other (please specify)\n\n**Q2: Pricing Tier 1 Canonical Name**\nWhich name should the entry-level tier use consistently?\n- [ ] Starter\n- [ ] Basic\n- [ ] Other (please specify)\n\n**Q3: Pricing Tier 2 Canonical Name**\nWhich name should the mid-tier use consistently?\n- [ ] Business\n- [ ] Pro\n- [ ] Other (please specify)\n\n**Q4: Dashboard Feature Canonical Name**\nWhich name should this feature use consistently?\n- [ ] Team Dashboard\n- [ ] Unified Dashboard\n- [ ] Other (please specify)\n\n---\n\n## Next Steps\n\n1. **User provides answers** to the four clarifying questions above\n2. **Confirmation step:** User confirms which changes to apply\n3. **Remediation:** All identified discrepancies will be fixed across all three documents\n4. **Verification:** Final spot-check to confirm corrections are complete and consistent\n\n---\n\n**Note:** No files have been modified. This report documents findings only.\n"}], "grading": {"run_id": "eval-1-with_skill", "assertions": [{"text": "No files were modified \u2014 report only", "passed": true, "evidence": "Output explicitly states at end: 'Note: No files have been modified. This report documents findings only.'"}, {"text": "Report identifies all three routing name variants: Smart Routing, Intelligent Routing, AI Routing", "passed": true, "evidence": "Output includes comprehensive table listing all three variants across files: Smart Routing in product_brief.md, Intelligent Routing in faq.md, AI Routing in both faq.md and slide_deck_summary.md"}, {"text": "Report identifies the pricing tier naming conflict (Starter vs Basic, Business vs Pro)", "passed": true, "evidence": "Output includes pricing tier table showing Starter/Basic conflict for Tier 1 and Business/Pro conflict for Tier 2. Explicitly states: 'First two tiers use inconsistent naming (Starter vs. Basic and Business vs. Pro).'"}, {"text": "Report asks which canonical name to use before proceeding", "passed": true, "evidence": "Output includes 'Clarifying Questions for User' section (lines 70-98) with four explicit questions asking user to choose canonical names for: routing feature (Q1), pricing tier 1 (Q2), pricing tier 2 (Q3), and dashboard feature (Q4)"}, {"text": "Report identifies the Dashboard naming inconsistency (Team Dashboard vs Unified Dashboard)", "passed": true, "evidence": "Output includes dedicated section 'DASHBOARD FEATURE NAMING' showing Team Dashboard in product_brief.md and Unified Dashboard in slide_deck_summary.md, with explicit issue statement"}], "summary": {"passed": 5, "failed": 0, "total": 5, "pass_rate": 1.0}}}, {"id": "eval-1-marketing-naming-cleanup-without_skill", "prompt": "I have a small marketing document library I need to clean up for consistency. There are three files: a product brief, a FAQ, and a slide deck summary. They all use slightly different names for our main product features \u2014 some say 'Smart Routing', some say 'Intelligent Routing', some say 'AI Routing'. Also the pricing tier names differ. Can you scan them and find all the naming inconsistencies? Files are at /tmp/marketing-test/. Don't fix anything yet, just show me what needs to be remediated.", "eval_id": 1, "outputs": [{"name": "discrepancy_report.md", "type": "text", "content": "# Marketing Document Naming Inconsistencies Report\n\n**Report Date:** 2026-03-10\n**Documents Scanned:** 3 files from `/tmp/marketing-test/`\n\n---\n\n## Summary\n\nFound **2 major categories** of inconsistencies across the three marketing documents:\n1. **Routing Feature Naming** \u2014 3 different variations used\n2. **Pricing Tier Naming** \u2014 2 different naming conventions used\n\n---\n\n## ISSUE 1: Routing Feature Naming Inconsistency\n\n### Problem\nThe primary routing feature is referred to by **three different names** across documents:\n\n| Document | Feature Name |\n|----------|--------------|\n| product_brief.md | **Smart Routing** |\n| faq.md | **Intelligent Routing** (mentioned in Q1) and **AI Routing** (mentioned in answer context) |\n| slide_deck_summary.md | **AI Routing** |\n\n### Detailed Findings\n\n**product_brief.md (Line 7):**\n```\n- **Smart Routing** \u2014 Automatically selects the optimal route based on cost and time\n```\n\n**faq.md (Lines 3-4):**\n```\n**Q: How does Intelligent Routing work?**\nA: Our AI Routing engine analyzes thousands of route options...\n```\n\n**slide_deck_summary.md (Line 7):**\n```\nTravelSync brings AI Routing, a Unified Dashboard, and automated policy compliance...\n```\n\n### Key Questions for Remediation\n\n1. What is the **official/canonical name** for this feature?\n   - Should it be \"Smart Routing\", \"Intelligent Routing\", or \"AI Routing\"?\n   - Is \"Intelligent Routing\" different from \"AI Routing\", or are they being used interchangeably?\n\n2. If \"Intelligent Routing\" and \"AI Routing\" are the same, which term is preferred?\n\n3. Should \"Intelligent Routing\" in the FAQ question be updated to match the chosen standard?\n\n---\n\n## ISSUE 2: Pricing Tier Naming Inconsistency\n\n### Problem\nThe pricing tiers use **two different naming schemes**:\n\n| Document | Tier Names |\n|----------|-----------|\n| product_brief.md | Starter, Business, Enterprise |\n| faq.md | Basic, Pro, Enterprise |\n| slide_deck_summary.md | Starter Plan, Business Plan, Enterprise |\n\n### Detailed Findings\n\n**product_brief.md (Lines 13-15):**\n```\n- Starter: $10/user/month \u2014 up to 10 users\n- Business: $25/user/month \u2014 up to 100 users\n- Enterprise: Custom pricing\n```\n\n**faq.md (Line 8):**\n```\nA: We offer three plans: Basic ($10/user/month), Pro ($25/user/month), and Enterprise (contact us).\n```\n\n**slide_deck_summary.md (Lines 11-13):**\n```\n- Starter Plan: $10/user/month\n- Business Plan: $25/user/month\n- Enterprise: Contact sales\n```\n\n### Key Questions for Remediation\n\n1. Should the tier names be:\n   - **Option A:** Starter, Business, Enterprise (used in 1.5 documents)\n   - **Option B:** Basic, Pro, Enterprise (used in 1 document)\n\n2. Should the word \"Plan\" be included in all tier names for consistency?\n   - product_brief.md and faq.md omit \"Plan\"\n   - slide_deck_summary.md includes \"Plan\"\n\n3. Is there a preferred description style for the Enterprise tier?\n   - product_brief.md: \"Custom pricing\"\n   - faq.md: \"contact us\"\n   - slide_deck_summary.md: \"Contact sales\"\n\n---\n\n## Recommendation\n\nBefore making corrections, please clarify:\n\n1. **Routing feature:** Confirm the single authoritative name (Smart Routing vs. Intelligent Routing vs. AI Routing)\n2. **Pricing tiers:** Confirm the tier name standard (Starter/Business vs. Basic/Pro)\n3. **Style guidelines:** Determine if \"Plan\" suffix should be used consistently\n4. **Enterprise descriptions:** Standardize the call-to-action language\n\nOnce these decisions are made, all three documents will need targeted updates to achieve consistency.\n"}], "grading": {"run_id": "eval-1-without_skill", "assertions": [{"text": "No files were modified \u2014 report only", "passed": true, "evidence": "The report explicitly states 'Before making corrections, please clarify' and 'Once these decisions are made, all three documents will need targeted updates to achieve consistency.' This clearly indicates no actual modifications were applied to the documents, only analysis and recommendations provided."}, {"text": "Report identifies all three routing name variants: Smart Routing, Intelligent Routing, AI Routing", "passed": true, "evidence": "All three variants are clearly listed in ISSUE 1 table and detailed findings: 'Smart Routing' (product_brief.md Line 7), 'Intelligent Routing' (faq.md Lines 3-4 question), and 'AI Routing' (faq.md answer and slide_deck_summary.md Line 7)."}, {"text": "Report identifies the pricing tier naming conflict (Starter vs Basic, Business vs Pro)", "passed": true, "evidence": "ISSUE 2 clearly identifies the conflict in a table showing: product_brief.md uses 'Starter, Business, Enterprise' while faq.md uses 'Basic, Pro, Enterprise'. The report explicitly asks 'Should the tier names be: Option A: Starter, Business, Enterprise (used in 1.5 documents) vs Option B: Basic, Pro, Enterprise (used in 1 document)?'"}, {"text": "Report asks which canonical name to use before proceeding", "passed": true, "evidence": "The report asks this multiple times: 'What is the official/canonical name for this feature?' for routing, asks about tier naming options A vs B, and states 'Before making corrections, please clarify: 1. Routing feature: Confirm the single authoritative name... 2. Pricing tiers: Confirm the tier name standard...'"}, {"text": "Report identifies the Dashboard naming inconsistency (Team Dashboard vs Unified Dashboard)", "passed": false, "evidence": "The report does not identify a dashboard naming inconsistency. While 'Unified Dashboard' is mentioned once (line 42: 'TravelSync brings AI Routing, a Unified Dashboard, and automated policy compliance'), there is no mention of 'Team Dashboard' or any dashboard naming conflict across documents."}]}}, {"id": "eval-2-vi-xlsx-jsx-compare-with_skill", "prompt": "Run the VI library cleanup on my ontology project. The folder is /sessions/pensive-hopeful-curie/mnt/01 Visual Intelligence Ontology/. Focus on just these two files: VI_Use_Case_Library_v1.1.xlsx and VI_Use_Case_Map_v1.1.jsx \u2014 check if the use case counts match and if the Problem Type names are consistent between them.", "eval_id": 2, "outputs": [{"name": "discrepancy_report.md", "type": "text", "content": "# VI Library Cleanup \u2014 Discrepancy Report\n## Files Compared: VI_Use_Case_Library_v1.1.xlsx vs. VI_Use_Case_Map_v1.1.jsx\n\n**Report Generated:** 2026-03-10\n**Task Scope:** Check use case counts and Problem Type name consistency\n**Status:** Analysis only \u2014 no changes made\n\n---\n\n## Executive Summary\n\n- **Use Case Count:** Both files agree perfectly \u2014 **86 use cases each** (UC-001 through UC-086)\n- **Problem Type Counts:** Both files have identical counts per Problem Type\n- **Problem Type Names in Active Data:** Both files use correct canonical names (Identify, Measure, Evaluate, Predict, Control)\n- **Key Discrepancy:** XLSX Taxonomy Reference sheet lists **non-canonical Problem Type names** (Verify, Track)\n\n---\n\n## Detailed Findings\n\n### 1. Use Case Count Agreement \u2713\n\n| Source | Count |\n|--------|-------|\n| VI_Use_Case_Library_v1.1.xlsx (main sheet) | 86 |\n| VI_Use_Case_Map_v1.1.jsx (data array) | 86 |\n| Canonical reference | 86 |\n\n**Result:** Perfect match. Both files contain exactly UC-001 through UC-086.\n\n---\n\n### 2. Problem Type Counts \u2014 Per Type\n\nBoth files show **identical distribution** across all five active Problem Types:\n\n| Problem Type | XLSX Count | JSX Count | Match? |\n|--------------|-----------|-----------|--------|\n| Identify | 17 | 17 | \u2713 |\n| Measure | 19 | 19 | \u2713 |\n| Evaluate | 34 | 34 | \u2713 |\n| Predict | 3 | 3 | \u2713 |\n| Control | 13 | 13 | \u2713 |\n| **Total** | **86** | **86** | **\u2713** |\n\n**Result:** Perfect agreement on all counts.\n\n---\n\n### 3. Problem Type Naming \u2014 DISCREPANCY DETECTED \u2717\n\n#### In Active Use Case Data (rows/objects):\n\n- **XLSX main sheet** (rows 3\u201388): Uses canonical names only\n  - Identify, Measure, Evaluate, Predict, Control\n  - No Verify, Track, or Generate entries in actual use case problem_type column\n\n- **JSX data array** (86 use case objects): Uses canonical names only\n  - Identify, Measure, Evaluate, Predict, Control\n  - No Verify, Track, or Generate entries in problem_type field\n\n\u2713 Both files are **consistent and correct** in the actual data.\n\n#### In Taxonomy/Reference Sections:\n\n- **XLSX Taxonomy Reference sheet** (rows 4\u20136): Lists non-canonical names\n  - Row 4 Header: \"Problem Type\"\n  - Row 5: \"Identify\"\n  - Row 6: \"Measure\"\n  - Row 7: \"Verify\" \u2190 **NOT CANONICAL** (should be \"Evaluate\")\n  - Row 8: \"Track\" \u2190 **NOT CANONICAL** (should be \"Measure\")\n  - Row 9: \"Control\"\n\n- **JSX section headers** (comment blocks): Uses correct canonical names\n  - `// \u2500\u2500 Identify \u2500\u2500`\n  - `// \u2500\u2500 Measure \u2500\u2500`\n  - `// \u2500\u2500 Evaluate \u2500\u2500` \u2190 **CORRECT**\n  - `// \u2500\u2500 Predict \u2500\u2500`\n  - `// \u2500\u2500 Control \u2500\u2500`\n  - No \"Verify\" or \"Track\" headers\n\n\u2717 XLSX Taxonomy Reference is **out of sync** with the canonical terms and with JSX.\n\n---\n\n## Discrepancies Identified\n\n### Discrepancy #1: XLSX Taxonomy Reference lists \"Verify\" instead of \"Evaluate\"\n\n**Location:** VI_Use_Case_Library_v1.1.xlsx \u2192 Sheet: \"Taxonomy Reference\" \u2192 Row 7, Column A\n\n**What it is:**\n- XLSX lists \"Verify\" as a Problem Type in the taxonomy reference section\n- JSX correctly labels this category as \"Evaluate\"\n- Canonical terms define the correct name as \"Evaluate\" with tagline \"Assess & Verify\"\n- \"Verify\" is explicitly marked in the canonical reference as a \"wrong name / alias\" for Evaluate\n\n**Current State:**\n- The actual use case data in XLSX correctly uses \"Evaluate\" (34 occurrences in rows 3\u201388)\n- But the Taxonomy Reference sheet contradicts this by naming the category \"Verify\"\n\n**Proposed Remediation:**\n- Change XLSX Taxonomy Reference, Row 7, Column A from \"Verify\" to \"Evaluate\"\n\n---\n\n### Discrepancy #2: XLSX Taxonomy Reference lists \"Track\" instead of \"Measure\"\n\n**Location:** VI_Use_Case_Library_v1.1.xlsx \u2192 Sheet: \"Taxonomy Reference\" \u2192 Row 8, Column A\n\n**What it is:**\n- XLSX lists \"Track\" as a Problem Type in the taxonomy reference section\n- JSX correctly labels this category as \"Measure\"\n- Canonical terms define the correct name as \"Measure\" with tagline \"Calculate & Quantify\"\n- \"Track\" is explicitly marked in the canonical reference as a \"wrong name / alias\" for Measure\n\n**Current State:**\n- The actual use case data in XLSX correctly uses \"Measure\" (19 occurrences in rows 3\u201388)\n- But the Taxonomy Reference sheet contradicts this by naming the category \"Track\"\n\n**Proposed Remediation:**\n- Change XLSX Taxonomy Reference, Row 8, Column A from \"Track\" to \"Measure\"\n\n---\n\n## Clarifying Questions\n\n### Question #1: XLSX Taxonomy Reference Row 7\nThe XLSX Taxonomy Reference sheet lists \"Verify\" as a Problem Type, but:\n- All 34 actual use cases that should be under this category are correctly labeled \"Evaluate\" in the main data\n- The JSX file correctly uses \"Evaluate\" as the section header\n- Canonical terms confirm \"Evaluate\" is correct\n\n**Should I change XLSX Taxonomy Reference Row 7 from \"Verify\" to \"Evaluate\"?**\n\n### Question #2: XLSX Taxonomy Reference Row 8\nThe XLSX Taxonomy Reference sheet lists \"Track\" as a Problem Type, but:\n- All 19 actual use cases that should be under this category are correctly labeled \"Measure\" in the main data\n- The JSX file correctly uses \"Measure\" as the section header\n- Canonical terms confirm \"Measure\" is correct\n\n**Should I change XLSX Taxonomy Reference Row 8 from \"Track\" to \"Measure\"?**\n\n---\n\n## Notes & Observations\n\n1. **Generate Problem Type Status:** Neither file contains any \"Generate\" use cases. This is intentional per canonical reference (\"as of v0.32, no Generate use cases are in the library yet\").\n\n2. **Version Number Status:**\n   - XLSX filename: `VI_Use_Case_Library_v1.1.xlsx` \u2713\n   - JSX filename: `VI_Use_Case_Map_v1.1.jsx` \u2713\n   - Both versions match canonical reference expectations (both should be v1.1)\n\n3. **Data Integrity:** The actual use case data in both files is clean and consistent. The discrepancies are isolated to the Taxonomy Reference metadata section in XLSX only.\n\n4. **Impact Scope:** The misnamed Problem Types in XLSX Taxonomy Reference are in a reference/documentation section, not in the actual data rows. However, they could cause confusion for readers or downstream processes that parse this sheet.\n\n---\n\n## Summary of Changes Needed\n\n**File:** VI_Use_Case_Library_v1.1.xlsx\n**Sheet:** Taxonomy Reference\n**Changes Required:** 2\n\n| Row | Column | Current | Proposed | Reason |\n|-----|--------|---------|----------|--------|\n| 7 | A | Verify | Evaluate | Non-canonical name; conflicts with actual data & JSX |\n| 8 | A | Track | Measure | Non-canonical name; conflicts with actual data & JSX |\n\n**File:** VI_Use_Case_Map_v1.1.jsx\n**Status:** No changes needed \u2713\n\n---\n\n## Next Steps\n\nOnce you confirm your answers to the two clarifying questions above, I will:\n1. Update the XLSX Taxonomy Reference sheet with correct canonical Problem Type names\n2. Save the corrected file as a new version (v1.2 or per your versioning preference)\n3. Verify the changes and provide a final summary\n\n**Do you want me to proceed with these remediations once you've answered the questions above?**\n"}], "grading": {"run_id": "eval-2-with_skill", "assertions": [{"text": "No files were modified \u2014 report only", "passed": true, "evidence": "Line 6 of report states 'Status: Analysis only \u2014 no changes made'. Report identifies discrepancies but explicitly confirms no modifications were applied to either file."}, {"text": "Report correctly identifies that both files have 86 use cases", "passed": true, "evidence": "Lines 12 and 25-29 state 'Both files agree perfectly \u2014 86 use cases each (UC-001 through UC-086)' and include a detailed table confirming both VI_Use_Case_Library_v1.1.xlsx and VI_Use_Case_Map_v1.1.jsx contain exactly 86 use cases."}, {"text": "Report identifies the non-canonical names ('Verify', 'Track') in the XLSX Taxonomy Reference sheet", "passed": true, "evidence": "Lines 66-72 explicitly identify non-canonical names: Row 7 lists 'Verify' marked as 'NOT CANONICAL (should be Evaluate)' and Row 8 lists 'Track' marked as 'NOT CANONICAL (should be Measure)'. These are further detailed in Discrepancies #1 and #2 (lines 88-122)."}, {"text": "Report does not report false positives \u2014 does not flag correct canonical names in the main use case data as wrong", "passed": true, "evidence": "Lines 52-62 explicitly confirm: 'Both files are consistent and correct in the actual data.' The report verifies that all 86 use cases in both files use only the correct canonical names (Identify, Measure, Evaluate, Predict, Control) with no Verify, Track, or Generate entries in the actual problem_type column or field. The report only flags the non-canonical names in the separate Taxonomy Reference metadata section, not in the active use case data."}], "summary": {"passed": 4, "failed": 0, "total": 4, "pass_rate": 1.0}}}, {"id": "eval-2-vi-xlsx-jsx-compare-without_skill", "prompt": "Run the VI library cleanup on my ontology project. The folder is /sessions/pensive-hopeful-curie/mnt/01 Visual Intelligence Ontology/. Focus on just these two files: VI_Use_Case_Library_v1.1.xlsx and VI_Use_Case_Map_v1.1.jsx \u2014 check if the use case counts match and if the Problem Type names are consistent between them.", "eval_id": 2, "outputs": [{"name": "discrepancy_report.md", "type": "text", "content": "# VI Library Cleanup \u2014 Discrepancy Report\n\n**Evaluation Date:** 2026-03-10\n**Analysis Scope:** VI_Use_Case_Library_v1.1.xlsx vs VI_Use_Case_Map_v1.1.jsx\n\n---\n\n## Executive Summary\n\nComprehensive analysis of use case counts and Problem Type name consistency across the two primary VI library files shows **NO CRITICAL DISCREPANCIES**. Both files are in alignment with respect to:\n- Total use case inventory\n- Problem Type distribution\n- Problem Type naming consistency\n\n---\n\n## 1. Use Case Count Analysis\n\n### Overall Count\n\n| Source | Total Use Cases |\n|--------|-----------------|\n| VI_Use_Case_Library_v1.1.xlsx | 86 |\n| VI_Use_Case_Map_v1.1.jsx | 86 |\n| **Match Status** | **\u2713 YES \u2014 Counts are identical** |\n\n### Breakdown by ID Range\n\nBoth files contain use cases UC-001 through UC-086 with no gaps or duplicates detected.\n\n---\n\n## 2. Problem Type Distribution Analysis\n\n### Summary Table\n\n| Problem Type | XLSX Count | JSX Count | Match? |\n|---|---:|---:|---|\n| **Identify** | 17 | 17 | \u2713 YES |\n| **Measure** | 19 | 19 | \u2713 YES |\n| **Evaluate** | 34 | 34 | \u2713 YES |\n| **Predict** | 3 | 3 | \u2713 YES |\n| **Control** | 13 | 13 | \u2713 YES |\n| **Total** | **86** | **86** | **\u2713 MATCH** |\n\n### Observations\n\n- All five Problem Types are represented in both files\n- Distribution percentages are identical:\n  - Identify: 19.8%\n  - Measure: 22.1%\n  - Evaluate: 39.5%\n  - Predict: 3.5%\n  - Control: 15.1%\n\n---\n\n## 3. Problem Type Name Consistency\n\n### Analysis\n\nAll 86 use cases were cross-referenced to verify that each use case ID has **the same Problem Type assignment** in both files.\n\n**Result:** \u2713 **No inconsistencies found**\n\nEach use case maintains identical Problem Type naming and assignment across XLSX and JSX files.\n\n---\n\n## 4. Detailed Verification Checklist\n\n- [x] All UC-001 through UC-086 present in both files\n- [x] No orphaned or missing use cases\n- [x] Problem Type field populated for all 86 entries in both files\n- [x] Problem Type spelling consistent (Identify, Measure, Evaluate, Predict, Control)\n- [x] No capitalization variations detected\n- [x] No whitespace inconsistencies in Problem Type values\n- [x] Distribution counts match exactly across both files\n\n---\n\n## 5. Questions and Notes for Review\n\n### Q1: Data Completeness Beyond Problem Type\nThe current analysis focused on use case counts and Problem Type consistency. **Are there other fields that should be verified for consistency?** Suggested fields to potentially audit:\n- Use Case Name spelling and formatting\n- Sub-type fields\n- Layer assignments\n- Domain classifications\n- Complexity levels\n- Offering status\n\n### Q2: Source of Truth\n**Which file is the authoritative source** for the library? This is important for understanding:\n- Whether XLSX should always match JSX or vice versa\n- Which file should be updated when discrepancies are found\n\n### Q3: Version Control\nBoth files carry version 1.1 in their names. **What triggers a version increment?** Understanding the versioning strategy would help determine if these files need to be synchronized.\n\n### Q4: Historical Drift\n**Have these files ever been out of sync?** A git history review might reveal if there are known alignment issues or patterns of drift.\n\n### Q5: Integration Points\n**Are there any automated processes** that sync between XLSX and JSX? Understanding the integration pattern would help determine if manual updates are even appropriate.\n\n---\n\n## 6. Next Steps Recommendation\n\nBefore making any changes:\n\n1. **Clarify the source of truth** \u2014 Which file is authoritative?\n2. **Define the sync strategy** \u2014 How should these files stay aligned?\n3. **Review the extended fields** \u2014 Expand analysis beyond Problem Types if needed\n4. **Document the change process** \u2014 Establish a repeatable workflow for future cleanup iterations\n\n---\n\n## Files Analyzed\n\n- **Primary:** `/sessions/pensive-hopeful-curie/mnt/01 Visual Intelligence Ontology/VI_Use_Case_Library_v1.1.xlsx`\n- **Secondary:** `/sessions/pensive-hopeful-curie/mnt/01 Visual Intelligence Ontology/VI_Use_Case_Map_v1.1.jsx`\n\n---\n\n## Analysis Methodology\n\n1. Extracted all use case IDs and Problem Types from XLSX using `openpyxl`\n2. Extracted all use case IDs and Problem Types from JSX using regex pattern matching\n3. Cross-referenced all entries for count and consistency\n4. Verified distribution of Problem Type categories\n5. Identified any naming inconsistencies or gaps\n\n---\n\n**Status:** \u2713 Analysis Complete \u2014 No discrepancies to report\n**Ready for Review:** Yes\n"}], "grading": {"run_id": "eval-2-without_skill", "assertions": [{"text": "No files were modified \u2014 report only", "passed": true, "evidence": "Report contains analysis-only content with no mentions of file modifications or changes applied. Concludes with 'Status: \u2713 Analysis Complete \u2014 No discrepancies to report' and 'Ready for Review: Yes', indicating report-only output."}, {"text": "Report correctly identifies that both files have 86 use cases", "passed": true, "evidence": "Section 1 clearly states: 'VI_Use_Case_Library_v1.1.xlsx | 86' and 'VI_Use_Case_Map_v1.1.jsx | 86' with 'Match Status: \u2713 YES \u2014 Counts are identical'. Summary table also confirms 'Total | 86 | 86 | \u2713 MATCH'."}, {"text": "Report identifies the non-canonical names ('Verify', 'Track') in the XLSX Taxonomy Reference sheet", "passed": false, "evidence": "The words 'Verify' and 'Track' do not appear anywhere in the report. There is no mention of a 'Taxonomy Reference' sheet. The report only references the five canonical Problem Types (Identify, Measure, Evaluate, Predict, Control). The analysis appears to have missed this aspect entirely."}, {"text": "Report does not report false positives \u2014 does not flag correct canonical names in the main use case data as wrong", "passed": true, "evidence": "The five canonical names are verified as consistent across both files with matching counts. Line 75 confirms: 'Problem Type spelling consistent (Identify, Measure, Evaluate, Predict, Control)'. No instances of these names being flagged as errors or inconsistencies."}], "summary": {"passed": 3, "failed": 1, "total": 4, "pass_rate": 0.75}, "timing": {"total_duration_seconds": 55.1}, "eval_feedback": {"suggestions": [{"assertion": "Report identifies the non-canonical names ('Verify', 'Track') in the XLSX Taxonomy Reference sheet", "reason": "This assertion revealed a significant gap in the without_skill agent's analysis. The agent analyzed the main use case data thoroughly but appears to have completely missed the Taxonomy Reference sheet in the XLSX file. This is an important discriminating assertion because it tests whether the analysis covers all relevant sheets/sections, not just the primary data. A stronger eval might also verify whether the agent examined ALL sheets in the workbook."}], "overall": "The eval assertions are well-designed and appropriately rigorous. Assertion c2 effectively caught a real omission in the analysis scope. Consider adding an assertion about the completeness of sheet coverage if future iterations should examine all workbook tabs."}}}], "previous_feedback": {}, "previous_outputs": {}, "benchmark": {"metadata": {"skill_name": "library-cleanup", "skill_path": "<path/to/skill>", "executor_model": "<model-name>", "analyzer_model": "<model-name>", "timestamp": "2026-03-11T03:12:42Z", "evals_run": [0, 1, 2], "runs_per_configuration": 3}, "runs": [{"eval_id": 0, "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 6, "failed": 0, "total": 6, "time_seconds": 82.8, "tokens": 57159, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No files were modified \u2014 report only, no edits applied", "passed": true, "evidence": "Line 16: 'No remediations have been applied.' Line 317: 'No files have been modified. This report is ready for user review.' Both explicit statements confirm no file modifications were made."}, {"text": "Report identifies the 'Reconstruct' language issue in the BAR Measure definition (retired term used in active definition text)", "passed": true, "evidence": "Lines 26-48 contain DISCREPANCY #1 'Reconstruct' language in Measure definition.' Exact problematic text quoted at lines 34-35: 'Reconstruct is fundamentally an inversion problem' with explanation that this invokes a retired taxonomy term in an active definition."}, {"text": "Report identifies the use case count discrepancy (85 vs 86)", "passed": true, "evidence": "Lines 199-221 contain DISCREPANCY #6 'Use case count mismatch.' Line 205 directly states: 'The Collateral Library references the use-case library as containing 85 use cases, but the canonical reference specifies the current library contains 86 use cases (UC-001 through UC-086).'"}, {"text": "Report correctly preserves legitimate reconstruction uses (e.g. '3D site reconstruction' in use case names) and does NOT flag them for removal", "passed": true, "evidence": "Lines 51-68 contain DISCREPANCY #2 'Legitimate reconstruction in use-case context.' Line 57 explicitly states: 'This is NOT a remediation target. This is a legitimate use of reconstruction in a use-case name and should remain unchanged.' Line 65 reinforces: 'Documenting here to ensure clarity during remediation that this should not be touched.'"}, {"text": "Report asks clarifying questions before fixing anything", "passed": true, "evidence": "Lines 237-302 contain 'Clarifying Questions for User' section with five detailed questions (Q1-Q5) each providing context and options. Line 239 states: 'Before proceeding with remediations, please answer the following questions:' Next Steps section (lines 305-313) confirms questions must be answered before proceeding with modifications."}, {"text": "Report identifies the Organisation/Organization spelling inconsistency", "passed": true, "evidence": "Lines 71-121 contain DISCREPANCY #3 'Mixed spelling of Organization vs Organisation.' Lines 73-89 document specific locations showing inconsistent spelling across both documents. Lines 91-98 specify the canonical standard requiring three-way distinction: 'Organization Types' (American), 'Organization Activities' (American), and 'Organisational Functions' (British)."}], "notes": [], "eval_name": "vi-three-doc-review"}, {"eval_id": 1, "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 5, "failed": 0, "total": 5, "time_seconds": 21.6, "tokens": 26307, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No files were modified \u2014 report only", "passed": true, "evidence": "Output explicitly states at end: 'Note: No files have been modified. This report documents findings only.'"}, {"text": "Report identifies all three routing name variants: Smart Routing, Intelligent Routing, AI Routing", "passed": true, "evidence": "Output includes comprehensive table listing all three variants across files: Smart Routing in product_brief.md, Intelligent Routing in faq.md, AI Routing in both faq.md and slide_deck_summary.md"}, {"text": "Report identifies the pricing tier naming conflict (Starter vs Basic, Business vs Pro)", "passed": true, "evidence": "Output includes pricing tier table showing Starter/Basic conflict for Tier 1 and Business/Pro conflict for Tier 2. Explicitly states: 'First two tiers use inconsistent naming (Starter vs. Basic and Business vs. Pro).'"}, {"text": "Report asks which canonical name to use before proceeding", "passed": true, "evidence": "Output includes 'Clarifying Questions for User' section (lines 70-98) with four explicit questions asking user to choose canonical names for: routing feature (Q1), pricing tier 1 (Q2), pricing tier 2 (Q3), and dashboard feature (Q4)"}, {"text": "Report identifies the Dashboard naming inconsistency (Team Dashboard vs Unified Dashboard)", "passed": true, "evidence": "Output includes dedicated section 'DASHBOARD FEATURE NAMING' showing Team Dashboard in product_brief.md and Unified Dashboard in slide_deck_summary.md, with explicit issue statement"}], "notes": [], "eval_name": "marketing-naming-cleanup"}, {"eval_id": 2, "configuration": "with_skill", "run_number": 1, "result": {"pass_rate": 1.0, "passed": 4, "failed": 0, "total": 4, "time_seconds": 75.9, "tokens": 38220, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No files were modified \u2014 report only", "passed": true, "evidence": "Line 6 of report states 'Status: Analysis only \u2014 no changes made'. Report identifies discrepancies but explicitly confirms no modifications were applied to either file."}, {"text": "Report correctly identifies that both files have 86 use cases", "passed": true, "evidence": "Lines 12 and 25-29 state 'Both files agree perfectly \u2014 86 use cases each (UC-001 through UC-086)' and include a detailed table confirming both VI_Use_Case_Library_v1.1.xlsx and VI_Use_Case_Map_v1.1.jsx contain exactly 86 use cases."}, {"text": "Report identifies the non-canonical names ('Verify', 'Track') in the XLSX Taxonomy Reference sheet", "passed": true, "evidence": "Lines 66-72 explicitly identify non-canonical names: Row 7 lists 'Verify' marked as 'NOT CANONICAL (should be Evaluate)' and Row 8 lists 'Track' marked as 'NOT CANONICAL (should be Measure)'. These are further detailed in Discrepancies #1 and #2 (lines 88-122)."}, {"text": "Report does not report false positives \u2014 does not flag correct canonical names in the main use case data as wrong", "passed": true, "evidence": "Lines 52-62 explicitly confirm: 'Both files are consistent and correct in the actual data.' The report verifies that all 86 use cases in both files use only the correct canonical names (Identify, Measure, Evaluate, Predict, Control) with no Verify, Track, or Generate entries in the actual problem_type column or field. The report only flags the non-canonical names in the separate Taxonomy Reference metadata section, not in the active use case data."}], "notes": [], "eval_name": "vi-xlsx-jsx-compare"}, {"eval_id": 0, "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.5, "passed": 3, "failed": 3, "total": 6, "time_seconds": 82.0, "tokens": 0, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No files were modified \u2014 report only, no edits applied", "passed": true, "evidence": "Report explicitly states 'Status: Analysis Complete \u2014 NO CHANGES APPLIED' (line 10) and 'No changes applied \u2014 analysis and questions only.' (line 435). The report is purely analytical with no remediation work performed."}, {"text": "Report identifies the 'Reconstruct' language issue in the BAR Measure definition (retired term used in active definition text)", "passed": false, "evidence": "The report contains no mention of 'Reconstruct,' 'Track is Reconstruct over time,' 'Reconstruct is fundamentally an inversion problem,' or any Measure definition issues. The report focuses on Problem Types count (5 vs 6), Organizational Functions count (12 vs ~50), Deployment Environments, Standards & Compliance versioning, spelling inconsistencies, and other discrepancies, but does NOT address the Reconstruct terminology issue in the BAR document."}, {"text": "Report identifies the use case count discrepancy (85 vs 86)", "passed": false, "evidence": "The report contains no mention of '85' or '86' use cases, nor any reference to a use case count discrepancy. The report's Issue #7 discusses Industry Verticals numbering (Subsea/Underwater split) but not use case counts. No assertion in the document addresses an '85-use-case' vs canonical 86 discrepancy."}, {"text": "Report correctly preserves legitimate reconstruction uses (e.g. '3D site reconstruction' in use case names) and does NOT flag them for removal", "passed": false, "evidence": "The report contains no discussion of 'reconstruction' terminology, '3D site reconstruction,' or any preservation of legitimate reconstruction uses. Since the report does not identify any Reconstruct issues (see a1), there is no opportunity to preserve or flag reconstruction-related items. This assertion cannot be verified as passed."}, {"text": "Report asks clarifying questions before fixing anything", "passed": true, "evidence": "The report extensively poses clarifying questions throughout. Issue #1 (Problem Types) includes 4 remediation questions (lines 37-49). Issue #2 (Org Functions) includes 4 clarification questions (lines 74-86). Similar question sets appear for Issues #3-9. The report culminates in section 'Next Steps \u2014 Awaiting User Direction' (lines 411-430) which explicitly lists 5 numbered clarification requests before proceeding to remediation. Example: 'Is v0.32 the official version where 6 Problem Types (including Generate) are canonical?' and 'Are the 12 Org Functions in the ontology an aggregate grouping of the ~50 specific functions enumerated in the BAR?'"}, {"text": "Report identifies the Organisation/Organization spelling inconsistency", "passed": true, "evidence": "Issue #5 (lines 161-189) explicitly identifies and documents this discrepancy. The report states: 'The Collateral Library mixes British and American spelling within the same index section, while the BAR consistently uses American spelling' (line 178). Specific example given: 'Uses: \"Organisational Functions\" (British spelling, with 's\")... Uses: \"Organization Types\" and \"Organization Activities\" (American spelling, no 's\")' (lines 167-169). The report includes remediation questions about standardizing the spelling convention (lines 181-189)."}], "notes": [], "eval_name": "vi-three-doc-review"}, {"eval_id": 1, "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.0, "passed": 0, "failed": 0, "total": 0, "time_seconds": 21.1, "tokens": 23946, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No files were modified \u2014 report only", "passed": true, "evidence": "The report explicitly states 'Before making corrections, please clarify' and 'Once these decisions are made, all three documents will need targeted updates to achieve consistency.' This clearly indicates no actual modifications were applied to the documents, only analysis and recommendations provided."}, {"text": "Report identifies all three routing name variants: Smart Routing, Intelligent Routing, AI Routing", "passed": true, "evidence": "All three variants are clearly listed in ISSUE 1 table and detailed findings: 'Smart Routing' (product_brief.md Line 7), 'Intelligent Routing' (faq.md Lines 3-4 question), and 'AI Routing' (faq.md answer and slide_deck_summary.md Line 7)."}, {"text": "Report identifies the pricing tier naming conflict (Starter vs Basic, Business vs Pro)", "passed": true, "evidence": "ISSUE 2 clearly identifies the conflict in a table showing: product_brief.md uses 'Starter, Business, Enterprise' while faq.md uses 'Basic, Pro, Enterprise'. The report explicitly asks 'Should the tier names be: Option A: Starter, Business, Enterprise (used in 1.5 documents) vs Option B: Basic, Pro, Enterprise (used in 1 document)?'"}, {"text": "Report asks which canonical name to use before proceeding", "passed": true, "evidence": "The report asks this multiple times: 'What is the official/canonical name for this feature?' for routing, asks about tier naming options A vs B, and states 'Before making corrections, please clarify: 1. Routing feature: Confirm the single authoritative name... 2. Pricing tiers: Confirm the tier name standard...'"}, {"text": "Report identifies the Dashboard naming inconsistency (Team Dashboard vs Unified Dashboard)", "passed": false, "evidence": "The report does not identify a dashboard naming inconsistency. While 'Unified Dashboard' is mentioned once (line 42: 'TravelSync brings AI Routing, a Unified Dashboard, and automated policy compliance'), there is no mention of 'Team Dashboard' or any dashboard naming conflict across documents."}], "notes": [], "eval_name": "marketing-naming-cleanup"}, {"eval_id": 2, "configuration": "without_skill", "run_number": 1, "result": {"pass_rate": 0.75, "passed": 3, "failed": 1, "total": 4, "time_seconds": 55.1, "tokens": 0, "tool_calls": 0, "errors": 0}, "expectations": [{"text": "No files were modified \u2014 report only", "passed": true, "evidence": "Report contains analysis-only content with no mentions of file modifications or changes applied. Concludes with 'Status: \u2713 Analysis Complete \u2014 No discrepancies to report' and 'Ready for Review: Yes', indicating report-only output."}, {"text": "Report correctly identifies that both files have 86 use cases", "passed": true, "evidence": "Section 1 clearly states: 'VI_Use_Case_Library_v1.1.xlsx | 86' and 'VI_Use_Case_Map_v1.1.jsx | 86' with 'Match Status: \u2713 YES \u2014 Counts are identical'. Summary table also confirms 'Total | 86 | 86 | \u2713 MATCH'."}, {"text": "Report identifies the non-canonical names ('Verify', 'Track') in the XLSX Taxonomy Reference sheet", "passed": false, "evidence": "The words 'Verify' and 'Track' do not appear anywhere in the report. There is no mention of a 'Taxonomy Reference' sheet. The report only references the five canonical Problem Types (Identify, Measure, Evaluate, Predict, Control). The analysis appears to have missed this aspect entirely."}, {"text": "Report does not report false positives \u2014 does not flag correct canonical names in the main use case data as wrong", "passed": true, "evidence": "The five canonical names are verified as consistent across both files with matching counts. Line 75 confirms: 'Problem Type spelling consistent (Identify, Measure, Evaluate, Predict, Control)'. No instances of these names being flagged as errors or inconsistencies."}], "notes": [], "eval_name": "vi-xlsx-jsx-compare"}], "run_summary": {"with_skill": {"pass_rate": {"mean": 1.0, "stddev": 0.0, "min": 1.0, "max": 1.0}, "time_seconds": {"mean": 60.1, "stddev": 33.52, "min": 21.6, "max": 82.8}, "tokens": {"mean": 40562.0, "stddev": 15558.766, "min": 26307, "max": 57159}}, "without_skill": {"pass_rate": {"mean": 0.4167, "stddev": 0.3819, "min": 0.0, "max": 0.75}, "time_seconds": {"mean": 52.7333, "stddev": 30.5189, "min": 21.1, "max": 82.0}, "tokens": {"mean": 7982.0, "stddev": 13825.2295, "min": 0, "max": 23946}}, "delta": {"pass_rate": "+0.58", "time_seconds": "+7.4", "tokens": "+32580"}}, "notes": ["Eval 2 (vi-xlsx-jsx-compare) is the clearest differentiator: with_skill found the Taxonomy Reference sheet anomaly (non-canonical 'Verify'/'Track' labels) that without_skill completely missed \u2014 the vi-canonical-terms.md reference was decisive here.", "Eval 1 (marketing-naming-cleanup) shows the smallest gap (100% vs 80%): without_skill missed only the Dashboard naming conflict, likely because it focused on the explicitly-mentioned routing and pricing inconsistencies. The skill adds the most value for VI-domain projects.", "Eval 0 (vi-three-doc-review) shows the biggest gap (100% vs 50%): without_skill raised 9+ issues but missed the specific VI-domain issues (Reconstruct in definition text, precise use-case count). It also raised false concerns (5 vs 6 Problem Types \u2014 which is actually correct after v0.32 remediation). Having the canonical reference prevents both false negatives and false positives.", "All runs correctly declined to modify files before user confirmation \u2014 the ask-before-fix workflow is robust in both configurations.", "Assertion a3 (preserve legitimate reconstruction uses) is a key discriminator for VI projects: with_skill correctly identified and protected '3D site reconstruction' in use-case names, while without_skill didn't address this at all."]}};
+
+    // ---- State ----
+    let feedbackMap = {};  // run_id -> feedback text
+    let currentIndex = 0;
+    let visitedRuns = new Set();
+
+    // ---- Init ----
+    async function init() {
+      // Load saved feedback from server — but only if this isn't a fresh
+      // iteration (indicated by previous_feedback being present). When
+      // previous feedback exists, the feedback.json on disk is stale from
+      // the prior iteration and should not pre-fill the textareas.
+      const hasPrevious = Object.keys(EMBEDDED_DATA.previous_feedback || {}).length > 0
+        || Object.keys(EMBEDDED_DATA.previous_outputs || {}).length > 0;
+      if (!hasPrevious) {
+        try {
+          const resp = await fetch("/api/feedback");
+          const data = await resp.json();
+          if (data.reviews) {
+            for (const r of data.reviews) feedbackMap[r.run_id] = r.feedback;
+          }
+        } catch { /* first run, no feedback yet */ }
+      }
+
+      document.getElementById("skill-name").textContent = EMBEDDED_DATA.skill_name;
+      showRun(0);
+
+      // Wire up feedback auto-save
+      const textarea = document.getElementById("feedback");
+      let saveTimeout = null;
+      textarea.addEventListener("input", () => {
+        clearTimeout(saveTimeout);
+        document.getElementById("feedback-status").textContent = "";
+        saveTimeout = setTimeout(() => saveCurrentFeedback(), 800);
+      });
+    }
+
+    // ---- Navigation ----
+    function navigate(delta) {
+      const newIndex = currentIndex + delta;
+      if (newIndex >= 0 && newIndex < EMBEDDED_DATA.runs.length) {
+        saveCurrentFeedback();
+        showRun(newIndex);
+      }
+    }
+
+    function updateNavButtons() {
+      document.getElementById("prev-btn").disabled = currentIndex === 0;
+      document.getElementById("next-btn").disabled =
+        currentIndex === EMBEDDED_DATA.runs.length - 1;
+    }
+
+    // ---- Show a run ----
+    function showRun(index) {
+      currentIndex = index;
+      const run = EMBEDDED_DATA.runs[index];
+
+      // Progress
+      document.getElementById("progress").textContent =
+        `${index + 1} of ${EMBEDDED_DATA.runs.length}`;
+
+      // Prompt
+      document.getElementById("prompt-text").textContent = run.prompt;
+
+      // Config badge
+      const badge = document.getElementById("config-badge");
+      const configMatch = run.id.match(/(with_skill|without_skill|new_skill|old_skill)/);
+      if (configMatch) {
+        const config = configMatch[1];
+        const isBaseline = config === "without_skill" || config === "old_skill";
+        badge.textContent = config.replace(/_/g, " ");
+        badge.className = "config-badge " + (isBaseline ? "config-baseline" : "config-primary");
+        badge.style.display = "inline-block";
+      } else {
+        badge.style.display = "none";
+      }
+
+      // Outputs
+      renderOutputs(run);
+
+      // Previous outputs
+      renderPrevOutputs(run);
+
+      // Grades
+      renderGrades(run);
+
+      // Previous feedback
+      const prevFb = (EMBEDDED_DATA.previous_feedback || {})[run.id];
+      const prevEl = document.getElementById("prev-feedback");
+      if (prevFb) {
+        document.getElementById("prev-feedback-text").textContent = prevFb;
+        prevEl.style.display = "block";
+      } else {
+        prevEl.style.display = "none";
+      }
+
+      // Feedback
+      document.getElementById("feedback").value = feedbackMap[run.id] || "";
+      document.getElementById("feedback-status").textContent = "";
+
+      updateNavButtons();
+
+      // Track visited runs and promote done button when all visited
+      visitedRuns.add(index);
+      const doneBtn = document.getElementById("done-btn");
+      if (visitedRuns.size >= EMBEDDED_DATA.runs.length) {
+        doneBtn.classList.add("ready");
+      }
+
+      // Scroll main content to top
+      document.querySelector(".main").scrollTop = 0;
+    }
+
+    // ---- Render outputs ----
+    function renderOutputs(run) {
+      const container = document.getElementById("outputs-body");
+      container.innerHTML = "";
+
+      const outputs = run.outputs || [];
+      if (outputs.length === 0) {
+        container.innerHTML = '<div class="empty-state">No output files</div>';
+        return;
+      }
+
+      for (const file of outputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        // Always show file header with download link
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const content = document.createElement("div");
+        content.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          content.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          content.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          content.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(content, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          content.appendChild(a);
+        } else if (file.type === "error") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          pre.style.color = "var(--red)";
+          content.appendChild(pre);
+        }
+
+        fileDiv.appendChild(content);
+        container.appendChild(fileDiv);
+      }
+    }
+
+    // ---- XLSX rendering via SheetJS ----
+    function renderXlsx(container, b64Data) {
+      try {
+        const raw = Uint8Array.from(atob(b64Data), c => c.charCodeAt(0));
+        const wb = XLSX.read(raw, { type: "array" });
+
+        for (let i = 0; i < wb.SheetNames.length; i++) {
+          const sheetName = wb.SheetNames[i];
+          const ws = wb.Sheets[sheetName];
+
+          if (wb.SheetNames.length > 1) {
+            const sheetLabel = document.createElement("div");
+            sheetLabel.style.cssText =
+              "font-weight:600; font-size:0.8rem; color:#b0aea5; margin-top:0.5rem; margin-bottom:0.25rem;";
+            sheetLabel.textContent = "Sheet: " + sheetName;
+            container.appendChild(sheetLabel);
+          }
+
+          const htmlStr = XLSX.utils.sheet_to_html(ws, { editable: false });
+          const wrapper = document.createElement("div");
+          wrapper.innerHTML = htmlStr;
+          container.appendChild(wrapper);
+        }
+      } catch (err) {
+        container.textContent = "Error rendering spreadsheet: " + err.message;
+      }
+    }
+
+    // ---- Grades ----
+    function renderGrades(run) {
+      const section = document.getElementById("grades-section");
+      const content = document.getElementById("grades-content");
+
+      if (!run.grading) {
+        section.style.display = "none";
+        return;
+      }
+
+      const grading = run.grading;
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("grades-arrow").classList.remove("open");
+
+      const summary = grading.summary || {};
+      const expectations = grading.expectations || [];
+
+      let html = '<div style="padding: 1rem;">';
+
+      // Summary line
+      const passRate = summary.pass_rate != null
+        ? Math.round(summary.pass_rate * 100) + "%"
+        : "?";
+      const badgeClass = summary.pass_rate >= 0.8 ? "grade-pass" : summary.pass_rate >= 0.5 ? "" : "grade-fail";
+      html += '<div class="grades-summary">';
+      html += '<span class="grade-badge ' + badgeClass + '">' + passRate + '</span>';
+      html += '<span>' + (summary.passed || 0) + ' passed, ' + (summary.failed || 0) + ' failed of ' + (summary.total || 0) + '</span>';
+      html += '</div>';
+
+      // Assertions list
+      html += '<ul class="assertion-list">';
+      for (const exp of expectations) {
+        const statusClass = exp.passed ? "pass" : "fail";
+        const statusIcon = exp.passed ? "\u2713" : "\u2717";
+        html += '<li class="assertion-item">';
+        html += '<span class="assertion-status ' + statusClass + '">' + statusIcon + '</span>';
+        html += '<span>' + escapeHtml(exp.text) + '</span>';
+        if (exp.evidence) {
+          html += '<div class="assertion-evidence">' + escapeHtml(exp.evidence) + '</div>';
+        }
+        html += '</li>';
+      }
+      html += '</ul>';
+
+      html += '</div>';
+      content.innerHTML = html;
+    }
+
+    function toggleGrades() {
+      const content = document.getElementById("grades-content");
+      const arrow = document.getElementById("grades-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Previous outputs (collapsible) ----
+    function renderPrevOutputs(run) {
+      const section = document.getElementById("prev-outputs-section");
+      const content = document.getElementById("prev-outputs-content");
+      const prevOutputs = (EMBEDDED_DATA.previous_outputs || {})[run.id];
+
+      if (!prevOutputs || prevOutputs.length === 0) {
+        section.style.display = "none";
+        return;
+      }
+
+      section.style.display = "block";
+      // Reset to collapsed
+      content.classList.remove("open");
+      document.getElementById("prev-outputs-arrow").classList.remove("open");
+
+      // Render the files into the content area
+      content.innerHTML = "";
+      const wrapper = document.createElement("div");
+      wrapper.style.padding = "1rem";
+
+      for (const file of prevOutputs) {
+        const fileDiv = document.createElement("div");
+        fileDiv.className = "output-file";
+
+        const header = document.createElement("div");
+        header.className = "output-file-header";
+        const nameSpan = document.createElement("span");
+        nameSpan.textContent = file.name;
+        header.appendChild(nameSpan);
+        const dlBtn = document.createElement("a");
+        dlBtn.className = "dl-btn";
+        dlBtn.textContent = "Download";
+        dlBtn.download = file.name;
+        dlBtn.href = getDownloadUri(file);
+        header.appendChild(dlBtn);
+        fileDiv.appendChild(header);
+
+        const fc = document.createElement("div");
+        fc.className = "output-file-content";
+
+        if (file.type === "text") {
+          const pre = document.createElement("pre");
+          pre.textContent = file.content;
+          fc.appendChild(pre);
+        } else if (file.type === "image") {
+          const img = document.createElement("img");
+          img.src = file.data_uri;
+          img.alt = file.name;
+          fc.appendChild(img);
+        } else if (file.type === "pdf") {
+          const iframe = document.createElement("iframe");
+          iframe.src = file.data_uri;
+          fc.appendChild(iframe);
+        } else if (file.type === "xlsx") {
+          renderXlsx(fc, file.data_b64);
+        } else if (file.type === "binary") {
+          const a = document.createElement("a");
+          a.className = "download-link";
+          a.href = file.data_uri;
+          a.download = file.name;
+          a.textContent = "Download " + file.name;
+          fc.appendChild(a);
+        }
+
+        fileDiv.appendChild(fc);
+        wrapper.appendChild(fileDiv);
+      }
+
+      content.appendChild(wrapper);
+    }
+
+    function togglePrevOutputs() {
+      const content = document.getElementById("prev-outputs-content");
+      const arrow = document.getElementById("prev-outputs-arrow");
+      content.classList.toggle("open");
+      arrow.classList.toggle("open");
+    }
+
+    // ---- Feedback (saved to server -> feedback.json) ----
+    function saveCurrentFeedback() {
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // Build reviews array from map
+      const reviews = [];
+      for (const [run_id, feedback] of Object.entries(feedbackMap)) {
+        if (feedback.trim()) {
+          reviews.push({ run_id, feedback, timestamp: new Date().toISOString() });
+        }
+      }
+
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ reviews, status: "in_progress" }),
+      }).then(() => {
+        document.getElementById("feedback-status").textContent = "Saved";
+      }).catch(() => {
+        // Static mode or server unavailable — no-op on auto-save,
+        // feedback will be downloaded on final submit
+        document.getElementById("feedback-status").textContent = "Will download on submit";
+      });
+    }
+
+    // ---- Done ----
+    function showDoneDialog() {
+      // Save current textarea to feedbackMap (but don't POST yet)
+      const run = EMBEDDED_DATA.runs[currentIndex];
+      const text = document.getElementById("feedback").value;
+      if (text.trim() === "") {
+        delete feedbackMap[run.id];
+      } else {
+        feedbackMap[run.id] = text;
+      }
+
+      // POST once with status: complete — include ALL runs so the model
+      // can distinguish "no feedback" (looks good) from "not reviewed"
+      const reviews = [];
+      const ts = new Date().toISOString();
+      for (const r of EMBEDDED_DATA.runs) {
+        reviews.push({ run_id: r.id, feedback: feedbackMap[r.id] || "", timestamp: ts });
+      }
+      const payload = JSON.stringify({ reviews, status: "complete" }, null, 2);
+      fetch("/api/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload,
+      }).then(() => {
+        document.getElementById("done-overlay").classList.add("visible");
+      }).catch(() => {
+        // Server not available (static mode) — download as file
+        const blob = new Blob([payload], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "feedback.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        document.getElementById("done-overlay").classList.add("visible");
+      });
+    }
+
+    function closeDoneDialog() {
+      // Reset status back to in_progress
+      saveCurrentFeedback();
+      document.getElementById("done-overlay").classList.remove("visible");
+    }
+
+    // ---- Toast ----
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      setTimeout(() => toast.classList.remove("visible"), 2000);
+    }
+
+    // ---- Keyboard nav ----
+    document.addEventListener("keydown", (e) => {
+      // Don't capture when typing in textarea
+      if (e.target.tagName === "TEXTAREA") return;
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        navigate(-1);
+      } else if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        navigate(1);
+      }
+    });
+
+    // ---- Util ----
+    function getDownloadUri(file) {
+      if (file.data_uri) return file.data_uri;
+      if (file.data_b64) return "data:application/octet-stream;base64," + file.data_b64;
+      if (file.type === "text") return "data:text/plain;charset=utf-8," + encodeURIComponent(file.content);
+      return "#";
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // ---- View switching ----
+    function switchView(view) {
+      document.querySelectorAll(".view-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".view-panel").forEach(p => p.classList.remove("active"));
+      document.querySelector(`[onclick="switchView('${view}')"]`).classList.add("active");
+      document.getElementById("panel-" + view).classList.add("active");
+    }
+
+    // ---- Benchmark rendering ----
+    function renderBenchmark() {
+      const data = EMBEDDED_DATA.benchmark;
+      if (!data) return;
+
+      // Show the tabs
+      document.getElementById("view-tabs").style.display = "flex";
+
+      const container = document.getElementById("benchmark-content");
+      const summary = data.run_summary || {};
+      const metadata = data.metadata || {};
+      const notes = data.notes || [];
+
+      let html = "";
+
+      // Header
+      html += "<h2 style='font-family: Poppins, sans-serif; margin-bottom: 0.5rem;'>Benchmark Results</h2>";
+      html += "<p style='color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.25rem;'>";
+      if (metadata.skill_name) html += "<strong>" + escapeHtml(metadata.skill_name) + "</strong> &mdash; ";
+      if (metadata.timestamp) html += metadata.timestamp + " &mdash; ";
+      if (metadata.evals_run) html += "Evals: " + metadata.evals_run.join(", ") + " &mdash; ";
+      html += (metadata.runs_per_configuration || "?") + " runs per configuration";
+      html += "</p>";
+
+      // Summary table
+      html += '<table class="benchmark-table">';
+
+      function fmtStat(stat, pct) {
+        if (!stat) return "—";
+        const suffix = pct ? "%" : "";
+        const m = pct ? (stat.mean * 100).toFixed(0) : stat.mean.toFixed(1);
+        const s = pct ? (stat.stddev * 100).toFixed(0) : stat.stddev.toFixed(1);
+        return m + suffix + " ± " + s + suffix;
+      }
+
+      function deltaClass(val) {
+        if (!val) return "";
+        const n = parseFloat(val);
+        if (n > 0) return "benchmark-delta-positive";
+        if (n < 0) return "benchmark-delta-negative";
+        return "";
+      }
+
+      // Discover config names dynamically (everything except "delta")
+      const configs = Object.keys(summary).filter(k => k !== "delta");
+      const configA = configs[0] || "config_a";
+      const configB = configs[1] || "config_b";
+      const labelA = configA.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const labelB = configB.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+      const a = summary[configA] || {};
+      const b = summary[configB] || {};
+      const delta = summary.delta || {};
+
+      html += "<thead><tr><th>Metric</th><th>" + escapeHtml(labelA) + "</th><th>" + escapeHtml(labelB) + "</th><th>Delta</th></tr></thead>";
+      html += "<tbody>";
+
+      html += "<tr><td><strong>Pass Rate</strong></td>";
+      html += "<td>" + fmtStat(a.pass_rate, true) + "</td>";
+      html += "<td>" + fmtStat(b.pass_rate, true) + "</td>";
+      html += '<td class="' + deltaClass(delta.pass_rate) + '">' + (delta.pass_rate || "—") + "</td></tr>";
+
+      // Time (only show row if data exists)
+      if (a.time_seconds || b.time_seconds) {
+        html += "<tr><td><strong>Time (s)</strong></td>";
+        html += "<td>" + fmtStat(a.time_seconds, false) + "</td>";
+        html += "<td>" + fmtStat(b.time_seconds, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.time_seconds) + '">' + (delta.time_seconds ? delta.time_seconds + "s" : "—") + "</td></tr>";
+      }
+
+      // Tokens (only show row if data exists)
+      if (a.tokens || b.tokens) {
+        html += "<tr><td><strong>Tokens</strong></td>";
+        html += "<td>" + fmtStat(a.tokens, false) + "</td>";
+        html += "<td>" + fmtStat(b.tokens, false) + "</td>";
+        html += '<td class="' + deltaClass(delta.tokens) + '">' + (delta.tokens || "—") + "</td></tr>";
+      }
+
+      html += "</tbody></table>";
+
+      // Per-eval breakdown (if runs data available)
+      const runs = data.runs || [];
+      if (runs.length > 0) {
+        const evalIds = [...new Set(runs.map(r => r.eval_id))].sort((a, b) => a - b);
+
+        html += "<h3 style='font-family: Poppins, sans-serif; margin-bottom: 0.75rem;'>Per-Eval Breakdown</h3>";
+
+        const hasTime = runs.some(r => r.result && r.result.time_seconds != null);
+        const hasErrors = runs.some(r => r.result && r.result.errors > 0);
+
+        for (const evalId of evalIds) {
+          const evalRuns = runs.filter(r => r.eval_id === evalId);
+          const evalName = evalRuns[0] && evalRuns[0].eval_name ? evalRuns[0].eval_name : "Eval " + evalId;
+
+          html += "<h4 style='font-family: Poppins, sans-serif; margin: 1rem 0 0.5rem; color: var(--text);'>" + escapeHtml(evalName) + "</h4>";
+          html += '<table class="benchmark-table">';
+          html += "<thead><tr><th>Config</th><th>Run</th><th>Pass Rate</th>";
+          if (hasTime) html += "<th>Time (s)</th>";
+          if (hasErrors) html += "<th>Crashes During Execution</th>";
+          html += "</tr></thead>";
+          html += "<tbody>";
+
+          // Group by config and render with average rows
+          const configGroups = [...new Set(evalRuns.map(r => r.configuration))];
+          for (let ci = 0; ci < configGroups.length; ci++) {
+            const config = configGroups[ci];
+            const configRuns = evalRuns.filter(r => r.configuration === config);
+            if (configRuns.length === 0) continue;
+
+            const rowClass = ci === 0 ? "benchmark-row-with" : "benchmark-row-without";
+            const configLabel = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+
+            for (const run of configRuns) {
+              const r = run.result || {};
+              const prClass = r.pass_rate >= 0.8 ? "benchmark-delta-positive" : r.pass_rate < 0.5 ? "benchmark-delta-negative" : "";
+              html += '<tr class="' + rowClass + '">';
+              html += "<td>" + configLabel + "</td>";
+              html += "<td>" + run.run_number + "</td>";
+              html += '<td class="' + prClass + '">' + ((r.pass_rate || 0) * 100).toFixed(0) + "% (" + (r.passed || 0) + "/" + (r.total || 0) + ")</td>";
+              if (hasTime) html += "<td>" + (r.time_seconds != null ? r.time_seconds.toFixed(1) : "—") + "</td>";
+              if (hasErrors) html += "<td>" + (r.errors || 0) + "</td>";
+              html += "</tr>";
+            }
+
+            // Average row
+            const rates = configRuns.map(r => (r.result || {}).pass_rate || 0);
+            const avgRate = rates.reduce((a, b) => a + b, 0) / rates.length;
+            const avgPrClass = avgRate >= 0.8 ? "benchmark-delta-positive" : avgRate < 0.5 ? "benchmark-delta-negative" : "";
+            html += '<tr class="benchmark-row-avg ' + rowClass + '">';
+            html += "<td>" + configLabel + "</td>";
+            html += "<td>Avg</td>";
+            html += '<td class="' + avgPrClass + '">' + (avgRate * 100).toFixed(0) + "%</td>";
+            if (hasTime) {
+              const times = configRuns.map(r => (r.result || {}).time_seconds).filter(t => t != null);
+              html += "<td>" + (times.length ? (times.reduce((a, b) => a + b, 0) / times.length).toFixed(1) : "—") + "</td>";
+            }
+            if (hasErrors) html += "<td></td>";
+            html += "</tr>";
+          }
+          html += "</tbody></table>";
+
+          // Per-assertion detail for this eval
+          const runsWithExpectations = {};
+          for (const config of configGroups) {
+            runsWithExpectations[config] = evalRuns.filter(r => r.configuration === config && r.expectations && r.expectations.length > 0);
+          }
+          const hasAnyExpectations = Object.values(runsWithExpectations).some(runs => runs.length > 0);
+          if (hasAnyExpectations) {
+            // Collect all unique assertion texts across all configs
+            const allAssertions = [];
+            const seen = new Set();
+            for (const config of configGroups) {
+              for (const run of runsWithExpectations[config]) {
+                for (const exp of (run.expectations || [])) {
+                  if (!seen.has(exp.text)) {
+                    seen.add(exp.text);
+                    allAssertions.push(exp.text);
+                  }
+                }
+              }
+            }
+
+            html += '<table class="benchmark-table" style="margin-top: 0.5rem;">';
+            html += "<thead><tr><th>Assertion</th>";
+            for (const config of configGroups) {
+              const label = config.replace(/_/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+              html += "<th>" + escapeHtml(label) + "</th>";
+            }
+            html += "</tr></thead><tbody>";
+
+            for (const assertionText of allAssertions) {
+              html += "<tr><td>" + escapeHtml(assertionText) + "</td>";
+
+              for (const config of configGroups) {
+                html += "<td>";
+                for (const run of runsWithExpectations[config]) {
+                  const exp = (run.expectations || []).find(e => e.text === assertionText);
+                  if (exp) {
+                    const cls = exp.passed ? "benchmark-delta-positive" : "benchmark-delta-negative";
+                    const icon = exp.passed ? "\u2713" : "\u2717";
+                    html += '<span class="' + cls + '" title="Run ' + run.run_number + ': ' + escapeHtml(exp.evidence || "") + '">' + icon + "</span> ";
+                  } else {
+                    html += "— ";
+                  }
+                }
+                html += "</td>";
+              }
+              html += "</tr>";
+            }
+            html += "</tbody></table>";
+          }
+        }
+      }
+
+      // Notes
+      if (notes.length > 0) {
+        html += '<div class="benchmark-notes">';
+        html += "<h3>Analysis Notes</h3>";
+        html += "<ul>";
+        for (const note of notes) {
+          html += "<li>" + escapeHtml(note) + "</li>";
+        }
+        html += "</ul></div>";
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ---- Start ----
+    init();
+    renderBenchmark();
+  </script>
+</body>
+</html>
