@@ -5,3 +5,9 @@ __pycache__/
 *.pyo
 .env
 .~lock.*#
+
+# vision_zoo_demo artifacts
+inputs/
+outputs/
+*.pt
+.cache/
